@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01c233b917a044545a75063831565478, type: 3}
+  m_Name: Ingredient_chicken
+  m_EditorClassIdentifier: BanhMi.Runtime::BanhMi.IngredientData
+  id: chicken
+  displayName: "Th\u1ECBt g\xE0"
+  type: 2
+  purchasePrice: 3500
+  unlockLevel: 2
+  startingQuantity: 0
+  lowStockLevel: 3
+  handling: 0
+  maxPortions: 8
+  preparedForm: {fileID: 0}
+  preparedYield: 8
+  spread:
+    color: {r: 1, g: 1, b: 1, a: 1}
+    shade: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+    speckles: 0
+    brushRadius: 42
+    loadLength: 1500
+    targetCoverage: 0.6
+    maximumCoverage: 1
+    maximumThickness: 1.39
+  icon: {fileID: 21300000, guid: 55a6ce6faf894304084f1620e4947950, type: 3}
+  layerSprite: {fileID: 21300000, guid: c5c1ceb87979f4543b5203c07d68c991, type: 3}
+  layerScale: 1.2

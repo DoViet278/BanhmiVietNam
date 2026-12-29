@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a57bb96844e42c42b00f2ccd9fbfe36, type: 3}
+  m_Name: Mission_spicy_day
+  m_EditorClassIdentifier: BanhMi.Runtime::BanhMi.DailyMissionData
+  id: spicy_day
+  displayName: "Cay m\u1EDBi \u0111\xE3"
+  description: "B\xE1n 1 \u1ED5 b\xE1nh m\xEC cay."
+  icon: {fileID: 21300000, guid: 1802e285cf82c1a4b956f29772083c2f, type: 3}
+  category: 3
+  difficulty: 0
+  objectives:
+  - type: 3
+    target: 1
+    recipe: {fileID: 11400000, guid: 11ca926fdabad304e81cde2f920746b8, type: 2}
+    customer: {fileID: 0}
+    minimumScore: 0
+    minimumRating: 0
+    upgrade: {fileID: 0}
+    unit: 
+  reward:
+    money: 5000
+    reputation: 0
+    ingredients: []
+  isActive: 1
+  isRepeatable: 1
+  minimumDay: 1

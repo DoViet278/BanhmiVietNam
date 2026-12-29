@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a57bb96844e42c42b00f2ccd9fbfe36, type: 3}
+  m_Name: Mission_strict_guest
+  m_EditorClassIdentifier: BanhMi.Runtime::BanhMi.DailyMissionData
+  id: strict_guest
+  displayName: "Kh\xE1ch kh\xF3 t\xEDnh"
+  description: "L\xE0m cho anh Khoa 1 \u1ED5 t\u1EEB 90 \u0111i\u1EC3m tr\u1EDF l\xEAn."
+  icon: {fileID: 21300000, guid: 7191199c90a6cac4d962f46f0c6bcc0a, type: 3}
+  category: 4
+  difficulty: 2
+  objectives:
+  - type: 5
+    target: 1
+    recipe: {fileID: 0}
+    customer: {fileID: 11400000, guid: 42d0236e138a50949b75fddbaa58f4b9, type: 2}
+    minimumScore: 90
+    minimumRating: 0
+    upgrade: {fileID: 0}
+    unit: 
+  reward:
+    money: 20000
+    reputation: 3
+    ingredients: []
+  isActive: 1
+  isRepeatable: 1
+  minimumDay: 1

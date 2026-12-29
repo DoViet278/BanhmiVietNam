@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a57bb96844e42c42b00f2ccd9fbfe36, type: 3}
+  m_Name: Mission_big_sales
+  m_EditorClassIdentifier: BanhMi.Runtime::BanhMi.DailyMissionData
+  id: big_sales
+  displayName: "Ng\xE0y h\u1ED1t b\u1EA1c"
+  description: "B\xE1n b\xE1nh \u0111\u01B0\u1EE3c 200.000\u0111."
+  icon: {fileID: 21300000, guid: c8ba10a005991fc40afac8feaa88be98, type: 3}
+  category: 1
+  difficulty: 2
+  objectives:
+  - type: 1
+    target: 200000
+    recipe: {fileID: 0}
+    customer: {fileID: 0}
+    minimumScore: 0
+    minimumRating: 0
+    upgrade: {fileID: 0}
+    unit: 
+  reward:
+    money: 20000
+    reputation: 3
+    ingredients: []
+  isActive: 1
+  isRepeatable: 1
+  minimumDay: 1

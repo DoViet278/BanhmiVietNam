@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be93b624c77654f4eac7e5fbd90d42f8, type: 3}
+  m_Name: Upgrade_decoration
+  m_EditorClassIdentifier: BanhMi.Runtime::BanhMi.UpgradeData
+  id: decoration
+  displayName: "Trang tr\xED qu\u1EA7y"
+  description: "Qu\u1EA7y xinh th\xEC ai \u0111i ngang c\u0169ng mu\u1ED1n gh\xE9."
+  icon: {fileID: 21300000, guid: 3c8747bb85635a142b3444c7dc7b4938, type: 3}
+  previewImage: {fileID: 0}
+  category: 0
+  available: 1
+  levels:
+  - price: 70000
+    bonuses:
+    - stat: 8
+      amount: 0.05
+    requirements:
+      reputation: 30
+      businessDay: 0
+      shopLevel: 0
+      upgrades: []
+      recipes: []
+    unlockedIngredients: []
+    unlockedRecipes: []
+  - price: 320000
+    bonuses:
+    - stat: 8
+      amount: 0.05
+    - stat: 7
+      amount: 0.1
+    requirements:
+      reputation: 500
+      businessDay: 0
+      shopLevel: 3
+      upgrades: []
+      recipes: []
+    unlockedIngredients: []
+    unlockedRecipes: []
+  sceneSprites:
+  - {fileID: 21300000, guid: 9c96abcc86519fc419ff1300740de16d, type: 3}
+  - {fileID: 21300000, guid: 3b1d12011600abe44acbc590daec3a57, type: 3}

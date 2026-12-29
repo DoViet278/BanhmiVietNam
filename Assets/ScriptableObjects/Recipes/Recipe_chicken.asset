@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 080949fb1a4b8494fac0e06f6ec675aa, type: 3}
+  m_Name: Recipe_chicken
+  m_EditorClassIdentifier: BanhMi.Runtime::BanhMi.RecipeData
+  id: chicken
+  displayName: "B\xE1nh m\xEC g\xE0"
+  description: "G\xE0 \xE1p ch\u1EA3o v\xE0ng \u01B0\u01A1m, s\u1ED1t b\xE9o v\xE0
+    rau th\u01A1m."
+  orderLine: "Cho m\u1ED9t \u1ED5 b\xE1nh m\xEC g\xE0 th\u1EADt nhi\u1EC1u g\xE0
+    nha!"
+  icon: {fileID: 21300000, guid: 75457148d682b2a4386e440b6da13fe6, type: 3}
+  previewImage: {fileID: 21300000, guid: 75457148d682b2a4386e440b6da13fe6, type: 3}
+  difficulty: 2
+  category: 1
+  estimatedSeconds: 55
+  sellPrice: 40000
+  unlock: {fileID: 11400000, guid: d80d7a01e02d4ac4abd91dcfe1f33f7a, type: 2}
+  ingredients:
+  - ingredient: {fileID: 11400000, guid: f3c444202aa9a2b42b57126f0f5161a9, type: 2}
+    quantity: 1
+  - ingredient: {fileID: 11400000, guid: eebca78b1cc030b47a2891bd8644c815, type: 2}
+    quantity: 4
+  - ingredient: {fileID: 11400000, guid: c9ccfe5b170254e4889165e073bd1a4d, type: 2}
+    quantity: 2
+  - ingredient: {fileID: 11400000, guid: 7b592a086e7bdfb469404628a3c6a6d6, type: 2}
+    quantity: 2
+  - ingredient: {fileID: 11400000, guid: fd2fd32853b90384fa2293376e962444, type: 2}
+    quantity: 1
+  preparationSteps:
+  - "N\u01B0\u1EDBng b\xE1nh m\xEC \u0111\u1EBFn khi v\xE0ng gi\xF2n."
+  - "Ph\u1EBFt b\u01A1 \u0111\u1EC1u kh\u1EAFp m\u1EB7t b\xE1nh."
+  - "X\u1EBFp nh\xE2n: 4 th\u1ECBt g\xE0, 2 \u0111\u1ED3 chua, 2 ng\xF2 r\xED."
+  - "X\u1ECBt s\u1ED1t mayonnaise l\xEAn tr\xEAn."
+  - "Giao b\xE1nh cho kh\xE1ch khi c\xF2n n\xF3ng."

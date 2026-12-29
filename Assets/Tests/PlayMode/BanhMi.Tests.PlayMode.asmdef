@@ -1,0 +1,9 @@
+{
+    "name": "BanhMi.Tests.PlayMode",
+    "references": ["BanhMi.Runtime", "UnityEngine.UI", "Unity.TextMeshPro", "Unity.InputSystem", "UnityEngine.TestRunner", "UnityEditor.TestRunner"],
+    "includePlatforms": [],
+    "overrideReferences": true,
+    "precompiledReferences": ["nunit.framework.dll"],
+    "autoReferenced": false,
+    "defineConstraints": ["UNITY_INCLUDE_TESTS"]
+}

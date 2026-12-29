@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a57bb96844e42c42b00f2ccd9fbfe36, type: 3}
+  m_Name: Mission_special_order
+  m_EditorClassIdentifier: BanhMi.Runtime::BanhMi.DailyMissionData
+  id: special_order
+  displayName: "M\xF3n \u0111inh c\u1EE7a qu\xE1n"
+  description: "B\xE1n 1 \u1ED5 b\xE1nh m\xEC \u0111\u1EB7c bi\u1EC7t t\u1EEB 80
+    \u0111i\u1EC3m tr\u1EDF l\xEAn."
+  icon: {fileID: 21300000, guid: 52fa11a8f2ade2842b7b1809bf72ebe3, type: 3}
+  category: 3
+  difficulty: 2
+  objectives:
+  - type: 3
+    target: 1
+    recipe: {fileID: 11400000, guid: 28ed8737df432164a807288a0b2a7318, type: 2}
+    customer: {fileID: 0}
+    minimumScore: 80
+    minimumRating: 0
+    upgrade: {fileID: 0}
+    unit: 
+  reward:
+    money: 20000
+    reputation: 3
+    ingredients: []
+  isActive: 1
+  isRepeatable: 1
+  minimumDay: 1

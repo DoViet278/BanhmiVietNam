@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a57bb96844e42c42b00f2ccd9fbfe36, type: 3}
+  m_Name: Mission_new_gear
+  m_EditorClassIdentifier: BanhMi.Runtime::BanhMi.DailyMissionData
+  id: new_gear
+  displayName: "S\u1EAFm \u0111\u1ED3 cho qu\xE1n"
+  description: "Mua 1 m\xF3n n\xE2ng c\u1EA5p b\u1EA5t k\u1EF3."
+  icon: {fileID: 21300000, guid: 97ce676838adeab40bcd6431e5f87dd3, type: 3}
+  category: 5
+  difficulty: 1
+  objectives:
+  - type: 8
+    target: 1
+    recipe: {fileID: 0}
+    customer: {fileID: 0}
+    minimumScore: 0
+    minimumRating: 0
+    upgrade: {fileID: 0}
+    unit: 
+  reward:
+    money: 10000
+    reputation: 1
+    ingredients: []
+  isActive: 1
+  isRepeatable: 1
+  minimumDay: 3

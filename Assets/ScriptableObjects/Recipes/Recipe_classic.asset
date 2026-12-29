@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 080949fb1a4b8494fac0e06f6ec675aa, type: 3}
+  m_Name: Recipe_classic
+  m_EditorClassIdentifier: BanhMi.Runtime::BanhMi.RecipeData
+  id: classic
+  displayName: "B\xE1nh m\xEC truy\u1EC1n th\u1ED1ng"
+  description: "B\u01A1, pate, ch\u1EA3 l\u1EE5a v\xE0 d\u01B0a leo. H\u01B0\u01A1ng
+    v\u1ECB ai c\u0169ng quen."
+  orderLine: "Cho m\u1ED9t \u1ED5 b\xE1nh m\xEC truy\u1EC1n th\u1ED1ng nha!"
+  icon: {fileID: 21300000, guid: 7dcbf1ff4d8f0f543bf7fe749ccb5880, type: 3}
+  previewImage: {fileID: 21300000, guid: 7dcbf1ff4d8f0f543bf7fe749ccb5880, type: 3}
+  difficulty: 1
+  category: 0
+  estimatedSeconds: 45
+  sellPrice: 25000
+  unlock: {fileID: 0}
+  ingredients:
+  - ingredient: {fileID: 11400000, guid: f3c444202aa9a2b42b57126f0f5161a9, type: 2}
+    quantity: 1
+  - ingredient: {fileID: 11400000, guid: 57f74e5dd55b67e40b24bcfa0b476220, type: 2}
+    quantity: 1
+  - ingredient: {fileID: 11400000, guid: 58fdb1549c54e4c40b8587f857ab4690, type: 2}
+    quantity: 3
+  - ingredient: {fileID: 11400000, guid: 94b96bcb9630d7c43bbdb896367c7fc5, type: 2}
+    quantity: 4
+  - ingredient: {fileID: 11400000, guid: 7b592a086e7bdfb469404628a3c6a6d6, type: 2}
+    quantity: 2
+  preparationSteps:
+  - "N\u01B0\u1EDBng b\xE1nh m\xEC \u0111\u1EBFn khi v\xE0ng gi\xF2n."
+  - "Ph\u1EBFt b\u01A1 v\xE0 pate \u0111\u1EC1u kh\u1EAFp m\u1EB7t b\xE1nh."
+  - "C\u1EAFt d\u01B0a leo th\xE0nh l\xE1t \u0111\u1EC1u nhau."
+  - "X\u1EBFp nh\xE2n: 3 ch\u1EA3 l\u1EE5a, 4 l\xE1t d\u01B0a leo, 2 ng\xF2 r\xED."
+  - "Giao b\xE1nh cho kh\xE1ch khi c\xF2n n\xF3ng."

@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 080949fb1a4b8494fac0e06f6ec675aa, type: 3}
+  m_Name: Recipe_spicy
+  m_EditorClassIdentifier: BanhMi.Runtime::BanhMi.RecipeData
+  id: spicy
+  displayName: "B\xE1nh m\xEC cay"
+  description: "D\xE0nh cho ng\u01B0\u1EDDi m\xEA \u1EDBt. Nh\u1EDB chu\u1EA9n b\u1ECB
+    n\u01B0\u1EDBc u\u1ED1ng!"
+  orderLine: "L\xE0m m\u1ED9t \u1ED5 th\u1EADt cay nha, c\xE0ng cay c\xE0ng ngon!"
+  icon: {fileID: 21300000, guid: 1802e285cf82c1a4b956f29772083c2f, type: 3}
+  previewImage: {fileID: 21300000, guid: 1802e285cf82c1a4b956f29772083c2f, type: 3}
+  difficulty: 1
+  category: 1
+  estimatedSeconds: 45
+  sellPrice: 28000
+  unlock: {fileID: 0}
+  ingredients:
+  - ingredient: {fileID: 11400000, guid: 57f74e5dd55b67e40b24bcfa0b476220, type: 2}
+    quantity: 1
+  - ingredient: {fileID: 11400000, guid: b594cb95e5153f848ad9e2650388a09f, type: 2}
+    quantity: 3
+  - ingredient: {fileID: 11400000, guid: c9ccfe5b170254e4889165e073bd1a4d, type: 2}
+    quantity: 2
+  - ingredient: {fileID: 11400000, guid: e1057fedebd49674a890744eb76ffea5, type: 2}
+    quantity: 3
+  preparationSteps:
+  - "N\u01B0\u1EDBng b\xE1nh m\xEC \u0111\u1EBFn khi v\xE0ng gi\xF2n."
+  - "Ph\u1EBFt pate \u0111\u1EC1u kh\u1EAFp m\u1EB7t b\xE1nh."
+  - "X\u1EBFp nh\xE2n: 3 th\u1ECBt n\u01B0\u1EDBng, 2 \u0111\u1ED3 chua, 3 \u1EDBt."
+  - "Giao b\xE1nh cho kh\xE1ch khi c\xF2n n\xF3ng."

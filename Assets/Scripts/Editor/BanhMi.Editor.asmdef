@@ -1,0 +1,7 @@
+{
+    "name": "BanhMi.Editor",
+    "rootNamespace": "BanhMi.EditorTools",
+    "references": ["BanhMi.Runtime", "UnityEngine.UI", "Unity.TextMeshPro", "Unity.InputSystem"],
+    "includePlatforms": ["Editor"],
+    "autoReferenced": true
+}

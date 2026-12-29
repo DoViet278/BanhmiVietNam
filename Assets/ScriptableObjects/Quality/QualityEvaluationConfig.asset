@@ -1,0 +1,111 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6c6900ff2fcdc14dabd1fc0c2900f97, type: 3}
+  m_Name: QualityEvaluationConfig
+  m_EditorClassIdentifier: BanhMi.Runtime::BanhMi.QualityEvaluationConfig
+  criteria:
+  - id: 0
+    displayName: "\u0110\xFAng nguy\xEAn li\u1EC7u"
+    weight: 30
+    spread: {fileID: 0}
+  - id: 1
+    displayName: "\u0110\xFAng s\u1ED1 l\u01B0\u1EE3ng"
+    weight: 15
+    spread: {fileID: 0}
+  - id: 2
+    displayName: "N\u01B0\u1EDBng b\xE1nh"
+    weight: 15
+    spread: {fileID: 0}
+  - id: 3
+    displayName: "Ph\u1EBFt b\u01A1"
+    weight: 10
+    spread: {fileID: 11400000, guid: f3c444202aa9a2b42b57126f0f5161a9, type: 2}
+  - id: 4
+    displayName: "Ph\u1EBFt pate"
+    weight: 10
+    spread: {fileID: 11400000, guid: 57f74e5dd55b67e40b24bcfa0b476220, type: 2}
+  - id: 5
+    displayName: "S\u1ED1t mayonnaise"
+    weight: 10
+    spread: {fileID: 11400000, guid: fd2fd32853b90384fa2293376e962444, type: 2}
+  - id: 6
+    displayName: "C\u1EAFt rau c\u1EE7"
+    weight: 10
+    spread: {fileID: 0}
+  - id: 7
+    displayName: "C\xE1ch x\u1EBFp nh\xE2n"
+    weight: 5
+    spread: {fileID: 0}
+  - id: 8
+    displayName: "Th\u1EDDi gian"
+    weight: 5
+    spread: {fileID: 0}
+  ratings:
+  - rating: 3
+    displayName: "Xu\u1EA5t s\u1EAFc"
+    minimumScore: 90
+    stars: 3
+    mood: 2
+    color: {r: 0.24313726, g: 0.61960787, b: 0.25490198, a: 1}
+  - rating: 2
+    displayName: Ngon
+    minimumScore: 75
+    stars: 2
+    mood: 2
+    color: {r: 0.49019608, g: 0.70980394, b: 0.18039216, a: 1}
+  - rating: 1
+    displayName: "T\u1EA1m \u0111\u01B0\u1EE3c"
+    minimumScore: 50
+    stars: 1
+    mood: 1
+    color: {r: 0.9098039, g: 0.58431375, b: 0.16470589, a: 1}
+  - rating: 0
+    displayName: "Ch\u01B0a \u0111\u1EA1t"
+    minimumScore: 0
+    stars: 0
+    mood: 0
+    color: {r: 0.7764706, g: 0.18431373, b: 0.16470589, a: 1}
+  extraIngredientPenalty: 20
+  extraPieceTolerance: 0
+  quantityTolerance: 0
+  rawScore: 0
+  clearlyUnderScore: 40
+  slightlyUnderScore: 70
+  perfectToastScore: 100
+  slightlyOverScore: 70
+  burntScore: 0
+  slightlyThinShare: 0.75
+  almostNoneShare: 0.25
+  evenConsistency: 0.5
+  evenDistribution: 0.6
+  excellentSpreadScore: 100
+  goodSpreadScore: 80
+  averageSpreadScore: 55
+  poorSpreadScore: 20
+  goodCutScore: 100
+  slightlyOffCutScore: 75
+  badCutScore: 40
+  requiredInsideShare: 0.6
+  pileDistance: 45
+  toleratedPileShare: 0.25
+  requiredSpreadWidth: 0.4
+  minimumPiecesForWidth: 4
+  outsidePenalty: 40
+  pilePenalty: 35
+  narrowPenalty: 25
+  fastSeconds: 75
+  normalSeconds: 120
+  slowSeconds: 200
+  fastScore: 100
+  normalScore: 80
+  slowScore: 50
+  expiredScore: 0

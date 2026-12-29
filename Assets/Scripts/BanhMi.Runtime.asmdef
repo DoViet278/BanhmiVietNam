@@ -1,0 +1,6 @@
+{
+    "name": "BanhMi.Runtime",
+    "rootNamespace": "BanhMi",
+    "references": ["UnityEngine.UI", "Unity.TextMeshPro"],
+    "autoReferenced": true
+}

@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 080949fb1a4b8494fac0e06f6ec675aa, type: 3}
+  m_Name: Recipe_grilled_pork
+  m_EditorClassIdentifier: BanhMi.Runtime::BanhMi.RecipeData
+  id: grilled_pork
+  displayName: "B\xE1nh m\xEC th\u1ECBt n\u01B0\u1EDBng"
+  description: "Th\u1ECBt n\u01B0\u1EDBng th\u01A1m l\u1EEBng, \u0103n c\xF9ng \u0111\u1ED3
+    chua gi\xF2n gi\xF2n."
+  orderLine: "\u0110\xF3i qu\xE1! Cho m\u1ED9t \u1ED5 g\u1EA5p \u0111\xF4i th\u1ECBt
+    n\u01B0\u1EDBng nha."
+  icon: {fileID: 21300000, guid: 0f44eee5832d0544cbfa88430ed3522c, type: 3}
+  previewImage: {fileID: 21300000, guid: 0f44eee5832d0544cbfa88430ed3522c, type: 3}
+  difficulty: 1
+  category: 1
+  estimatedSeconds: 45
+  sellPrice: 32000
+  unlock: {fileID: 0}
+  ingredients:
+  - ingredient: {fileID: 11400000, guid: b594cb95e5153f848ad9e2650388a09f, type: 2}
+    quantity: 4
+  - ingredient: {fileID: 11400000, guid: c9ccfe5b170254e4889165e073bd1a4d, type: 2}
+    quantity: 3
+  - ingredient: {fileID: 11400000, guid: 7b592a086e7bdfb469404628a3c6a6d6, type: 2}
+    quantity: 2
+  - ingredient: {fileID: 11400000, guid: fd2fd32853b90384fa2293376e962444, type: 2}
+    quantity: 1
+  preparationSteps:
+  - "N\u01B0\u1EDBng b\xE1nh m\xEC \u0111\u1EBFn khi v\xE0ng gi\xF2n."
+  - "X\u1EBFp nh\xE2n: 4 th\u1ECBt n\u01B0\u1EDBng, 3 \u0111\u1ED3 chua, 2 ng\xF2
+    r\xED."
+  - "X\u1ECBt s\u1ED1t mayonnaise l\xEAn tr\xEAn."
+  - "Giao b\xE1nh cho kh\xE1ch khi c\xF2n n\xF3ng."

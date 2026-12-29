@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a57bb96844e42c42b00f2ccd9fbfe36, type: 3}
+  m_Name: Mission_serve_student
+  m_EditorClassIdentifier: BanhMi.Runtime::BanhMi.DailyMissionData
+  id: serve_student
+  displayName: "B\u1EEFa s\xE1ng cho Linh"
+  description: "L\xE0m b\xE1nh cho em Linh tr\u01B0\u1EDBc gi\u1EDD v\xF4 l\u1EDBp."
+  icon: {fileID: 21300000, guid: 96daf4320442b2f4993c54c2b82eb253, type: 3}
+  category: 4
+  difficulty: 0
+  objectives:
+  - type: 5
+    target: 1
+    recipe: {fileID: 0}
+    customer: {fileID: 11400000, guid: 4489b6a104519ca4f80de6d71572f4a1, type: 2}
+    minimumScore: 0
+    minimumRating: 0
+    upgrade: {fileID: 0}
+    unit: 
+  reward:
+    money: 5000
+    reputation: 0
+    ingredients: []
+  isActive: 1
+  isRepeatable: 1
+  minimumDay: 1

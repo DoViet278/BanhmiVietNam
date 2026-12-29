@@ -1,0 +1,117 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 358e0831c7d43634484c697ad795a705, type: 3}
+  m_Name: Story_introduction
+  m_EditorClassIdentifier: BanhMi.Runtime::BanhMi.StoryData
+  welcomeText: "B\u1EA1n lu\xF4n m\u01A1 c\xF3 m\u1ED9t qu\u1EA7y b\xE1nh m\xEC c\u1EE7a
+    ri\xEAng m\xECnh. H\xF4m nay, m\u1ED9t chi\u1EBFc xe nh\u1ECF \u1EDF g\xF3c ph\u1ED1
+    \u0111\xF4ng vui \u0111\xE3 l\xE0 c\u1EE7a b\u1EA1n. Ch\u1EC9 c\xF3 m\u1ED9t
+    v\u1EA5n \u0111\u1EC1: b\u1EA1n g\u1EA7n nh\u01B0 ch\u1EB3ng c\xF3 \u0111\u1ED3ng
+    n\xE0o!"
+  afterWelcome:
+  - speaker: {fileID: 11400000, guid: 1914bb4ca1a31594fa200c9ea54a8676, type: 2}
+    happy: 0
+    text: "Ch\xE0o con! C\xF4 l\xE0 C\xF4 Ba, \u0111\xE3 b\xE1n b\xE1nh m\xEC \u1EDF
+      g\xF3c ph\u1ED1 n\xE0y ba m\u01B0\u01A1i n\u0103m r\u1ED3i."
+  - speaker: {fileID: 11400000, guid: 1914bb4ca1a31594fa200c9ea54a8676, type: 2}
+    happy: 1
+    text: "L\xFAc m\u1EDBi b\u1EAFt \u0111\u1EA7u, \u0111\u1ED3ng n\xE0o c\u0169ng
+      qu\xFD. Ch\u1EC9 mua nh\u1EEFng g\xEC b\xE1n \u0111\u01B0\u1EE3c, v\xE0 \u0111\u1EEBng
+      bao gi\u1EDD ph\xED b\xE1nh ngon nha con!"
+  capitalText: "B\u1EA1n \u0111\xE3 d\xE0nh d\u1EE5m \u0111\u01B0\u1EE3c {money}.
+    M\u1ECDi nguy\xEAn li\u1EC7u \u0111\u1EC1u mua b\u1EB1ng s\u1ED1 ti\u1EC1n n\xE0y,
+    n\xEAn h\xE3y ti\xEAu th\u1EADt kh\xE9o."
+  shopIntro:
+  - speaker: {fileID: 11400000, guid: 1914bb4ca1a31594fa200c9ea54a8676, type: 2}
+    happy: 0
+    text: "\u0110\xE2y l\xE0 c\u1EEDa h\xE0ng nguy\xEAn li\u1EC7u. Gi\xE1 t\xEDnh
+      theo t\u1EEBng ph\u1EA7n, v\xE0 con th\u1EA5y \u0111\u01B0\u1EE3c m\xECnh \u0111ang
+      c\xF3 bao nhi\xEAu."
+  - speaker: {fileID: 11400000, guid: 1914bb4ca1a31594fa200c9ea54a8676, type: 2}
+    happy: 1
+    text: "L\xE0m b\xE1nh th\xEC ph\u1EA3i c\xF3 b\xE1nh m\xEC. Nh\u1EA5n d\u1EA5u
+      + \u0111\u1EC3 cho m\u1ED9t \u1ED5 v\xE0o gi\u1ECF nha con."
+  shopList:
+  - speaker: {fileID: 11400000, guid: 1914bb4ca1a31594fa200c9ea54a8676, type: 2}
+    happy: 1
+    text: "Gi\u1ECFi l\u1EAFm! C\xF2n ph\u1EA3i c\xF3 nh\xE2n n\u1EEFa. Nh\u1EA5n
+      Mua \u0111\u1EE7 h\xF4m nay \u0111\u1EC3 th\xEAm m\u1ECDi th\u1EE9 kh\xE1ch
+      h\xF4m nay s\u1EBD g\u1ECDi."
+  shopBuy:
+  - speaker: {fileID: 11400000, guid: 1914bb4ca1a31594fa200c9ea54a8676, type: 2}
+    happy: 1
+    text: "Xem k\u1EF9 t\u1ED5ng ti\u1EC1n tr\u01B0\u1EDBc khi tr\u1EA3 nha. Ti\u1EC1n
+      ti\xEAu \u1EDF \u0111\xE2y ph\u1EA3i b\xE1n \u0111\u01B0\u1EE3c b\xE1nh m\u1EDBi
+      l\u1EA5y l\u1EA1i \u0111\u01B0\u1EE3c!"
+  shopDone:
+  - speaker: {fileID: 11400000, guid: 1914bb4ca1a31594fa200c9ea54a8676, type: 2}
+    happy: 1
+    text: "\u0110\u1EE7 nguy\xEAn li\u1EC7u r\u1ED3i. M\u1EDF qu\u1EA7y th\xF4i con!"
+  firstCustomer:
+  - speaker: {fileID: 11400000, guid: 4489b6a104519ca4f80de6d71572f4a1, type: 2}
+    happy: 1
+    text: "Ch\xE0o ch\u1EE7 qu\xE1n! \u0110\xE2y l\xE0 qu\u1EA7y b\xE1nh m\xEC m\u1EDBi
+      ph\u1EA3i kh\xF4ng \u1EA1? Cho em m\u1ED9t \u1ED5 truy\u1EC1n th\u1ED1ng nha!"
+  - speaker: {fileID: 11400000, guid: 1914bb4ca1a31594fa200c9ea54a8676, type: 2}
+    happy: 1
+    text: "Kh\xE1ch \u0111\u1EA7u ti\xEAn c\u1EE7a con k\xECa! K\xE9o b\xE1nh m\xEC
+      v\xE0o l\xF2, r\u1ED3i l\u1EA5y ra khi kim ch\u1EC9 v\xE0o v\xF9ng xanh."
+  spreading:
+  - speaker: {fileID: 11400000, guid: 1914bb4ca1a31594fa200c9ea54a8676, type: 2}
+    happy: 1
+    text: "Gi\xF2n r\u1EE5m lu\xF4n! Gi\u1EDD k\xE9o dao qua b\u01A1 r\u1ED3i ph\u1EBFt
+      l\xEAn b\xE1nh. L\xE0m y v\u1EADy v\u1EDBi pate nha con."
+  placing:
+  - speaker: {fileID: 11400000, guid: 1914bb4ca1a31594fa200c9ea54a8676, type: 2}
+    happy: 1
+    text: "\u0110\u1EB9p l\u1EAFm. Gi\u1EDD k\xE9o nh\xE2n l\xEAn b\xE1nh. D\xF2ng
+      ch\u1EEF d\u01B0\u1EDBi khay g\u1ED7 cho con bi\u1EBFt c\xF2n thi\u1EBFu g\xEC."
+  cutting:
+  - speaker: {fileID: 11400000, guid: 1914bb4ca1a31594fa200c9ea54a8676, type: 2}
+    happy: 1
+    text: "D\u01B0a leo ph\u1EA3i c\u1EAFt l\xE1t tr\u01B0\u1EDBc. K\xE9o v\xE0o
+      th\u1EDBt r\u1ED3i vu\u1ED1t dao theo \u0111\u01B0\u1EDDng n\xE9t \u0111\u1EE9t."
+  serving:
+  - speaker: {fileID: 11400000, guid: 1914bb4ca1a31594fa200c9ea54a8676, type: 2}
+    happy: 1
+    text: "Nh\xECn ngon qu\xE1! Nh\u1EA5n Giao b\xE1nh \u0111\u1EC3 \u0111\u01B0a
+      cho kh\xE1ch nha con."
+  firstSale:
+  - speaker: {fileID: 11400000, guid: 1914bb4ca1a31594fa200c9ea54a8676, type: 2}
+    happy: 0
+    text: "\u1ED4 b\xE1nh \u0111\u1EA7u ti\xEAn b\xE1n \u0111\u01B0\u1EE3c r\u1ED3i!
+      {money} v\xE0o th\u1EB3ng t\xFAi con \u0111\xF3."
+  - speaker: {fileID: 11400000, guid: 1914bb4ca1a31594fa200c9ea54a8676, type: 2}
+    happy: 1
+    text: "Ti\u1EC1n nguy\xEAn li\u1EC7u con \u0111\xE3 tr\u1EA3 \u1EDF c\u1EEDa
+      h\xE0ng, n\xEAn b\xE2y gi\u1EDD kh\xF4ng b\u1ECB tr\u1EEB th\xEAm n\u1EEFa."
+  restocking:
+  - speaker: {fileID: 11400000, guid: 1914bb4ca1a31594fa200c9ea54a8676, type: 2}
+    happy: 0
+    text: "D\xF9ng ti\u1EC1n ki\u1EBFm \u0111\u01B0\u1EE3c \u0111\u1EC3 mua th\xEAm
+      nguy\xEAn li\u1EC7u. N\xFAt c\u1EEDa h\xE0ng c\xF3 s\u1ED1 m\xE0u \u0111\u1ECF
+      l\xE0 c\xF3 m\xF3n s\u1EAFp h\u1EBFt \u0111\xF3."
+  - speaker: {fileID: 11400000, guid: 1914bb4ca1a31594fa200c9ea54a8676, type: 2}
+    happy: 1
+    text: "H\u1EBFt ng\xE0y con s\u1EBD th\u1EA5y m\xECnh l\xE3i bao nhi\xEAu. Ch\xFAc
+      may m\u1EAFn nha, ch\u1EE7 qu\xE1n!"
+  rescue:
+  - speaker: {fileID: 11400000, guid: 1914bb4ca1a31594fa200c9ea54a8676, type: 2}
+    happy: 0
+    text: "Tr\u1EDDi \u01A1i, h\u1EBFt nguy\xEAn li\u1EC7u m\xE0 c\u0169ng h\u1EBFt
+      ti\u1EC1n r\u1ED3i h\u1EA3? H\u1ED3i x\u01B0a c\xF4 c\u0169ng t\u1EEBng b\u1ECB
+      v\u1EADy m\u1ED9t l\u1EA7n."
+  - speaker: {fileID: 11400000, guid: 1914bb4ca1a31594fa200c9ea54a8676, type: 2}
+    happy: 1
+    text: "C\u1EA7m {money} n\xE0y l\xE0m l\u1EA1i \u0111i con. Ch\u1EC9 m\u1ED9t
+      l\u1EA7n n\xE0y th\xF4i nha! Mua \u0111\xFAng nh\u1EEFng g\xEC kh\xE1ch g\u1ECDi
+      th\xF4i."

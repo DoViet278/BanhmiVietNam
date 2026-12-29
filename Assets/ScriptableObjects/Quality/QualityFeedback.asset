@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 83a16380c319421448bf2d8c5c81b931, type: 3}
+  m_Name: QualityFeedback
+  m_EditorClassIdentifier: BanhMi.Runtime::BanhMi.QualityFeedbackData
+  texts:
+  - code: 0
+    text: "\u0110\u1EE7 v\xE0 \u0111\xFAng nguy\xEAn li\u1EC7u"
+  - code: 1
+    text: "S\u1ED1 l\u01B0\u1EE3ng nh\xE2n chu\u1EA9n"
+  - code: 2
+    text: "B\xE1nh v\xE0ng gi\xF2n"
+  - code: 3
+    text: "{ingredient} ph\u1EBFt \u0111\u1EC1u tay"
+  - code: 5
+    text: "L\xE1t d\u01B0a leo c\u1EAFt \u0111\u1EC1u"
+  - code: 6
+    text: "Nh\xE2n x\u1EBFp g\u1ECDn g\xE0ng"
+  - code: 7
+    text: "Ph\u1EE5c v\u1EE5 nhanh"
+  - code: 100
+    text: "Thi\u1EBFu {ingredient}"
+  - code: 101
+    text: "Kh\xE1ch kh\xF4ng g\u1ECDi {ingredient}"
+  - code: 102
+    text: "{ingredient} c\xF2n \xEDt: {actual}/{expected}"
+  - code: 103
+    text: "{ingredient} b\u1ECB d\u01B0: {actual}/{expected}"
+  - code: 110
+    text: "B\xE1nh ch\u01B0a n\u01B0\u1EDBng"
+  - code: 111
+    text: "B\xE1nh n\u01B0\u1EDBng ch\u01B0a t\u1EDBi"
+  - code: 112
+    text: "B\xE1nh h\u01A1i nh\u1EA1t, n\u01B0\u1EDBng th\xEAm ch\xFAt"
+  - code: 113
+    text: "B\xE1nh h\u01A1i s\u1EADm, l\u1EA5y ra s\u1EDBm h\u01A1n"
+  - code: 114
+    text: "B\xE1nh b\u1ECB ch\xE1y"
+  - code: 120
+    text: "G\u1EA7n nh\u01B0 kh\xF4ng c\xF3 {ingredient}"
+  - code: 121
+    text: "{ingredient} ph\u1EBFt c\xF2n \xEDt"
+  - code: 122
+    text: "{ingredient} ph\u1EBFt ch\u01B0a k\xEDn b\xE1nh"
+  - code: 123
+    text: "{ingredient} ph\u1EBFt ch\u01B0a \u0111\u1EC1u"
+  - code: 124
+    text: "{ingredient} ph\u1EBFt qu\xE1 nhi\u1EC1u"
+  - code: 130
+    text: "{actual}/{expected} l\xE1t d\u01B0a leo qu\xE1 m\u1ECFng"
+  - code: 131
+    text: "{actual}/{expected} l\xE1t d\u01B0a leo qu\xE1 d\xE0y"
+  - code: 140
+    text: "Nh\xE2n b\u1ECB l\xF2i ra ngo\xE0i b\xE1nh"
+  - code: 141
+    text: "Nh\xE2n x\u1EBFp ch\u1ED3ng m\u1ED9t ch\u1ED7"
+  - code: 142
+    text: "Nh\xE2n d\u1ED3n v\u1EC1 m\u1ED9t ph\xEDa"
+  - code: 150
+    text: "Kh\xE1ch ch\u1EDD h\u01A1i l\xE2u"
+  - code: 151
+    text: "Kh\xE1ch ch\u1EDD qu\xE1 l\xE2u"

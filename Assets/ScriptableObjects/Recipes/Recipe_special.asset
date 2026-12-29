@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 080949fb1a4b8494fac0e06f6ec675aa, type: 3}
+  m_Name: Recipe_special
+  m_EditorClassIdentifier: BanhMi.Runtime::BanhMi.RecipeData
+  id: special
+  displayName: "B\xE1nh m\xEC \u0111\u1EB7c bi\u1EC7t"
+  description: "M\xF3n t\u1EE7 c\u1EE7a qu\xE1n: th\u1ECBt, ch\u1EA3, tr\u1EE9ng,
+    \u0111\u1EE7 c\u1EA3!"
+  orderLine: "Cho m\u1ED9t \u1ED5 \u0111\u1EB7c bi\u1EC7t, b\u1ECF h\u1EBFt m\u1ECDi
+    th\u1EE9 ngon v\xF4 nha!"
+  icon: {fileID: 21300000, guid: 52fa11a8f2ade2842b7b1809bf72ebe3, type: 3}
+  previewImage: {fileID: 21300000, guid: 52fa11a8f2ade2842b7b1809bf72ebe3, type: 3}
+  difficulty: 3
+  category: 3
+  estimatedSeconds: 75
+  sellPrice: 55000
+  unlock: {fileID: 11400000, guid: a82273bf0d1594d49913da63847f7103, type: 2}
+  ingredients:
+  - ingredient: {fileID: 11400000, guid: f3c444202aa9a2b42b57126f0f5161a9, type: 2}
+    quantity: 1
+  - ingredient: {fileID: 11400000, guid: 57f74e5dd55b67e40b24bcfa0b476220, type: 2}
+    quantity: 1
+  - ingredient: {fileID: 11400000, guid: b594cb95e5153f848ad9e2650388a09f, type: 2}
+    quantity: 2
+  - ingredient: {fileID: 11400000, guid: 58fdb1549c54e4c40b8587f857ab4690, type: 2}
+    quantity: 3
+  - ingredient: {fileID: 11400000, guid: 5966fc36e904bd44e80666177c7d1e4c, type: 2}
+    quantity: 1
+  - ingredient: {fileID: 11400000, guid: 94b96bcb9630d7c43bbdb896367c7fc5, type: 2}
+    quantity: 3
+  - ingredient: {fileID: 11400000, guid: c9ccfe5b170254e4889165e073bd1a4d, type: 2}
+    quantity: 2
+  - ingredient: {fileID: 11400000, guid: 7b592a086e7bdfb469404628a3c6a6d6, type: 2}
+    quantity: 2
+  - ingredient: {fileID: 11400000, guid: e1057fedebd49674a890744eb76ffea5, type: 2}
+    quantity: 1
+  preparationSteps:
+  - "N\u01B0\u1EDBng b\xE1nh m\xEC \u0111\u1EBFn khi v\xE0ng gi\xF2n."
+  - "Ph\u1EBFt b\u01A1 v\xE0 pate \u0111\u1EC1u kh\u1EAFp m\u1EB7t b\xE1nh."
+  - "C\u1EAFt d\u01B0a leo th\xE0nh l\xE1t \u0111\u1EC1u nhau."
+  - "X\u1EBFp nh\xE2n: 2 th\u1ECBt n\u01B0\u1EDBng, 3 ch\u1EA3 l\u1EE5a, 1 tr\u1EE9ng
+    \u1ED1p la, 3 l\xE1t d\u01B0a leo, 2 \u0111\u1ED3 chua, 2 ng\xF2 r\xED, 1 \u1EDBt."
+  - "Giao b\xE1nh cho kh\xE1ch khi c\xF2n n\xF3ng."

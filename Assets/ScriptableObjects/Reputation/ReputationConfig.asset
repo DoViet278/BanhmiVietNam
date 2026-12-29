@@ -1,0 +1,121 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33caee92c4cea6f43b587fa2458f56a2, type: 3}
+  m_Name: ReputationConfig
+  m_EditorClassIdentifier: BanhMi.Runtime::BanhMi.ReputationConfig
+  levels:
+  - displayName: "Qu\xE1n M\u1EDBi M\u1EDF"
+    requiredPoints: 0
+    description: "Qu\u1EA7y b\xE1nh m\xEC v\u1EEBa m\u1EDBi khai tr\u01B0\u01A1ng."
+    congratulation: "Qu\u1EA7y b\xE1nh m\xEC \u0111\xE3 m\u1EDF c\u1EEDa!"
+    customerMultiplier: 1
+    moneyReward: 0
+    unlocks: []
+    customerRemarks: []
+  - displayName: "Qu\xE1n \u0110\u01B0\u1EE3c Ch\xFA \xDD"
+    requiredPoints: 50
+    description: "Nhi\u1EC1u ng\u01B0\u1EDDi b\u1EAFt \u0111\u1EA7u bi\u1EBFt t\u1EDBi
+      qu\xE1n."
+    congratulation: "Qu\xE1n b\u1EAFt \u0111\u1EA7u \u0111\u01B0\u1EE3c nhi\u1EC1u
+      ng\u01B0\u1EDDi bi\u1EBFt t\u1EDBi!"
+    customerMultiplier: 1.1
+    moneyReward: 20000
+    unlocks:
+    - id: customer_office
+      type: 0
+      displayName: "Kh\xE1ch m\u1EDBi: Ch\u1ECB Mai (d\xE2n v\u0103n ph\xF2ng)"
+      available: 1
+      customer: {fileID: 11400000, guid: 7d9b8e0945a955d489b1ef3d65306b0b, type: 2}
+    - id: recipe_cold_cuts
+      type: 1
+      displayName: "C\xF4ng th\u1EE9c: B\xE1nh m\xEC th\u1ECBt ngu\u1ED9i"
+      available: 1
+      customer: {fileID: 0}
+    customerRemarks:
+    - "H\xE0ng x\xF3m ch\u1EC9 m\xECnh t\u1EDBi \u0111\xE2y n\xE8."
+    - "D\u1EA1o n\xE0y hay nghe nh\u1EAFc qu\xE1n m\xECnh l\u1EAFm."
+  - displayName: "Qu\xE1n \u0110\xF4ng Kh\xE1ch"
+    requiredPoints: 150
+    description: "\u0110\u1ECBa ch\u1EC9 \u0103n s\xE1ng quen thu\u1ED9c c\u1EE7a
+      c\u1EA3 khu."
+    congratulation: "Kh\xE1ch x\u1EBFp h\xE0ng m\u1ED7i ng\xE0y r\u1ED3i \u0111\xF3!"
+    customerMultiplier: 1.2
+    moneyReward: 40000
+    unlocks:
+    - id: recipe_chicken
+      type: 1
+      displayName: "C\xF4ng th\u1EE9c: B\xE1nh m\xEC g\xE0"
+      available: 1
+      customer: {fileID: 0}
+    customerRemarks:
+    - "Qu\xE1n \u0111\xF4ng gh\xEA, ch\u1EAFc l\xE0 ngon l\u1EAFm!"
+    - "\u0110i ngang th\u1EA5y \u0111\xF4ng n\xEAn m\xECnh gh\xE9 li\u1EC1n."
+  - displayName: "Qu\xE1n Ru\u1ED9t Khu Ph\u1ED1"
+    requiredPoints: 300
+    description: "Kh\xE1ch quen ng\xE0y n\xE0o c\u0169ng gh\xE9."
+    congratulation: "C\u1EA3 khu ph\u1ED1 \u0111\u1EC1u m\xEA b\xE1nh m\xEC c\u1EE7a
+      b\u1EA1n!"
+    customerMultiplier: 1.35
+    moneyReward: 60000
+    unlocks:
+    - id: customer_reviewer
+      type: 0
+      displayName: "Kh\xE1ch m\u1EDBi: Anh Khoa (chuy\xEAn review m\xF3n \u0103n)"
+      available: 1
+      customer: {fileID: 11400000, guid: 42d0236e138a50949b75fddbaa58f4b9, type: 2}
+    - id: recipe_special
+      type: 1
+      displayName: "C\xF4ng th\u1EE9c: B\xE1nh m\xEC \u0111\u1EB7c bi\u1EC7t"
+      available: 1
+      customer: {fileID: 0}
+    - id: special_orders
+      type: 2
+      displayName: "\u0110\u01A1n h\xE0ng \u0111\u1EB7c bi\u1EC7t"
+      available: 0
+      customer: {fileID: 0}
+    customerRemarks:
+    - "C\u1EA3 x\xF3m ai c\u0169ng khen b\xE1nh \u1EDF \u0111\xE2y!"
+    - "B\xE1nh m\xEC l\xE0 ph\u1EA3i gh\xE9 qu\xE1n n\xE0y th\xF4i."
+  - displayName: "Th\u01B0\u01A1ng Hi\u1EC7u N\u1ED5i Ti\u1EBFng"
+    requiredPoints: 500
+    description: "Nh\u1EAFc t\u1EDBi b\xE1nh m\xEC l\xE0 nh\u1EAFc t\u1EDBi qu\xE1n."
+    congratulation: "B\xE1nh m\xEC c\u1EE7a b\u1EA1n \u0111\xE3 th\xE0nh th\u01B0\u01A1ng
+      hi\u1EC7u!"
+    customerMultiplier: 1.5
+    moneyReward: 100000
+    unlocks:
+    - id: decoration_premium
+      type: 3
+      displayName: "Trang tr\xED qu\u1EA7y cao c\u1EA5p"
+      available: 1
+      customer: {fileID: 0}
+    customerRemarks:
+    - "\u0110i xa t\u1EDBi \u0111\xE2y ch\u1EC9 \u0111\u1EC3 \u0103n b\xE1nh c\u1EE7a
+      qu\xE1n!"
+    - "Qu\xE1n n\u1ED5i ti\u1EBFng qu\xE1 tr\u1EDDi, gi\u1EDD m\u1EDBi \u0111\u01B0\u1EE3c
+      th\u1EED."
+  ratingChanges:
+  - rating: 3
+    change: 5
+  - rating: 2
+    change: 3
+  - rating: 1
+    change: 1
+  - rating: 0
+    change: -2
+  impatientChange: -1
+  cancelledChange: -1
+  maximumLoss: 4
+  remarkInterval: 2
+  doubtfulRemarks:
+  - "Nghe n\xF3i d\u1EA1o n\xE0y b\xE1nh h\u01A1i th\u1EA5t th\u01B0\u1EDDng\u2026"
+  - "B\u1EA1n m\xECnh ch\xEA b\u1EEFa tr\u01B0\u1EDBc, nay m\xECnh th\u1EED coi sao."

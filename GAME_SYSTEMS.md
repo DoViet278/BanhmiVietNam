@@ -1,0 +1,474 @@
+# Các hệ thống của game
+
+Bánh Mì Việt Nam – Ông Chủ Ẩm Thực Đường Phố. Unity 6 (6000.3), URP, uGUI + TextMeshPro, Input System, màn hình dọc 1080×1920.
+Mã nguồn nằm trong `Assets/Scripts`, namespace `BanhMi`. Kế hoạch theo giai đoạn: xem `DEVELOPMENT_PLAN.md`.
+
+## 1. Sơ đồ
+
+```
+                       GameManager  (chỉ quyết định thứ tự)
+                            │
+   CookingManager ──SandwichCompleted──►│
+                            ▼
+                     OrderEvaluator.Evaluate(order)
+                            │  đọc IQualityDataSource:
+                            │    CookingManager, BreadToastingController, SpreadingController,
+                            │    SliceBowl, IngredientPlacementController
+                            │  chấm: QualityCriteriaRater → QualityScoreCalculator
+                            │  lời nhận xét: QualityFeedbackGenerator
+                            │  tiền: BusinessSettings.GetPayment + RewardConfig
+                            ▼
+                 sự kiện OrderEvaluated(order, result)
+                            ▼
+   GameManager.TryCollectPayment ──► DailyReportManager.RecordSale ──► MoneyManager
+                            ▼
+          OrderManager.CompleteOrder ── sự kiện OrderCompleted(order, result)
+              │            │              │               │
+         SaveManager  OrderEvaluator  OrderBubbleUI   TutorialManager   ReputationManager (mục 8)
+         (lưu)        (lịch sử)       + UIManager                       DailyMissionManager (mục 11)
+                            ▼
+      CustomerManager (biểu cảm, sự kiện CustomerSatisfied)
+                            ▼
+      GameManager.ResultReady ──► QualityResultUI ──nút Tiếp tục──► GameManager.ContinueAfterResult
+```
+
+## 2. Hệ thống và trách nhiệm
+
+| Hệ thống | Trách nhiệm | Không làm |
+|---|---|---|
+| `GameManager` | Pha trong ngày, trình tự giao bánh, khách kế tiếp | Chấm điểm, tính giá |
+| `OrderManager` | Đơn hiện tại, mã đơn, đóng đơn đúng một lần | Trả tiền |
+| `OrderTimer` | Đo thời gian làm bánh, dừng khi mở cửa sổ hoặc hội thoại | Chấm thời gian |
+| `CookingManager` | Nội dung ổ bánh, luật thêm/bớt, khóa khi giao | Chấm điểm |
+| `Interaction/*` | Nướng, phết, cắt, đặt nhân bằng tay; cung cấp số đo | Biết trọng số hay tiền |
+| `CookingProgressEvaluator` | Gợi ý bước tiếp theo | Chấm điểm (đã tách ra) |
+| `OrderEvaluator` | Gom số đo, chấm, tính thưởng, giữ 20 kết quả gần nhất | Sửa tiền, kho, UI |
+| `DailyReportManager` | Đường duy nhất để tiền ra/vào; sổ sách trong ngày | |
+| `MoneyManager` | Số dư | |
+| `InventoryManager`, `IngredientShopManager` | Kho, chợ | |
+| `BusinessProgressionManager` | Giữ danh sách công thức, nguyên liệu đã mở (nơi duy nhất) | Xét điều kiện công thức, giữ nâng cấp |
+| `ShopUpgradeManager` | Giữ cấp của mọi nâng cấp và cấp quán, bán cấp kế tiếp, là nơi duy nhất trả lời chỉ số quán (mục 10) | Biết tới UI |
+| `ShopVisuals` | Đổi hình nền, quầy, lò, đồ trang trí theo cấp | Có luật chơi |
+| `RecipeUnlockManager` | Xét điều kiện, mở công thức, nhớ ngày mở và món mới, đếm đơn đã phục vụ, thực đơn hôm nay | Biết tới UI |
+| `SaveManager`, `SaveFile` | Chép trạng thái ra/vào JSON | Có luật chơi riêng |
+| `QualityResultUI` | Hiện kết quả, nút Tiếp tục | Tính toán |
+| `ReputationManager` | Điểm danh tiếng, cấp, lịch sử; mỗi đơn tính một lần | Trả thưởng, biết tới UI |
+| `ReputationRewardManager` | Trao thưởng từng cấp đúng một lần, trả lời "đã mở khóa chưa" | Tính điểm |
+| `ReputationEffects` | Số khách thêm trong ngày, lời khách nhắc tới quán | Tạo hàng khách |
+| `DailyMissionManager` | Phát nhiệm vụ mỗi sáng, theo dõi tiến độ qua event, cho nhận thưởng đúng một lần (mục 11) | Chấm điểm, giữ tiền, biết tới UI |
+| `MissionRewardManager` | Trao tiền, danh tiếng, nguyên liệu qua các hệ thống giữ chúng | Quyết định có được nhận hay không |
+
+## 3. Sự kiện
+
+Dùng event C# thường, đăng ký trong `OnEnable`, hủy trong `OnDisable`.
+
+| Yêu cầu | Event trong dự án | Tham số |
+|---|---|---|
+| OnOrderStarted | `OrderManager.OrderStarted` | `OrderData` |
+| OnIngredientAdded | `CookingManager.PortionAdded` | nguyên liệu, số lượng mới |
+| OnIngredientRemoved | `CookingManager.PortionRemoved` | nguyên liệu, số lượng mới |
+| OnCookingActionCompleted | `CookingInteractionManager.ActionCompleted` | `CookingAction`, nguyên liệu (null khi nướng) |
+| OnOrderEvaluated | `OrderEvaluator.OrderEvaluated` | `OrderData`, `QualityEvaluationResult` |
+| OnOrderCompleted | `OrderManager.OrderCompleted` (đã chấm **và** đã trả tiền) | `OrderData`, `QualityEvaluationResult` |
+| OnCustomerSatisfied | `CustomerManager.CustomerSatisfied` | `CustomerData`, `QualityEvaluationResult` |
+| OnDayStarted | `GameManager.DayStarted` (không phát khi mở lại ngày đang chơi) | số ngày |
+| OnDayEnded | `GameManager.DayEnded` | `DailyReport` |
+| Hủy đơn | `OrderManager.OrderCancelled` | `OrderData` |
+| Đóng màn hình kết quả | `GameManager.ResultClosed` | – |
+| OnReputationChanged | `ReputationManager.ReputationChanged` | `ReputationChange` (điểm và cấp cũ/mới, lý do, đơn hàng) |
+| OnReputationLevelChanged | `ReputationManager.LevelChanged` (cả lên và xuống) | `ReputationChange` |
+| OnReputationMilestoneReached | `ReputationManager.MilestoneReached` (lần đầu tới mỗi cấp) | số cấp, `ReputationLevelData` |
+| OnReputationRewardClaimed | `ReputationRewardManager.RewardClaimed` | số cấp, `ReputationLevelData` |
+| Mở khóa nội dung | `ReputationRewardManager.ContentUnlocked` | `ReputationUnlock` |
+| OnRecipeUnlocked | `RecipeUnlockManager.RecipeUnlocked` (mỗi món một lần, không phát khi tải game) | `RecipeData` |
+| OnRecipeProgressChanged | `RecipeUnlockManager.ProgressChanged` | – |
+| OnRecipeBookUpdated | `RecipeUnlockManager.BookUpdated` | – |
+| OnRecipeSelected | `RecipeBookUI.RecipeSelected` | `RecipeData` |
+| OnShopUpgradePurchased, OnUpgradeLevelChanged | `ShopUpgradeManager.UpgradePurchased` (đã trả tiền và đã áp dụng; không phát khi tải game) | `UpgradeData`, cấp mới |
+| OnShopLevelChanged, OnShopStageUnlocked | `ShopUpgradeManager.StageChanged` | `ShopStageData` |
+| OnShopStatsChanged | `ShopUpgradeManager.Changed` (cả sau khi tải game) | – |
+| Đủ điều kiện nâng cấp | `ShopUpgradeManager.LevelUnlocked` (một lần mỗi cấp) | `UpgradeData`, cấp |
+| OnDailyMissionsGenerated | `DailyMissionManager.MissionsGenerated` (chỉ khi phát bộ mới) | số ngày |
+| OnMissionProgressChanged | `DailyMissionManager.MissionProgressChanged` | `DailyMissionRuntimeData` |
+| OnMissionCompleted | `DailyMissionManager.MissionCompleted` (một lần, không phát khi tải game) | `DailyMissionRuntimeData` |
+| OnMissionRewardClaimed | `DailyMissionManager.MissionRewardClaimed` (thưởng đã trao đủ) | `DailyMissionRuntimeData` |
+| OnDailyMissionSetChanged | `DailyMissionManager.MissionSetChanged` (ngày mới, game mới, tải game) | – |
+
+Hai event thêm/bớt nguyên liệu có sẵn từ trước nên giữ tên cũ, không tạo event trùng. Cấp nâng cấp chỉ đổi khi mua, và cấp quán chỉ đổi khi lên đời, nên hai cặp tên của quán dùng chung một event.
+
+## 4. Dữ liệu
+
+| Loại | Ở đâu |
+|---|---|
+| Cấu hình tĩnh (ScriptableObject) | `IngredientData`, `RecipeData`, `RecipeUnlockData`, `CustomerData`, `CustomerFeedbackData`, `ToastSettings`, `CuttingSettings`, `BusinessSettings`, `ProgressionData`, `UpgradeData`, `ShopStageData`, `QualityEvaluationConfig`, `QualityFeedbackData`, `RewardConfig`, `ReputationConfig`, `DailyMissionData`, `DailyMissionConfig` |
+| Trạng thái khi chơi (class C#) | `OrderData`, `Sandwich`, `CookingQualityData`, `QualityEvaluationResult`, `DailyReport`, `OrderReward`, `RecipeRuntimeData`, `ShopUpgradeRuntimeData`, `DailyMissionRuntimeData` (ba loại cuối cũng được lưu) |
+| Dữ liệu lưu | `SaveData` (JSON, có bản `.bak`) |
+
+Lưu hiện có: tiền, kho, ngày, số khách, pha, đơn kế tiếp, mở khóa, nâng cấp, hướng dẫn, sổ trong ngày (có điểm và tiền thưởng), 20 kết quả chấm gần nhất, danh tiếng và số khách thêm trong ngày, nhiệm vụ. File lưu cũ vẫn mở được. Hệ thống mới (khách quen) chỉ cần thêm trường vào `SaveData`, rồi chép ra/vào trong `SaveManager.Capture` và `Apply`.
+
+## 5. Chấm điểm
+
+`Điểm = Tổng(trọng số × điểm) / Tổng(trọng số)`, chỉ tính tiêu chí áp dụng được.
+
+| Tiêu chí | Trọng số | Cách chấm | Khi nào bỏ qua |
+|---|---|---|---|
+| Đúng nguyên liệu | 30 | % loại có mặt; −20 cho mỗi loại không ai gọi | – |
+| Đúng số lượng | 15 | Trung bình từng loại nhân theo độ lệch | Món chỉ có đồ phết |
+| Nướng bánh | 15 | Chưa nướng 0, non 40, hơi non 70, vàng 100, hơi sậm 70, cháy 0 | Không có số đo |
+| Phết bơ / Phết pate / Sốt mayonnaise | 10 mỗi loại | Đủ và đều 100, hơi thiếu 80, thiếu, dồn một bên hoặc quá nhiều 55, gần như không 20, không có 0 | Khách không gọi |
+| Cắt rau củ | 10 | Mỗi lát: chuẩn 100, hơi lệch 75, lệch nhiều 40; không cắt 0 | Món không có dưa leo |
+| Cách xếp nhân | 5 | Trừ điểm khi lòi ra ngoài, chồng cùng một loại, dồn một chỗ | Không đặt miếng nào |
+| Thời gian | 5 | ≤75 giây 100, ≤120 giây 80, ≤200 giây 50, lâu hơn 0 (nhân với độ kiên nhẫn) | Không đo |
+
+Xếp loại: 90 Xuất sắc (3 sao), 75 Ngon (2 sao), 50 Tạm được (1 sao), dưới 50 Chưa đạt.
+
+Tiền: giá bán (vẫn giảm khi sai nhân theo `BusinessSettings`) + thưởng 10% từ 90 điểm hoặc 5% từ 75 điểm + 1.000đ khi đạt 100. Sai món đến mức bị trừ giá thì không có thưởng.
+
+### Chống trả tiền hai lần
+1. `CookingManager` khóa ngay khi giao.
+2. `OrderData.Evaluation` chỉ được gán một lần.
+3. `GameManager.TryCollectPayment` chỉ trả tiền khi đơn vẫn là đơn hiện tại, sau đó đóng đơn.
+
+## 6. Chỉnh trong Inspector
+
+| Muốn đổi | Mở asset (trong `Assets/ScriptableObjects`) |
+|---|---|
+| Trọng số, mức xếp loại, dung sai số lượng, điểm từng mức, thời gian | `Quality/QualityEvaluationConfig` |
+| Câu nhận xét | `Quality/QualityFeedback` (`{ingredient}`, `{actual}`, `{expected}`) |
+| Tiền thưởng | `Quality/RewardConfig` |
+| Thời điểm vàng / sậm / cháy | `Settings/ToastSettings` |
+| Độ dày lát cắt | `Settings/CuttingSettings` |
+| Độ phủ lý tưởng và tối đa của bơ, pate, sốt | `Ingredients/Ingredient_…` → Spread |
+| Lời khách, độ kiên nhẫn | `Customers/Feedback_…`, `Customers/Customer_…` |
+
+**Chú ý:** menu `Banh Mi > Rebuild Prototype Scene and Data` ghi lại scene, prefab và các giá trị mặc định (trọng số, xếp loại, câu nhận xét, mức thưởng %, lời khách, độ phủ). Nếu đã chỉnh tay, hãy sửa cả trong `Assets/Scripts/Editor/PrototypeQualityBuilder.cs` (danh tiếng: `PrototypeReputationBuilder.cs`, công thức: `PrototypeRecipeBuilder.cs`) hoặc đừng chạy menu này.
+
+### Tạo asset mới
+Chuột phải trong cửa sổ Project > `Create > Banh Mi`, chọn `Quality Evaluation Config`, `Quality Feedback`, `Reward Config` hoặc `Customer Feedback`. Ba loại đầu được gán ở `Systems/OrderEvaluator`; cấu hình chấm điểm còn phải gán ở `Canvas/QualityResult`. Lời khách được gán ở `CustomerData > Feedback`.
+
+### Thêm một thao tác nấu mới vào phần chấm điểm
+1. Thêm phần số đo vào `CookingQualityData`; để null nghĩa là "chưa đo".
+2. Cho controller thực hiện `IQualityDataSource`, rồi thêm nó vào `Systems/OrderEvaluator > Sources`.
+3. Thêm giá trị vào cuối `QualityCriterionId` và một hàm chấm trong `QualityCriteriaRater`.
+4. Thêm dòng tiêu chí trong `QualityEvaluationConfig`, và câu nhận xét nếu cần. Màn hình kết quả có sẵn 9 dòng.
+
+## 7. Scene `Gameplay`
+
+- `Systems`: thêm `OrderEvaluator`, `OrderTimer`.
+- `Canvas/QualityResult`: màn hình kết quả mới, thay thẻ điểm nhỏ `QualityResult` từng nằm trong khu nấu.
+- `Systems`: thêm `ReputationManager`, `ReputationRewardManager`, `ReputationEffects`.
+- Hàng `ReputationBar` nằm giữa thanh trên cùng và khu khách. `CustomerArea/ReputationNote` là nhãn cộng/trừ điểm.
+- `Canvas/ReputationDetails` (bảng danh tiếng) và `Canvas/ReputationLevelUp` (màn hình lên cấp).
+- `Systems/RecipeUnlockManager`; `Canvas/RecipeBook` (sổ công thức) và `Canvas/RecipeUnlocked` (thông báo món mới). Nút mở sổ: `RecipeBookButton` ở hàng danh tiếng, `ShopRecipeBookButton` ở cửa hàng.
+
+## 8. Danh tiếng
+
+```
+OrderCompleted / OrderCancelled ──► ReputationManager ──ReputationChanged──► ReputationBarUI (nhãn cộng/trừ)
+                                       │  │  └─LevelChanged────► ReputationLevelUpUI (ghi nhớ cấp cũ)
+                                       │  └─MilestoneReached───► ReputationRewardManager ──► tiền, mở khóa
+                                       │                    └──► ReputationLevelUpUI (hiện sau màn hình kết quả)
+                                       └─Changed──► SaveManager, các UI
+```
+
+### Điểm
+
+| Tình huống | Điểm |
+|---|---|
+| Xuất sắc / Ngon / Tạm được / Chưa đạt | +5 / +3 / +1 / −2 |
+| Khách chờ quá lâu (điểm thời gian bằng 0) | thêm −1 |
+| Đóng quầy khi khách đang chờ | −1 |
+| `CustomerData > Reputation Influence` | nhân điểm theo xếp loại (Anh Khoa: ×2) |
+
+Một đơn không trừ quá 4 điểm; tổng điểm không xuống dưới 0. Danh tiếng không mua được bằng tiền.
+
+### Cấp
+
+| Cấp | Điểm | Khách | Tiền thưởng | Mở khóa |
+|---|---|---|---|---|
+| 1 Quán Mới Mở | 0 | ×1 | – | – |
+| 2 Quán Được Chú Ý | 50 | ×1,1 | 20.000đ | Khách Chị Mai, bánh mì thịt nguội |
+| 3 Quán Đông Khách | 150 | ×1,2 | 40.000đ | Bánh mì gà |
+| 4 Quán Ruột Khu Phố | 300 | ×1,35 | 60.000đ | Khách Anh Khoa, bánh mì đặc biệt (còn cần 3 công thức khác), đơn đặc biệt (sắp ra mắt) |
+| 5 Thương Hiệu Nổi Tiếng | 500 | ×1,5 | 100.000đ | Trang trí quầy cao cấp (nâng cấp `decoration` cấp 2, còn cần quán cấp 3) |
+
+- Cấp luôn được tính từ điểm, không lưu riêng. Tụt cấp vẫn giữ thưởng và nội dung đã mở; lên lại không nhận thưởng lần hai.
+- Tiền thưởng ghi vào mục "Tiền được tặng", không tính là lãi.
+- Số khách thêm được chốt đầu ngày và được lưu, nên đổi cấp giữa ngày không làm đổi hàng khách. Phần lẻ được cộng dồn: 4 khách × 1,1 là thêm 2 khách mỗi 5 ngày.
+- Lời khách: cứ 2 đơn có một khách nhắc tới danh tiếng. Tổng 3 thay đổi gần nhất âm thì khách tỏ ra ngần ngại.
+
+### Lưu
+`SaveData.reputation`: `points`, `lifetimeEarned`, `highestLevel`, `claimedLevels`, `lastOrderId`, `history` (20 thay đổi gần nhất). `SaveData.extraCustomers`: số khách thêm của ngày đang chơi. File cũ thiếu hai trường này thì bắt đầu từ 0 điểm, cấp 1. `version` vẫn là 1 vì chỉ thêm trường.
+
+Chống cộng hai lần: mã đơn chỉ tăng, nên đơn có mã ≤ `lastOrderId` bị bỏ qua, kể cả sau khi mở lại game.
+
+### Chỉnh trong Inspector
+Tất cả nằm trong `Assets/ScriptableObjects/Reputation/ReputationConfig`. Asset này phải được gán ở `Systems/ReputationManager > Config`. Tạo asset mới: `Create > Banh Mi > Reputation Config`. Bảng danh tiếng có sẵn 5 dòng; thêm cấp thứ 6 thì nhân bản một dòng trong `ReputationDetails` và gán vào `Rows`.
+
+### Nối hệ thống sau này
+- Hỏi `ReputationRewardManager.IsUnlocked("special_orders")`, hoặc nghe `ContentUnlocked`. Khi tính năng đã có, bật `Available` trong config để bỏ chữ "sắp ra mắt".
+- Điều kiện theo danh tiếng: đọc `ReputationManager.Points`, `Level`, `HighestLevel`.
+- Loại khách mới (gia đình, sinh viên…): tạo `CustomerData`, rồi thêm một unlock kiểu `Customer`.
+
+## 9. Công thức và mở khóa
+
+```
+OrderCompleted ─────┐
+ReputationChanged ──┤                          ┌─ RecipeUnlockRules (so điều kiện, không đụng scene)
+DayStarted ─────────┼─► RecipeUnlockManager ───┤
+DayEnded ───────────┤                          └─ BusinessProgressionManager.UnlockRecipe
+Tải game xong ──────┘                                (thêm công thức + nguyên liệu nó cần)
+                                                          │ RecipeUnlocked
+        SaveManager ◄── BookUpdated ── RecipeUnlockManager ◄┘
+        RecipeBookUI ◄─ BookUpdated, ProgressChanged
+        RecipeUnlockedUI ◄─ RecipeUnlocked (đợi đóng màn hình kết quả và màn hình lên cấp)
+        OrderManager ── CollectMenu ──► chỉ các món đang có trong thực đơn
+```
+
+### Các món
+
+| ID | Món | Giá | Điều kiện |
+|---|---|---|---|
+| `classic`, `grilled_pork`, `spicy` | Truyền thống, Thịt nướng, Cay | 25.000đ, 32.000đ, 28.000đ | Có sẵn |
+| `cold_cuts` | Thịt nguội | 34.000đ | 50 danh tiếng |
+| `egg` | Trứng | 33.000đ | 10 đơn đã phục vụ |
+| `meatball` | Xíu mại | 38.000đ | Ngày 3 |
+| `chicken` | Gà | 40.000đ | 150 danh tiếng |
+| `special` | Đặc biệt | 55.000đ | 300 danh tiếng, và đã mở `cold_cuts`, `egg`, `chicken` |
+
+Ba nguyên liệu mới (trứng ốp la, xíu mại, thịt gà) đặt bằng tay như chả lụa, và chỉ xuất hiện khi có món cần tới.
+
+### Luật
+- Mọi điều kiện được đánh dấu phải đạt cùng lúc. Các món đủ điều kiện mở trong cùng một lần xét; món này là điều kiện của món kia cũng được.
+- Đã mở thì không bao giờ khóa lại, kể cả khi danh tiếng giảm.
+- Mở khi quầy đang bán hoặc ở báo cáo cuối ngày: khách gọi món **từ ngày hôm sau**, để người chơi kịp mua nguyên liệu. Mở vào buổi sáng: bán ngay hôm đó.
+- Khách ưu tiên gọi món mà kho đủ, hoặc quán còn đủ tiền mua phần thiếu (`IngredientShopManager.CanSupply`). Không món nào làm được thì theo thứ tự thực đơn.
+
+### Dữ liệu
+- `RecipeData`: thông tin cố định của món. `Unlock` để trống nghĩa là có sẵn từ đầu.
+- `RecipeUnlockData`: điều kiện. Không chứa ID công thức, vì `RecipeData > Unlock` đã trỏ tới nó.
+- `RecipeRuntimeData`: `recipeId`, `unlockedDay`, `menuDay`, `announced` (đã xác nhận thông báo), `isNew` (chưa xem trang món). Chỉ có cho món mở trong lúc chơi. Trạng thái "đã mở" chỉ nằm ở `BusinessProgressionManager`.
+
+### Lưu
+`SaveData.unlockedRecipes` (có từ trước), `recipes` (danh sách `RecipeRuntimeData`), `completedOrders`, `currentRecipe` (món khách đang chờ). File cũ thiếu `completedOrders` thì dùng `orderIndex`, tức số thứ tự đơn kế tiếp, nên có thể lệch một đơn hoặc tính cả đơn đã hủy. Món đủ điều kiện sẽ mở và báo một lần ngay khi tải. `version` vẫn là 1.
+
+### Tạo một công thức
+1. Project > chuột phải > `Create > Banh Mi > Recipe`, đặt trong `Assets/ScriptableObjects/Recipes`.
+2. Điền `Id` (duy nhất, không đổi về sau), `Display Name`, `Description`, `Order Line`, `Icon`, `Preview Image`, `Difficulty`, `Category`, `Estimated Seconds`, `Sell Price`.
+3. `Ingredients`: chọn nguyên liệu và số lượng, tối đa 9 loại (trang công thức có 10 ô, một ô là bánh mì). Đồ phết để số lượng 1. Dưa leo thì chọn lát dưa leo.
+4. `Preparation Steps`: mỗi dòng một bước, không cần đánh số.
+5. Thêm asset vào `ProgressionData > Recipes`. Thứ tự ở đây là thứ tự trong sổ và trong thực đơn.
+6. Nguyên liệu phải có trong `IngredientCatalog`. Nguyên liệu mới đặt `Unlock Level` là 2 để ẩn tới khi có món cần.
+
+### Tạo điều kiện mở khóa
+1. `Create > Banh Mi > Recipe Unlock`.
+2. `Conditions`: đánh dấu một hoặc nhiều loại. Chỉ số của loại được đánh dấu mới được dùng.
+3. Điền `Required Reputation`, `Required Day`, `Required Completed Orders`, `Required Money` (chỉ cần có đủ, không bị trừ) hoặc `Required Recipes`.
+4. Kéo asset vào `RecipeData > Unlock`. Không đánh dấu loại nào nghĩa là món chỉ mở bằng nâng cấp quán (`Unlocked Recipes` của một cấp). Loại `Shop Level` mở món khi quán đạt cấp `Required Shop Level`.
+5. Nếu mở theo danh tiếng, sửa cả dòng giới thiệu ở `ReputationConfig > Unlocks` để màn hình lên cấp nói đúng. Dòng đó chỉ để hiển thị; một test EditMode báo lỗi khi hai nơi lệch nhau.
+
+### Nối trong Inspector (menu Rebuild đã làm sẵn)
+
+| Object | Trường |
+|---|---|
+| `Systems/RecipeUnlockManager` | `Progression`, `Reputation`, `Orders`, `Game`, `Progress`, `Money` |
+| `Systems/OrderManager` | `Recipe Book` = `RecipeUnlockManager` |
+| `Systems/SaveManager` | `Recipes` = `RecipeUnlockManager` |
+| `Canvas/RecipeBook` (`RecipeBookUI`) | `Recipes`, `Interaction`, `Root`, `Window`, `List View`, `Count Text`, `Scroll`, `Card Prefab` = `Prefabs/UI/RecipeCard`, `Page`, `Back Button`, `Back Label` |
+| `RecipePage` (`RecipePageUI`) | `Catalog`, ảnh, chữ, và 10 ô `Ingredients` (ô đầu là bánh mì) |
+| `Canvas/RecipeUnlocked` (`RecipeUnlockedUI`) | `Recipes`, `Game`, `Level Up`, `Interaction`, ảnh, chữ, `Confirm Button` |
+| Nút mở sổ bất kỳ (`RecipeBookButtonUI`) | `Recipes`, `Book`, `Button`, `Badge`, `Count Text` |
+
+Thêm nút mở sổ ở nơi khác: gắn `RecipeBookButtonUI` vào nút rồi gán 5 trường trên, không cần code.
+
+## 10. Nâng cấp quán
+
+```
+UpgradeScreenUI ── TryPurchase(nâng cấp, cấp muốn mua) ──► ShopUpgradeManager
+                                                             │ kiểm tra: cấp, điều kiện, tiền
+                                                             │ tăng cấp ─► DailyReportManager.TryPayUpgrade ─► MoneyManager
+                                                             │ tiền không trừ được ─► trả cấp về như cũ
+                                                             ▼
+      Changed ─► TopBarUI, IngredientShopUI, UpgradeScreenUI, ShopVisuals, SaveManager
+      UpgradePurchased ─► RecipeUnlockManager (xét món mở theo cấp quán)
+      GetStat(chỉ số) ◄── GameManager, ReputationEffects, IngredientShopManager, OrderEvaluator, các thao tác nấu
+```
+
+### Chỉ số
+Giá trị = giá trị gốc trong `BusinessSettings` + tổng `Bonuses` của mọi cấp đã mua. Tổng được tính lại từ danh sách cấp mỗi lần hỏi, không cộng dồn vào đâu cả, nên tải game hay hỏi nhiều lần không thể áp dụng hai lần. ScriptableObject không bao giờ bị sửa lúc chơi.
+
+| `ShopStat` | Gốc | Nơi dùng |
+|---|---|---|
+| `CustomersPerDay` | 4 | `GameManager`: số khách trong ngày, tức hàng khách |
+| `CustomerAttraction` | 1 | `ReputationEffects.PlanDay`: cộng với phần thêm của danh tiếng (1,2 và +10% thành 1,3), chốt đầu ngày |
+| `StorageCapacity` | 30 | `IngredientShopManager`: số phần tối đa **mỗi loại** khi mua. Không bao giờ bỏ bớt hàng đang có |
+| `ToastingSpeed` | 1 | `BreadToastingController`: tốc độ trước khi bánh vàng |
+| `GoldenTime` | 1 | `BreadToastingController`: thời gian bánh vàng giòn trước khi cháy |
+| `CuttingTolerance` | 1 | `CucumberCuttingController`: độ nghiêng của nhát cắt còn được nhận |
+| `SpreadLength` | 1 | `SpreadingController`: quãng phết của một lần lấy |
+| `CustomerPatience` | 1 | `OrderEvaluator`: mốc thời gian của tiêu chí Thời gian |
+
+Dụng cụ chỉ giúp thao tác dễ hoặc nhanh hơn, không tự cộng điểm chất lượng.
+
+**Chưa có tác dụng, vì game chưa có cơ chế tương ứng:**
+- Phục vụ nhiều khách cùng lúc (`Service Efficiency`): quầy chỉ có một đơn mỗi lúc. Hàng khách được hiểu là số khách của ngày.
+- Tốc độ chiên, hấp: chỉ có thao tác nướng bánh.
+- `Shop Appearance Level`: không phải chỉ số riêng; dùng `ShopUpgradeManager.ShopLevel`.
+
+Thêm chỉ số: thêm giá trị vào **cuối** `ShopStat`, thêm chữ ở `UpgradeFormat.Bonus`, giá trị gốc ở `BusinessSettings.GetBaseValue` nếu khác 1, rồi cho hệ thống liên quan gọi `GetStat`.
+
+### Các nâng cấp
+
+| ID | Tab | Cấp: giá → tác dụng (điều kiện) |
+|---|---|---|
+| `bigger_sign` Biển hiệu | Cơ sở | 1: 60.000đ → +2 khách. 2: 130.000đ → +5% sức hút (quán 2). 3: 260.000đ → +5% (quán 3, 150 danh tiếng) |
+| `storage` Tủ nguyên liệu | Cơ sở | 1: 40.000đ → +15 chỗ. 2: 90.000đ → +20 (quán 2). 3: 200.000đ → +30 (quán 3) |
+| `decoration` Trang trí quầy | Cơ sở | 1: 70.000đ → +5% sức hút (30 danh tiếng). 2: 320.000đ → +5%, +10% kiên nhẫn (500 danh tiếng, quán 3) |
+| `faster_oven` Lò nướng | Thiết bị | 1: 50.000đ → +25% tốc độ. 2: 120.000đ → +25%, +25% thời gian vàng (quán 2). 3: 260.000đ → +50%, +25% (quán 3) |
+| `chef_knife` Dao thái | Thiết bị | 1: 45.000đ → +15%. 2: 110.000đ → +15% (100 danh tiếng) |
+| `butter_knife` Dao phết và chai sốt | Thiết bị | 1: 40.000đ → +25%. 2: 100.000đ → +25% (quán 2). 3: 220.000đ → +50% (quán 4) |
+| `waiting_area` Ghế chờ | Phục vụ | 1: 50.000đ → +15%. 2: 120.000đ → +15% (quán 2). 3: 240.000đ → +20% (quán 4) |
+| `menu_board` Bảng thực đơn | Phục vụ | 1: 60.000đ → +5% sức hút (món trứng). 2: 180.000đ → +5% (món gà, quán 3) |
+| `serving_counter` Quầy phục vụ | Phục vụ | 1: 110.000đ → +1 khách (quán 2, ghế chờ 1) |
+
+### Năm cấp quán
+
+| Cấp | Tên | Giá | Điều kiện | Tác dụng |
+|---|---|---|---|---|
+| 1 | Xe Bánh Mì Nhỏ | – | – | – |
+| 2 | Xe Bánh Mì Mới | 120.000đ | 50 danh tiếng, ngày 3 | +10 chỗ, +5% kiên nhẫn |
+| 3 | Sạp Bánh Mì | 300.000đ | 150 danh tiếng, ngày 6, biển hiệu 2 | +15 chỗ, +5% sức hút |
+| 4 | Tiệm Bánh Mì | 650.000đ | 300 danh tiếng, ngày 10, lò 2, món thịt nguội | +1 khách, +20 chỗ |
+| 5 | Thương Hiệu Bánh Mì | 1.200.000đ | 500 danh tiếng, ngày 15, quầy phục vụ 1, món đặc biệt | +5% sức hút, +10% kiên nhẫn, +30 chỗ |
+
+Cấp quán là một nâng cấp bình thường (`shop_stage`), nên dùng chung luật mua, lưu và điều kiện. Cấp quán = 1 + cấp của nó.
+
+### Dữ liệu
+- `UpgradeData`: phần cố định của một nâng cấp và danh sách `Levels` (giá, tác dụng, điều kiện, món hoặc nguyên liệu mở kèm).
+- `ShopStageData`: tên, mô tả, điểm mới, hình của một cấp quán. Giá và điều kiện nằm ở `Upgrade_shop_stage`.
+- `ShopUpgradeRuntimeData`: `upgradeId`, `level`, `moneySpent`, `unlockedLevel` (cấp cao nhất từng đủ điều kiện; giảm danh tiếng về sau không khóa lại).
+- Phần `ShopData` (cấp, loại, tên quán, tổng số nâng cấp) không lưu riêng mà đọc từ `ShopUpgradeManager`: `ShopLevel`, `Stage`, `TotalUpgrades`, `TotalMoneySpent`.
+
+### Lưu
+`SaveData.shopUpgrades` là danh sách `ShopUpgradeRuntimeData`. Trường cũ `upgrades` (chỉ có ID) vẫn được ghi; file chỉ có trường cũ thì mỗi ID thành cấp 1. ID không còn trong game bị bỏ qua. `version` vẫn là 1.
+
+### Tạo một nâng cấp
+1. `Create > Banh Mi > Shop Upgrade`, đặt trong `Assets/ScriptableObjects/Progression`.
+2. Điền `Id` (duy nhất, không đổi về sau), `Display Name`, `Description`, `Icon`, `Preview Image` (để trống thì dùng icon), `Category`, bật `Available`.
+3. `Levels`: mỗi dòng là một cấp, số dòng là cấp tối đa. Điền `Price`; `Bonuses` là phần **cộng thêm** của riêng cấp đó (0,2 nghĩa là +20% với chỉ số có gốc là 1).
+4. `Requirements` của cấp: `Reputation`, `Business Day`, `Shop Level`, `Upgrades`, `Recipes`. Để 0 hoặc trống nghĩa là không cần.
+5. Thêm asset vào `BusinessProgression > Upgrades`. Thứ tự ở đây là thứ tự trên màn hình.
+
+Menu `Banh Mi/Rebuild Prototype Scene and Data` ghi lại số liệu mặc định từ `PrototypeUpgradeBuilder`. Muốn giữ số đã chỉnh thì sửa ở đó, hoặc đừng chạy menu này.
+
+### Gán hình
+- Cấp quán: `ScriptableObjects/Progression/Stage_*`: `Preview Image` (640×500), `Background` (1440×1400), `Counter` (64×220, cắt lát giống `Environment/counter`). Để trống thì giữ hình của scene.
+- Thiết bị, đồ trang trí: `UpgradeData > Scene Sprites`, dòng đầu là hình của cấp 1. Hiện dùng cho lò nướng và đồ trang trí.
+- Vật mới trong scene: thêm `Image`, rồi thêm một dòng trong `Systems/ShopVisuals > Pictures` (`Upgrade`, `Image`, `Hidden At Start`).
+- Hình hiện có là hình vẽ riêng cho bản thử, thay bằng cách gán sprite khác. Biển hiệu nằm trong hình nền của cấp quán, nên nâng cấp Biển hiệu chưa đổi hình riêng trong scene.
+
+### Nối trong Inspector (menu Rebuild đã làm sẵn)
+
+| Object | Trường |
+|---|---|
+| `Systems/ShopUpgradeManager` | `Data` = `BusinessProgression`, `Settings` = `BusinessSettings`, `Money`, `Accounts`, `Reputation`, `Progress`, `Progression`, `Game` |
+| `GameManager`, `IngredientShopManager`, `ReputationEffects`, `RecipeUnlockManager`, `OrderEvaluator`, `SaveManager`, `TopBarUI`, ba bộ điều khiển nướng/phết/cắt | `Upgrades` = `ShopUpgradeManager` |
+| `IngredientShopUI` | `Shop Upgrades` = `ShopUpgradeManager` (`Upgrades` là màn hình nâng cấp) |
+| `BusinessProgression` | `Upgrades`, `Stages` (5 dòng), `Stage Upgrade` = `Upgrade_shop_stage` |
+| `Canvas/Upgrades` (`UpgradeScreenUI`) | `Upgrades`, `Reputation`, `Money`, `Interaction`, `Confirm`, `Success`, `Toast`, `Root`, `Window`, `Info`, `Scroll`, `Item Prefab` = `Prefabs/UI/UpgradeItem`, `Close Button`, `Tabs` (4 nút theo thứ tự `UpgradeCategory`) |
+| `ShopInfo` (`ShopInfoUI`) | Ảnh, chữ, `Progress Bar` |
+| `UpgradeSuccess` (`UpgradeSuccessUI`) | `Interaction`, `Root`, `Window`, `Glow`, ảnh, chữ, `Continue Button` |
+| `Systems/ShopVisuals` | `Upgrades`, `Background` = `StreetBackground`, `Counter`, `Pictures` |
+
+## 11. Nhiệm vụ hằng ngày
+
+```
+GameManager.DayStarted ─► DailyMissionManager.EnsureMissions
+                            │ ngày này đã có nhiệm vụ? ─► thôi
+                            │ bỏ nhiệm vụ cũ chưa xong hoặc đã nhận thưởng, GIỮ cái xong mà chưa nhận
+                            │ DailyMissionSelector.Select(kho nhiệm vụ, tình hình hôm nay)
+                            ▼
+OrderManager.OrderCompleted ───────┐
+ShopUpgradeManager.UpgradePurchased ├─► MissionEvent ─► MissionObjectiveRule.Apply ─► tiến độ ─► MissionCompleted
+ReputationManager.ReputationChanged ┘
+                            ▼
+DailyMissionsUI nút Nhận ─► TryClaim ─► đánh dấu đã nhận ─► MissionRewardManager.Grant
+                                          ├─ DailyReportManager.ReceiveGift ─► MoneyManager
+                                          ├─ InventoryManager.Add
+                                          └─ ReputationManager.AddReward
+```
+
+### Dữ liệu
+- `DailyMissionData` (asset, cố định): ID, tên, mô tả, hình, nhóm, độ khó, danh sách `Objectives`, `Reward`, `Is Active`, `Is Repeatable`, `Minimum Day`.
+- `MissionObjective`: loại, mục tiêu, và các giới hạn tùy chọn: công thức, khách, điểm tối thiểu, xếp loại tối thiểu, nâng cấp. Giới hạn dùng được cho mọi loại về đơn hàng, ví dụ "bán 1 ổ trứng từ 80 điểm".
+- `DailyMissionConfig` (asset): kho nhiệm vụ và cách chọn.
+- `DailyMissionRuntimeData`: `missionId`, `assignedDay`, tiến độ và mục tiêu của từng phần, `isCompleted`, `isRewardClaimed`. Mục tiêu được chốt lúc phát, nên chỉnh số trong asset không làm xê dịch nhiệm vụ đang chạy.
+- Không lưu giờ hoàn thành: chưa có tính năng nào cần tới.
+
+### Chọn nhiệm vụ
+Mặc định 3 nhiệm vụ: 1 Dễ, 1 Vừa, 1 Khó (`Slots`). Trước hết loại những nhiệm vụ không làm được hôm nay. `OrderManager` đi theo vòng cố định nên biết trước món và khách sắp tới (`GetUpcoming`, `GetUpcomingCustomers`); mục tiêu phải nằm trong khả năng đó. Vì vậy món chưa mở, khách chưa tới quán, số đơn quá số khách, nâng cấp chưa đủ điều kiện hay chưa đủ tiền đều không bao giờ được chọn.
+
+Trong số còn lại, chọn ngẫu nhiên giữa những nhiệm vụ tốt nhất: ưu tiên không trùng hôm trước, rồi khác nhóm với cái đã chọn, rồi không quá dễ (`Minimum Effort`). Thiếu nhiệm vụ của một độ khó thì lấy độ khó khác (`Allow Other Difficulties`); vẫn thiếu thì phát ít hơn.
+
+Hai trường hợp nhiệm vụ có thể thành không kịp làm giữa ngày: người chơi hết nguyên liệu của món đó, hoặc danh tiếng vừa lên cấp làm có thêm khách mới trong vòng. Nhiệm vụ không xong chỉ mất đi, không bị phạt.
+
+### Tính tiến độ
+
+| `MissionObjectiveType` | Đếm gì | Từ đâu |
+|---|---|---|
+| `CompleteOrders` | Đơn đã giao và trả tiền | `OrderCompleted` |
+| `EarnMoney` | Tiền khách trả, có cả tiền thưởng chất lượng | `result.reward.Total`. Quà, thưởng nhiệm vụ, chi tiêu không tính |
+| `QualityOrders` | Đơn đạt `Minimum Score` hoặc `Minimum Rating` | `result.score`, `result.rating` |
+| `PrepareRecipe` | Đơn của một công thức | `order.Recipe` |
+| `DifferentRecipes` | Số món khác nhau | `order.Recipe` |
+| `ServeCustomer` | Đơn của một khách | `order.Customer` |
+| `FlawlessOrders` | Đơn không bị góp ý | `result.mistakes` rỗng |
+| `ReachReputationLevel` | Điểm danh tiếng so với mốc của cấp. `Target` = 0: cấp kế tiếp | `ReputationChanged` |
+| `PurchaseUpgrades` | Cấp nâng cấp đã mua | `UpgradePurchased` |
+
+Nhiều dòng trong `Objectives` = nhiệm vụ tổng hợp, xong khi mọi dòng đều xong.
+
+Chống tính hai lần: mã đơn chỉ tăng, nên đơn có mã không lớn hơn `lastOrderId` bị bỏ qua, cả sau khi tải game. Món và cấp nâng cấp được nhớ theo tên trong `counted`.
+
+### Nhận thưởng
+`TryClaim` từ chối khi chưa xong, đã nhận, hoặc nhiệm vụ không thuộc game này. Nếu được, nhiệm vụ bị đánh dấu **trước**, rồi mới trao; bấm liên tiếp chỉ được một lần. Từng phần thưởng được ghi sổ trước khi báo cho nơi khác, nên một nơi nhận tin bị lỗi không làm mất phần còn lại. File chỉ được ghi một lần ở cuối khung hình, có cả dấu đã nhận lẫn phần thưởng.
+
+Tiền thưởng vào mục "Tiền được tặng" của báo cáo, không phải doanh thu hay lãi. Mức mặc định: Dễ 5.000đ; Vừa 10.000đ và 1 danh tiếng; Khó 20.000đ và 3 danh tiếng. `Đổi món` cho thêm 3 bánh mì.
+
+### Qua ngày
+- Nhiệm vụ thuộc về ngày kinh doanh, không theo đồng hồ thật.
+- Buổi tối vẫn nhận được thưởng, từ nút trên bảng kết quả ngày.
+- Sáng hôm sau có bộ mới. Phần thưởng chưa nhận của các ngày trước nằm đầu danh sách, ghi "Xong từ ngày N", không hết hạn.
+
+### Lưu
+`SaveData.dailyMissions`: `day`, `lastOrderId`, `missions`, `previousIds`, `finishedIds` (cho nhiệm vụ không lặp lại). File cũ có `day` = 0 nên được phát nhiệm vụ cho phần còn lại của ngày đang chơi; file lưu lúc đã đóng quầy thì chờ sáng hôm sau. Nhiệm vụ có ID không còn trong kho bị bỏ. `version` vẫn là 1.
+
+### Tạo một nhiệm vụ
+1. `Create > Banh Mi > Daily Mission`, đặt trong `Assets/ScriptableObjects/Missions`.
+2. Điền `Id` (duy nhất, không đổi về sau), `Display Name`, `Description`, `Icon`, `Category`, `Difficulty`; bật `Is Active`.
+3. `Objectives`: chọn `Type` và `Target`. `PrepareRecipe` cần `Recipe`, `ServeCustomer` cần `Customer`, `QualityOrders` cần `Minimum Score` hoặc `Minimum Rating`; thiếu thì nhiệm vụ không bao giờ được chọn. `Unit` là chữ sau con số, để trống thì dùng chữ mặc định.
+4. `Reward`: `Money`, `Reputation`, `Ingredients`. Thẻ nhiệm vụ hiện được ba loại.
+5. `Minimum Day` nếu chỉ muốn xuất hiện từ một ngày nào đó. Tắt `Is Repeatable` nếu chỉ làm được một lần.
+6. Thêm asset vào `DailyMissionConfig > Missions`.
+
+Đổi số nhiệm vụ mỗi ngày: thêm hoặc bớt dòng trong `DailyMissionConfig > Slots`.
+
+Menu `Banh Mi/Rebuild Prototype Scene and Data` ghi lại các nhiệm vụ mặc định từ `PrototypeMissionBuilder` và danh sách `Missions`.
+
+### Thêm một loại mục tiêu
+1. Thêm giá trị vào **cuối** `MissionObjectiveType`.
+2. Viết một lớp con của `MissionObjectiveRule`: `GetReachable` (hôm nay làm được tối đa bao nhiêu) và `Apply` (đếm).
+3. Thêm một dòng vào `MissionObjectiveRules`, và chữ mặc định ở `MissionFormat.Unit`.
+4. Nếu cần một tin mới, thêm nó vào `MissionEvent` và cho `DailyMissionManager` nghe event tương ứng.
+
+### Nối trong Inspector (menu Rebuild đã làm sẵn)
+
+| Object | Trường |
+|---|---|
+| `Systems/DailyMissionManager` | `Config` = `DailyMissionConfig`, `Game`, `Progress`, `Orders`, `Money`, `Reputation`, `Progression`, `Upgrades`, `Rewards` = `MissionRewardManager` |
+| `Systems/MissionRewardManager` | `Accounts` = `DailyReportManager`, `Reputation`, `Inventory` |
+| `Systems/SaveManager` | `Missions` = `DailyMissionManager` |
+| `Canvas/DailyMissions` (`DailyMissionsUI`) | `Missions`, `Progress`, `Interaction`, `Toast`, `Root`, `Window`, `Day Text`, `Bar`, `Summary Text`, `Reward Note`, `Reward Note Text`, `Scroll`, `Card Prefab` = `Prefabs/UI/MissionCard`, `Empty Text`, `Close Button` |
+| `MissionsButton`, `ShopMissionsButton`, `ReportMissionsButton` (`MissionButtonUI`) | `Missions`, `Screen` = `DailyMissionsUI`, `Button`, `Badge`, `Count Text` |
+| `Canvas/MissionNotice` (`MissionNoticeUI`) | `Missions`, `Group`, `Panel`, `Icon Image`, `Name Text`, `Visible Duration` |
+| `Prefabs/UI/MissionCard` (`MissionCardUI`, `MissionRewardUI`) | Ảnh, chữ, thanh tiến độ, nút Nhận; `Difficulty Colors` theo thứ tự Dễ, Vừa, Khó; `Slots` = 3 ô thưởng |

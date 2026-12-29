@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c871c8bfa503d74989954d130770e0b, type: 3}
+  m_Name: BusinessProgression
+  m_EditorClassIdentifier: BanhMi.Runtime::BanhMi.ProgressionData
+  recipes:
+  - {fileID: 11400000, guid: 1aa54ca5b67fd4d439331c91160392d9, type: 2}
+  - {fileID: 11400000, guid: b7dc578d71629394bab2728b20e2917f, type: 2}
+  - {fileID: 11400000, guid: 11ca926fdabad304e81cde2f920746b8, type: 2}
+  - {fileID: 11400000, guid: 6a6493b092fb74f43b71fd925edb0e9c, type: 2}
+  - {fileID: 11400000, guid: 931ada7c05b721a40a55a0d7a5e5e2b1, type: 2}
+  - {fileID: 11400000, guid: ff2c0a6e7fdf9684496a241a9c4713fc, type: 2}
+  - {fileID: 11400000, guid: 4ee4f4e9531c77c489b1ae4ee2aa9233, type: 2}
+  - {fileID: 11400000, guid: 28ed8737df432164a807288a0b2a7318, type: 2}
+  upgrades:
+  - {fileID: 11400000, guid: 69548436fc0d6b34682fec69ab45af47, type: 2}
+  - {fileID: 11400000, guid: dc553561f408aeb40a478989bc8a983f, type: 2}
+  - {fileID: 11400000, guid: b35f5eaf38ffe0145b967774439ae30d, type: 2}
+  - {fileID: 11400000, guid: 705dc3d9a5d42d445a86953414baf212, type: 2}
+  - {fileID: 11400000, guid: cae104059b5a8a144804f5283f25ddd4, type: 2}
+  - {fileID: 11400000, guid: 94c4291c547e1e24b87deb39a7666cdb, type: 2}
+  - {fileID: 11400000, guid: 7d9b5eef060df444f9cb641df51d2731, type: 2}
+  - {fileID: 11400000, guid: 2daf8d6561e5aa74aa6253d57b9edc41, type: 2}
+  - {fileID: 11400000, guid: 9d055f6cc91face44a23a56d8b7e6d04, type: 2}
+  - {fileID: 11400000, guid: 468b809fe58174041b7af66c4cc6a6e2, type: 2}
+  stages:
+  - {fileID: 11400000, guid: eef08830009f1d04d9108aabd8b5d559, type: 2}
+  - {fileID: 11400000, guid: 8b85cc905d1053e49a27a0f2c2e5e3e4, type: 2}
+  - {fileID: 11400000, guid: 89641a386f0fba94db1001125a011c45, type: 2}
+  - {fileID: 11400000, guid: 91a6c0361b2d0af4e84e1a394ed1d30d, type: 2}
+  - {fileID: 11400000, guid: 6a661b6c6c7551940aa605bbef272f93, type: 2}
+  stageUpgrade: {fileID: 11400000, guid: 468b809fe58174041b7af66c4cc6a6e2, type: 2}

@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f43a3afe2c01f274d89c2349392d1b95, type: 3}
+  m_Name: Customer_student
+  m_EditorClassIdentifier: BanhMi.Runtime::BanhMi.CustomerData
+  id: student
+  displayName: Linh
+  neutralSprite: {fileID: 21300000, guid: 96daf4320442b2f4993c54c2b82eb253, type: 3}
+  happySprite: {fileID: 21300000, guid: 99f56a840e3920e46ba6dc5e7cc31edd, type: 3}
+  unhappySprite: {fileID: 21300000, guid: adf3a9217e433af4086bbc728588b194, type: 3}
+  thankYouLine: "Ngon qu\xE1! Em c\u1EA3m \u01A1n \u1EA1!"
+  feedback: {fileID: 11400000, guid: 262cdc4370c67b745a39bb348b4de22e, type: 2}
+  patience: 1

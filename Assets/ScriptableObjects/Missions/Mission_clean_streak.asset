@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a57bb96844e42c42b00f2ccd9fbfe36, type: 3}
+  m_Name: Mission_clean_streak
+  m_EditorClassIdentifier: BanhMi.Runtime::BanhMi.DailyMissionData
+  id: clean_streak
+  displayName: "Kh\xE1ch khen n\u1EE9c n\u1EDF"
+  description: "L\xE0m 2 \u1ED5 kh\xF4ng b\u1ECB kh\xE1ch g\xF3p \xFD ch\u1ED7 n\xE0o."
+  icon: {fileID: 21300000, guid: b9511722db8673147912bd2d8c8c4ed6, type: 3}
+  category: 2
+  difficulty: 2
+  objectives:
+  - type: 6
+    target: 2
+    recipe: {fileID: 0}
+    customer: {fileID: 0}
+    minimumScore: 0
+    minimumRating: 0
+    upgrade: {fileID: 0}
+    unit: 
+  reward:
+    money: 20000
+    reputation: 3
+    ingredients: []
+  isActive: 1
+  isRepeatable: 1
+  minimumDay: 1

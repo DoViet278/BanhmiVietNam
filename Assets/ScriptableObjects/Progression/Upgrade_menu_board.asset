@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be93b624c77654f4eac7e5fbd90d42f8, type: 3}
+  m_Name: Upgrade_menu_board
+  m_EditorClassIdentifier: BanhMi.Runtime::BanhMi.UpgradeData
+  id: menu_board
+  displayName: "B\u1EA3ng th\u1EF1c \u0111\u01A1n"
+  description: "Nhi\u1EC1u m\xF3n ngon th\xEC ph\u1EA3i khoe cho kh\xE1ch bi\u1EBFt."
+  icon: {fileID: 21300000, guid: f1aa45f3855508a47860fbabd17f31c4, type: 3}
+  previewImage: {fileID: 0}
+  category: 2
+  available: 1
+  levels:
+  - price: 60000
+    bonuses:
+    - stat: 8
+      amount: 0.05
+    requirements:
+      reputation: 0
+      businessDay: 0
+      shopLevel: 0
+      upgrades: []
+      recipes:
+      - {fileID: 11400000, guid: 931ada7c05b721a40a55a0d7a5e5e2b1, type: 2}
+    unlockedIngredients: []
+    unlockedRecipes: []
+  - price: 180000
+    bonuses:
+    - stat: 8
+      amount: 0.05
+    requirements:
+      reputation: 0
+      businessDay: 0
+      shopLevel: 3
+      upgrades: []
+      recipes:
+      - {fileID: 11400000, guid: 4ee4f4e9531c77c489b1ae4ee2aa9233, type: 2}
+    unlockedIngredients: []
+    unlockedRecipes: []
+  sceneSprites: []

@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02c2dddee4c02b9449d7fdd07cb86e87, type: 3}
+  m_Name: Stage_upgraded_cart
+  m_EditorClassIdentifier: BanhMi.Runtime::BanhMi.ShopStageData
+  type: 1
+  displayName: "Xe B\xE1nh M\xEC M\u1EDBi"
+  description: "Xe l\u1EDBn h\u01A1n, c\xF3 m\xE1i che m\xE1t m\u1EBB."
+  features:
+  - "M\xE1i che m\u1EDBi cho qu\u1EA7y"
+  - "M\u1EDF n\xE2ng c\u1EA5p c\u1EA5p 2"
+  previewImage: {fileID: 21300000, guid: caad5c2bcbef99840b3f544e39f809b2, type: 3}
+  background: {fileID: 21300000, guid: a17b99a5113b813448c230cedc6994f8, type: 3}
+  counter: {fileID: 21300000, guid: 66ce7717be2245545a0b34a1c32d2802, type: 3}

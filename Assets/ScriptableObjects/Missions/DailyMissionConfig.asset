@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0bb88e96f9574eb45a7bce8feff241fb, type: 3}
+  m_Name: DailyMissionConfig
+  m_EditorClassIdentifier: BanhMi.Runtime::BanhMi.DailyMissionConfig
+  missions:
+  - {fileID: 11400000, guid: 04d21f840718d844f9df41e121d9afc4, type: 2}
+  - {fileID: 11400000, guid: 6dc94449d8ae9eb4e8c4ba4271363321, type: 2}
+  - {fileID: 11400000, guid: 08aed60bcc25adf43b10ffee98c5e44d, type: 2}
+  - {fileID: 11400000, guid: 2a32c327e65938c4caf8cb4fa284a5bc, type: 2}
+  - {fileID: 11400000, guid: a7f146a6fb0cb7d4fb4366a5acf8c39b, type: 2}
+  - {fileID: 11400000, guid: 000d57da89cec8547939c20fff0da007, type: 2}
+  - {fileID: 11400000, guid: a38d5c5c2198b6642b08e8a22fe0e002, type: 2}
+  - {fileID: 11400000, guid: 6461ad38a35fee84397c04eda24f7f23, type: 2}
+  - {fileID: 11400000, guid: 875e6524f968d614183cc62d4241113c, type: 2}
+  - {fileID: 11400000, guid: e6911a8ff4867fd48a7578b14d21da9b, type: 2}
+  - {fileID: 11400000, guid: 6de14cd56391d7343a84edbcbe8326a4, type: 2}
+  - {fileID: 11400000, guid: c397a4c7174c80347b3e192737422664, type: 2}
+  - {fileID: 11400000, guid: ad2fbcfca24d1ba4b87c0d6f1c85c9fb, type: 2}
+  - {fileID: 11400000, guid: 77bfbb32a168e3046a3d1c8e2c830821, type: 2}
+  - {fileID: 11400000, guid: e352999098b2c0a4fbf43f816bed8c18, type: 2}
+  - {fileID: 11400000, guid: 9a91520b9062666448d5c839861e07f6, type: 2}
+  - {fileID: 11400000, guid: 033db728c8f8c0e4bbc0070f35345fe0, type: 2}
+  - {fileID: 11400000, guid: f5a02d2fda6ada3428d30ab1f0701fdd, type: 2}
+  - {fileID: 11400000, guid: bcd21a5a712fa0049b02e6a7c831b395, type: 2}
+  - {fileID: 11400000, guid: a7d966cdaad492a4c92336499f75970d, type: 2}
+  - {fileID: 11400000, guid: ffd61efb24c5ea741bd9f2278e1f7a17, type: 2}
+  - {fileID: 11400000, guid: 1d867068efab47d46803f0f37fba6880, type: 2}
+  - {fileID: 11400000, guid: 8819c961dde45fa46a979f1f4b353272, type: 2}
+  - {fileID: 11400000, guid: 0041280fd68043b4fb5c3bf593127444, type: 2}
+  - {fileID: 11400000, guid: 15dda7a97d0815347a92d14699ece6f6, type: 2}
+  - {fileID: 11400000, guid: 52623ed097a5b7a4ca7072b3b0ddf448, type: 2}
+  slots: 000000000100000002000000
+  allowOtherDifficulties: 1
+  minimumEffort: 0.2
+  expectedSales: 0.85

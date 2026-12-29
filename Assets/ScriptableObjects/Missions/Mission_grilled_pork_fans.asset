@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a57bb96844e42c42b00f2ccd9fbfe36, type: 3}
+  m_Name: Mission_grilled_pork_fans
+  m_EditorClassIdentifier: BanhMi.Runtime::BanhMi.DailyMissionData
+  id: grilled_pork_fans
+  displayName: "Th\u1ECBt n\u01B0\u1EDBng th\u01A1m l\u1EEBng"
+  description: "B\xE1n 2 \u1ED5 b\xE1nh m\xEC th\u1ECBt n\u01B0\u1EDBng."
+  icon: {fileID: 21300000, guid: 0f44eee5832d0544cbfa88430ed3522c, type: 3}
+  category: 3
+  difficulty: 1
+  objectives:
+  - type: 3
+    target: 2
+    recipe: {fileID: 11400000, guid: b7dc578d71629394bab2728b20e2917f, type: 2}
+    customer: {fileID: 0}
+    minimumScore: 0
+    minimumRating: 0
+    upgrade: {fileID: 0}
+    unit: 
+  reward:
+    money: 10000
+    reputation: 1
+    ingredients: []
+  isActive: 1
+  isRepeatable: 1
+  minimumDay: 1

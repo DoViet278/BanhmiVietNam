@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a57bb96844e42c42b00f2ccd9fbfe36, type: 3}
+  m_Name: Mission_full_day
+  m_EditorClassIdentifier: BanhMi.Runtime::BanhMi.DailyMissionData
+  id: full_day
+  displayName: "M\u1ED9t ng\xE0y tr\u1ECDn v\u1EB9n"
+  description: "Ph\u1EE5c v\u1EE5 4 kh\xE1ch, b\xE1n \u0111\u01B0\u1EE3c 80.000\u0111
+    v\xE0 c\xF3 1 \u1ED5 Xu\u1EA5t s\u1EAFc."
+  icon: {fileID: 21300000, guid: bfc5c1c8678086149895ab9d65942e3e, type: 3}
+  category: 0
+  difficulty: 2
+  objectives:
+  - type: 0
+    target: 4
+    recipe: {fileID: 0}
+    customer: {fileID: 0}
+    minimumScore: 0
+    minimumRating: 0
+    upgrade: {fileID: 0}
+    unit: "\u0111\u01A1n"
+  - type: 1
+    target: 80000
+    recipe: {fileID: 0}
+    customer: {fileID: 0}
+    minimumScore: 0
+    minimumRating: 0
+    upgrade: {fileID: 0}
+    unit: 
+  - type: 2
+    target: 1
+    recipe: {fileID: 0}
+    customer: {fileID: 0}
+    minimumScore: 0
+    minimumRating: 3
+    upgrade: {fileID: 0}
+    unit: "\u0111\u01A1n Xu\u1EA5t s\u1EAFc"
+  reward:
+    money: 20000
+    reputation: 3
+    ingredients: []
+  isActive: 1
+  isRepeatable: 1
+  minimumDay: 1
