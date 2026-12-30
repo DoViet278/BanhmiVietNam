@@ -13,7 +13,7 @@ namespace BanhMi
         private readonly ToastSettings toast;
         private readonly CuttingSettings cutting;
 
-        private RecipeData recipe;
+        private IReadOnlyList<RecipeIngredient> ordered;
         private CookingQualityData data;
         private QualityCriterion current;
         private List<QualityFinding> findings;
@@ -25,13 +25,14 @@ namespace BanhMi
             this.cutting = cutting;
         }
 
+        /// <param name="content">The fillings the customer wants.</param>
         /// <param name="seconds">Preparation time, or null when it was not measured.</param>
         /// <param name="patience">1 = average customer, higher waits longer.</param>
         /// <param name="observations">Receives the reasons behind the scores.</param>
-        public List<QualityCriterion> Rate(RecipeData order, CookingQualityData measured, float? seconds, float patience,
+        public List<QualityCriterion> Rate(IReadOnlyList<RecipeIngredient> content, CookingQualityData measured, float? seconds, float patience,
             List<QualityFinding> observations)
         {
-            recipe = order;
+            ordered = content;
             data = measured;
             findings = observations;
             var result = new List<QualityCriterion>();
@@ -73,7 +74,7 @@ namespace BanhMi
             int required = 0;
             int present = 0;
             var wanted = new HashSet<IngredientData>();
-            foreach (RecipeIngredient item in recipe.Ingredients)
+            foreach (RecipeIngredient item in ordered)
             {
                 if (item.ingredient == null || !wanted.Add(item.ingredient)) continue;
                 required++;
@@ -101,7 +102,7 @@ namespace BanhMi
             float sum = 0f;
             int kinds = 0;
             bool exact = true;
-            foreach (RecipeIngredient item in recipe.Ingredients)
+            foreach (RecipeIngredient item in ordered)
             {
                 if (item.ingredient == null || item.ingredient.IsSpread) continue;
                 kinds++;
@@ -274,7 +275,7 @@ namespace BanhMi
 
         private bool IsOrdered(IngredientData ingredient)
         {
-            foreach (RecipeIngredient item in recipe.Ingredients) if (item.ingredient == ingredient) return true;
+            foreach (RecipeIngredient item in ordered) if (item.ingredient == ingredient) return true;
             return false;
         }
 

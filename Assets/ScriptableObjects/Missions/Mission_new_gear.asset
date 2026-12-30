@@ -34,3 +34,4 @@ MonoBehaviour:
   isActive: 1
   isRepeatable: 1
   minimumDay: 3
+  requiredEvent: {fileID: 0}

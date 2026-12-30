@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 69560bc87633c49488824b7c3ea5f57a, type: 3}
+  m_Name: Feedback_rider
+  m_EditorClassIdentifier: BanhMi.Runtime::BanhMi.CustomerFeedbackData
+  excellent:
+  - "Qu\xE1 \u0111\xE3! C\xF3 s\u1EE9c ch\u1EA1y t\u1EDBi chi\u1EC1u lu\xF4n!"
+  - "Ngon s\u1ED1 m\u1ED9t, c\u1EA3m \u01A1n qu\xE1n!"
+  good:
+  - "Ngon, ch\u1EAFc b\u1EE5ng. C\u1EA3m \u01A1n nha!"
+  - "\u1ED4n \xE1p \u0111\xF3, m\xECnh ch\u1EA1y ti\u1EBFp \u0111\xE2y!"
+  average:
+  - "C\u0169ng t\u1EA1m, \u0103n l\u1EA5y s\u1EE9c ch\u1EA1y \u0111\u01A1n."
+  - "\u0110\u01B0\u1EE3c, m\xE0 ch\u01B0a \u0111\xE3 l\u1EAFm."
+  poor:
+  - "Th\xF4i r\u1ED3i, b\xE1nh v\u1EA7y sao ch\u1EA1y n\u1ED5i."
+  - "H\u01A1i th\u1EA5t v\u1ECDng nha qu\xE1n \u01A1i."

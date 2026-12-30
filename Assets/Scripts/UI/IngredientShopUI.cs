@@ -206,7 +206,7 @@ namespace BanhMi
             {
                 item.gameObject.SetActive(progression.IsUnlocked(item.Ingredient));
                 item.Show(inventory.GetQuantity(item.Ingredient), shop.StorageCapacity, inventory.IsLow(item.Ingredient),
-                    shop.Cart.GetQuantity(item.Ingredient));
+                    shop.Cart.GetQuantity(item.Ingredient), shop.GetPrice(item.Ingredient));
             }
             balanceText.text = MoneyFormat.Vnd(money.Balance);
             cartCountText.text = $"Giỏ hàng: {shop.Cart.ItemCount} món";

@@ -1,0 +1,74 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da69b83b63e5cde4c88c09c538f69b77, type: 3}
+  m_Name: Event_grilled_pork_festival
+  m_EditorClassIdentifier: BanhMi.Runtime::BanhMi.DailyEventData
+  id: grilled_pork_festival
+  displayName: "Ng\xE0y h\u1ED9i th\u1ECBt n\u01B0\u1EDBng"
+  description: "M\xF9i th\u1ECBt n\u01B0\u1EDBng th\u01A1m l\u1EEBng c\u1EA3 ph\u1ED1,
+    ai \u0111i ngang c\u0169ng mu\u1ED1n \u0103n!"
+  icon: {fileID: 21300000, guid: f210bc3f72b2ae643a505ac5d790c543, type: 3}
+  illustration: {fileID: 0}
+  category: 2
+  durationDays: 1
+  effects:
+  - type: 4
+    operation: 0
+    value: 1.25
+    target:
+      ingredients: []
+      ingredientTypes: 
+      recipes:
+      - {fileID: 11400000, guid: b7dc578d71629394bab2728b20e2917f, type: 2}
+      - {fileID: 11400000, guid: 11ca926fdabad304e81cde2f920746b8, type: 2}
+      recipeCategories: 
+      customers: []
+    minimumScore: 0
+  - type: 6
+    operation: 0
+    value: 2
+    target:
+      ingredients: []
+      ingredientTypes: 
+      recipes:
+      - {fileID: 11400000, guid: b7dc578d71629394bab2728b20e2917f, type: 2}
+      - {fileID: 11400000, guid: 11ca926fdabad304e81cde2f920746b8, type: 2}
+      recipeCategories: 
+      customers: []
+    minimumScore: 0
+  hasObjective: 1
+  objective:
+    type: 3
+    target: 2
+    recipe: {fileID: 11400000, guid: b7dc578d71629394bab2728b20e2917f, type: 2}
+    customer: {fileID: 0}
+    minimumScore: 0
+    minimumRating: 0
+    upgrade: {fileID: 0}
+    unit: 
+  reward:
+    money: 10000
+    reputation: 0
+    ingredients: []
+  isActive: 1
+  rarity: 0
+  selectionWeight: 1
+  priority: 0
+  canRepeat: 1
+  cooldownDays: 4
+  everyDays: 0
+  minimumDay: 3
+  maximumDay: 0
+  minimumReputationLevel: 1
+  minimumShopLevel: 1
+  minimumCompletedOrders: 0
+  requiredRecipes: []

@@ -118,7 +118,7 @@ namespace BanhMi.Tests
             Assert.AreEqual(PurchaseResult.Success, shop.Purchase());
             var orders = Object.FindFirstObjectByType<OrderManager>();
             Assert.AreEqual(Game.CustomersPerDay, Owned("baguette"));
-            foreach (var need in orders.GetUpcoming(Game.CustomersPerDay).SelectMany(recipe => recipe.Ingredients)
+            foreach (var need in orders.GetUpcomingVisits(Game.CustomersPerDay).SelectMany(visit => visit.Ingredients)
                 .Where(item => item.ingredient.Id != "cucumber_slice").GroupBy(item => item.ingredient))
             {
                 Assert.AreEqual(need.Sum(item => item.quantity), Inventory.GetQuantity(need.Key), need.Key.Id);

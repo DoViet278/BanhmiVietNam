@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using System.Text;
 
 namespace BanhMi
@@ -9,6 +11,10 @@ namespace BanhMi
         public int Id { get; }
         public CustomerData Customer { get; }
         public RecipeData Recipe { get; }
+        /// <summary>What belongs into this sandwich: the recipe with the personal wishes of the customer.</summary>
+        public IReadOnlyList<RecipeIngredient> Ingredients { get; }
+        /// <summary>The wishes that are part of <see cref="Ingredients"/>. Empty for most orders.</summary>
+        public IReadOnlyList<IngredientPreference> Requests { get; }
         /// <summary>Time since the order was accepted, without pauses.</summary>
         public float PreparationSeconds { get; private set; }
         /// <summary>Null until the sandwich was handed over. An order is judged only once.</summary>
@@ -19,6 +25,14 @@ namespace BanhMi
             Id = id;
             Customer = customer;
             Recipe = recipe;
+            Ingredients = recipe.Ingredients;
+            Requests = Array.Empty<IngredientPreference>();
+        }
+
+        public OrderData(int id, CustomerVisit visit) : this(id, visit.Customer, visit.Recipe)
+        {
+            Ingredients = visit.Ingredients;
+            Requests = visit.Requests;
         }
 
         public void AddPreparationTime(float seconds) => PreparationSeconds += seconds;
@@ -29,7 +43,7 @@ namespace BanhMi
         public string BuildIngredientSummary()
         {
             var builder = new StringBuilder();
-            foreach (RecipeIngredient item in Recipe.Ingredients)
+            foreach (RecipeIngredient item in Ingredients)
             {
                 if (item.ingredient == null) continue;
                 if (builder.Length > 0) builder.Append(", ");

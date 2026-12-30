@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da69b83b63e5cde4c88c09c538f69b77, type: 3}
+  m_Name: Event_traditional_festival
+  m_EditorClassIdentifier: BanhMi.Runtime::BanhMi.DailyEventData
+  id: traditional_festival
+  displayName: "H\u01B0\u01A1ng v\u1ECB x\u01B0a"
+  description: "B\xE0 con nh\u1EDB v\u1ECB b\xE1nh m\xEC h\u1ED3i \u0111\xF3. M\xF3n
+    truy\u1EC1n th\u1ED1ng h\xF4m nay \u0111\u01B0\u1EE3c khen nhi\u1EC1u h\u01A1n."
+  icon: {fileID: 21300000, guid: 34da6bcb9122f5b42a2f454cafd7a499, type: 3}
+  illustration: {fileID: 0}
+  category: 2
+  durationDays: 1
+  effects:
+  - type: 4
+    operation: 0
+    value: 1.15
+    target:
+      ingredients: []
+      ingredientTypes: 
+      recipes: []
+      recipeCategories: 00000000
+      customers: []
+    minimumScore: 0
+  - type: 5
+    operation: 0
+    value: 1.25
+    target:
+      ingredients: []
+      ingredientTypes: 
+      recipes: []
+      recipeCategories: 00000000
+      customers: []
+    minimumScore: 0
+  hasObjective: 0
+  objective:
+    type: 0
+    target: 1
+    recipe: {fileID: 0}
+    customer: {fileID: 0}
+    minimumScore: 0
+    minimumRating: 0
+    upgrade: {fileID: 0}
+    unit: 
+  reward:
+    money: 0
+    reputation: 0
+    ingredients: []
+  isActive: 1
+  rarity: 1
+  selectionWeight: 1
+  priority: 0
+  canRepeat: 1
+  cooldownDays: 4
+  everyDays: 0
+  minimumDay: 4
+  maximumDay: 0
+  minimumReputationLevel: 1
+  minimumShopLevel: 1
+  minimumCompletedOrders: 0
+  requiredRecipes: []

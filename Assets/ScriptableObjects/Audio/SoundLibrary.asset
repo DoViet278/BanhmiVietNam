@@ -1,0 +1,197 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 12c990ab169fae547be8dbcd7f3a8630, type: 3}
+  m_Name: SoundLibrary
+  m_EditorClassIdentifier: BanhMi.Runtime::BanhMi.SoundLibrary
+  entries:
+  - sound: 0
+    clip: {fileID: 8300000, guid: f14bee4124a0ecd48bee05a199552400, type: 3}
+    volume: 0.7
+    pitchVariation: 0.06
+    minimumInterval: 0.05
+  - sound: 1
+    clip: {fileID: 8300000, guid: aaa44dc756721cf499ad6be4eae6de9c, type: 3}
+    volume: 0.85
+    pitchVariation: 0.06
+    minimumInterval: 0.05
+  - sound: 2
+    clip: {fileID: 8300000, guid: c2550f440008f5445ae0a5c90834ab3f, type: 3}
+    volume: 0.75
+    pitchVariation: 0.05
+    minimumInterval: 0.05
+  - sound: 3
+    clip: {fileID: 8300000, guid: c8ed287833467f140addf132bf7169fa, type: 3}
+    volume: 0.85
+    pitchVariation: 0
+    minimumInterval: 0.1
+  - sound: 4
+    clip: {fileID: 8300000, guid: ff3e4a3b5b0273744924fd172895b4c3, type: 3}
+    volume: 0.85
+    pitchVariation: 0
+    minimumInterval: 0.1
+  - sound: 5
+    clip: {fileID: 8300000, guid: 34b14a35a6154494584cb5bf97bc7823, type: 3}
+    volume: 0.85
+    pitchVariation: 0
+    minimumInterval: 0.1
+  - sound: 6
+    clip: {fileID: 8300000, guid: 2c9b7e191271764449d7160ee693c30b, type: 3}
+    volume: 0.7
+    pitchVariation: 0.05
+    minimumInterval: 0.1
+  - sound: 7
+    clip: {fileID: 8300000, guid: b7dc0181ad45efc42995b1629d4a62e6, type: 3}
+    volume: 0.65
+    pitchVariation: 0.08
+    minimumInterval: 0.16
+  - sound: 8
+    clip: {fileID: 8300000, guid: f3e91955960aef743bd13a8e94ecbe03, type: 3}
+    volume: 0.7
+    pitchVariation: 0.08
+    minimumInterval: 0.22
+  - sound: 9
+    clip: {fileID: 8300000, guid: 3e087e10660a2b44d9e38c008f912c55, type: 3}
+    volume: 0.85
+    pitchVariation: 0.06
+    minimumInterval: 0.04
+  - sound: 10
+    clip: {fileID: 8300000, guid: 25d0c04f7cb69b74e806cccafc18bf01, type: 3}
+    volume: 0.7
+    pitchVariation: 0.04
+    minimumInterval: 0.15
+  - sound: 11
+    clip: {fileID: 8300000, guid: 588a262a207e2f1488d13fb0476810ef, type: 3}
+    volume: 0.55
+    pitchVariation: 0
+    minimumInterval: 0
+  - sound: 12
+    clip: {fileID: 8300000, guid: 3cb7527dd47b61b4bbd29f7d0feb8dbd, type: 3}
+    volume: 0.85
+    pitchVariation: 0
+    minimumInterval: 0.3
+  - sound: 13
+    clip: {fileID: 8300000, guid: 3b03548d8fefa0d478f7fff673a50f6a, type: 3}
+    volume: 0.85
+    pitchVariation: 0
+    minimumInterval: 0.3
+  - sound: 14
+    clip: {fileID: 8300000, guid: 816fc5b878660e748be7be177eef45cc, type: 3}
+    volume: 0.85
+    pitchVariation: 0
+    minimumInterval: 0.3
+  - sound: 15
+    clip: {fileID: 8300000, guid: 0221a5d74f7be0d408a09299af1d2141, type: 3}
+    volume: 0.8
+    pitchVariation: 0
+    minimumInterval: 0.3
+  - sound: 16
+    clip: {fileID: 8300000, guid: 0dcbe396fee255140af7f97270f61855, type: 3}
+    volume: 0.7
+    pitchVariation: 0
+    minimumInterval: 0.05
+  - sound: 17
+    clip: {fileID: 8300000, guid: 564b19824d53f4944a90466f8b849bc7, type: 3}
+    volume: 0.8
+    pitchVariation: 0.03
+    minimumInterval: 0.1
+  - sound: 18
+    clip: {fileID: 8300000, guid: dd82569aaaec73c4fad1e05333a8d16f, type: 3}
+    volume: 0.7
+    pitchVariation: 0
+    minimumInterval: 0.3
+  - sound: 19
+    clip: {fileID: 8300000, guid: 217ced9f285580f4ca758722c8b67e57, type: 3}
+    volume: 0.7
+    pitchVariation: 0.05
+    minimumInterval: 0.3
+  - sound: 20
+    clip: {fileID: 8300000, guid: e9a757ceb3fba7f48bcb0ffbc0e53784, type: 3}
+    volume: 0.7
+    pitchVariation: 0.05
+    minimumInterval: 0.3
+  - sound: 21
+    clip: {fileID: 8300000, guid: b7e1c69749d723f488995793115c4bed, type: 3}
+    volume: 0.85
+    pitchVariation: 0
+    minimumInterval: 0.5
+  - sound: 22
+    clip: {fileID: 8300000, guid: e565683fc0a142c40b515d8d558b1a94, type: 3}
+    volume: 0.85
+    pitchVariation: 0
+    minimumInterval: 0.5
+  - sound: 23
+    clip: {fileID: 8300000, guid: efa3b2375c80a3d4f83085d0cef0b330, type: 3}
+    volume: 0.7
+    pitchVariation: 0.03
+    minimumInterval: 0.04
+  - sound: 24
+    clip: {fileID: 8300000, guid: e75957b9a7d9621458dada23e47c8104, type: 3}
+    volume: 0.7
+    pitchVariation: 0
+    minimumInterval: 0.1
+  - sound: 25
+    clip: {fileID: 8300000, guid: 913c0b57eb07a414a9f1b1418c0e92bc, type: 3}
+    volume: 0.7
+    pitchVariation: 0
+    minimumInterval: 0.1
+  - sound: 26
+    clip: {fileID: 8300000, guid: a1b884b1c55aff248bd945e9888a436d, type: 3}
+    volume: 0.75
+    pitchVariation: 0
+    minimumInterval: 0.4
+  - sound: 27
+    clip: {fileID: 8300000, guid: 5ae88568e37f33440a825ab5134c9919, type: 3}
+    volume: 0.85
+    pitchVariation: 0
+    minimumInterval: 0.1
+  - sound: 28
+    clip: {fileID: 8300000, guid: d88ef5dd7b6bb5046bf5c1953c01c674, type: 3}
+    volume: 0.65
+    pitchVariation: 0
+    minimumInterval: 0.3
+  - sound: 29
+    clip: {fileID: 8300000, guid: 04e6d4a9cbddcee4a86a95a15ede32a6, type: 3}
+    volume: 0.85
+    pitchVariation: 0
+    minimumInterval: 0.5
+  - sound: 30
+    clip: {fileID: 8300000, guid: 43707b5dff109e347ab74be0d6e9472e, type: 3}
+    volume: 0.85
+    pitchVariation: 0
+    minimumInterval: 0.5
+  - sound: 31
+    clip: {fileID: 8300000, guid: 956796bd5a5b2ed4d8e733fba54185cc, type: 3}
+    volume: 0.85
+    pitchVariation: 0
+    minimumInterval: 0.5
+  - sound: 32
+    clip: {fileID: 8300000, guid: 593c7e1a67a29a041b08f23e7f63788b, type: 3}
+    volume: 0.8
+    pitchVariation: 0
+    minimumInterval: 0.3
+  - sound: 33
+    clip: {fileID: 8300000, guid: a5cc4f1d48dbb9a47abd0d7ff659fed0, type: 3}
+    volume: 0.8
+    pitchVariation: 0
+    minimumInterval: 0.3
+  - sound: 34
+    clip: {fileID: 8300000, guid: 1afcc2ceabdbc754fac2c5de57a1bd42, type: 3}
+    volume: 0.8
+    pitchVariation: 0
+    minimumInterval: 0.5
+  kitchenMusic: {fileID: 8300000, guid: c550aacd645f03b4cb0ac50854437794, type: 3}
+  marketMusic: {fileID: 8300000, guid: b0aa424ebf104904686dc4d9a2856aa1, type: 3}
+  eventMusic: {fileID: 8300000, guid: c0b62ad6f3a6ee94c8d44ab73872807d, type: 3}
+  streetAmbience: {fileID: 8300000, guid: f96954b0edeabc04fbd4b17752f8f6b9, type: 3}
+  musicVolume: 0.45
+  ambienceVolume: 0.35
+  fadeDuration: 0.8

@@ -101,7 +101,7 @@ namespace BanhMi
         {
             // Refused for a second tap, so the message only appears for a paid reward.
             if (!missions.TryClaim(mission)) return;
-            interaction.PlaySound(CookingSound.OrderScored);
+            interaction.PlaySound(GameSound.Coins);
             toast.ShowSuccess($"Đã nhận {MissionFormat.Reward(missions.GetData(mission).Reward)}!");
         }
     }

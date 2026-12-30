@@ -72,7 +72,7 @@ namespace BanhMi.Tests
         private QualityEvaluationResult Rate(CookingQualityData data, RecipeData recipe = null, float? seconds = 50f, float patience = 1f)
         {
             var findings = new List<QualityFinding>();
-            var result = new QualityEvaluationResult { criteria = rater.Rate(recipe != null ? recipe : classic, data, seconds, patience, findings) };
+            var result = new QualityEvaluationResult { criteria = rater.Rate((recipe != null ? recipe : classic).Ingredients, data, seconds, patience, findings) };
             result.score = QualityScoreCalculator.Calculate(result.criteria);
             result.rating = config.GetRating(result.score).rating;
             QualityFeedbackGenerator.Write(result, findings, texts);

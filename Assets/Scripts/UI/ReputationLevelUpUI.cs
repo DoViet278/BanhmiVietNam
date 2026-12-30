@@ -130,7 +130,7 @@ namespace BanhMi
             if (guest != null) customer.sprite = guest.HappySprite;
 
             interaction.SetPaused(this, true);
-            interaction.PlaySound(CookingSound.OrderScored);
+            interaction.PlaySound(GameSound.LevelUp);
             root.SetActive(true);
             if (routine != null) StopCoroutine(routine);
             routine = StartCoroutine(ShowRoutine());

@@ -18,7 +18,7 @@ namespace BanhMi.EditorTools
         {
             public IngredientCatalog Catalog;
             public List<RecipeData> Recipes;
-            public List<CustomerData> Customers;
+            public RegularCustomerConfig Customers;
             public ToastSettings Toast;
             public CuttingSettings Cutting;
             public BusinessSettings Business;
@@ -29,6 +29,7 @@ namespace BanhMi.EditorTools
             public RewardConfig Rewards;
             public ReputationConfig Reputation;
             public DailyMissionConfig Missions;
+            public DailyEventConfig Events;
         }
 
         public static PrototypeData Build()
@@ -46,21 +47,33 @@ namespace BanhMi.EditorTools
             {
                 Customer("student", "Linh", "Ngon quá! Em cảm ơn ạ!", 1f),
                 Customer("worker", "Anh Tuấn", "Đúng vị rồi. Cảm ơn chủ quán!", 0.9f),
-                Customer("auntie", "Cô Ba", "Ngon quá! Mai cô lại ghé nha.", 1.2f)
+                Customer("auntie", "Cô Ba", "Ngon quá! Mai cô lại ghé nha.", 1.2f),
+                Customer("uncle", "Chú Tư", "Chà, vừa miệng chú rồi đó!", 1f)
             };
 
             // These two only come once the stall is known well enough.
             CustomerData office = Customer("office", "Chị Mai", "Ngon đó em, cảm ơn nha!", 0.9f);
             CustomerData reviewer = Customer("reviewer", "Anh Khoa", "Ngon! Mình sẽ giới thiệu quán.", 1.1f, 2f);
 
+            var passersby = new List<CustomerData>
+            {
+                Customer("market", "Cô Đi Chợ", "Ngon hết sẩy!", 1f),
+                Customer("rider", "Anh Giao Hàng", "Quá đã!", 0.9f),
+                Customer("tourist", "Khách Du Lịch", "Tuyệt vời!", 1.1f)
+            };
+            List<CustomerData> regulars = customers.Concat(new[] { office, reviewer }).ToList();
+            RegularCustomerConfig people = PrototypeCustomerBuilder.Build(regulars, passersby, recipes, ingredients);
+
             ProgressionData progression = BuildProgression(recipes);
             var story = LoadOrCreate<StoryData>("Story/Story_introduction");
             PrototypeStoryBuilder.Fill(story, customers[2], customers[0]);
 
+            DailyEventConfig events = PrototypeEventBuilder.Build(recipes, regulars);
             AssetDatabase.SaveAssets();
             return new PrototypeData
             {
-                Catalog = catalog, Recipes = recipes, Customers = customers,
+                Events = events,
+                Catalog = catalog, Recipes = recipes, Customers = people,
                 Toast = LoadOrCreate<ToastSettings>("Settings/ToastSettings"),
                 Cutting = LoadOrCreate<CuttingSettings>("Settings/CuttingSettings"),
                 Business = LoadOrCreate<BusinessSettings>("Settings/BusinessSettings"),
@@ -70,7 +83,7 @@ namespace BanhMi.EditorTools
                 QualityTexts = PrototypeQualityBuilder.BuildFeedback(),
                 Rewards = PrototypeQualityBuilder.BuildRewards(),
                 Reputation = PrototypeReputationBuilder.Build(office, reviewer),
-                Missions = PrototypeMissionBuilder.Build(recipes, customers.Concat(new[] { office, reviewer }), ingredients)
+                Missions = PrototypeMissionBuilder.Build(recipes, regulars, ingredients, events)
             };
         }
 

@@ -79,7 +79,7 @@ namespace BanhMi
             carried = ingredient;
             origin = pointer.pointerDrag.transform.position;
             interaction.ShowStation(CookingStation.Cutting);
-            interaction.PlaySound(CookingSound.PickUp);
+            interaction.PlaySound(GameSound.PickUp);
             ghost.Show(wholeSprite, view.Rect.rect.size, view.Rect, Color.white, pointer);
             boardHighlight.Show();
             return true;
@@ -104,7 +104,7 @@ namespace BanhMi
             cutEnd = view.RightEnd;
             BoardChanged?.Invoke();
             ghost.ReturnTo(view.Rect.position, ShowCucumber);
-            interaction.PlaySound(CookingSound.Place);
+            interaction.PlaySound(GameSound.Place);
             interaction.ShowHint("Vuốt dao cắt ngang quả dưa leo");
         }
 
@@ -160,7 +160,7 @@ namespace BanhMi
             cutEnd = x;
             bowl.AddCutSlice(thickness, sliceStart);
             interaction.ReportAction(CookingAction.Cut, bowl.SliceIngredient);
-            interaction.PlaySound(CookingSound.Cut);
+            interaction.PlaySound(GameSound.Cut);
             view.ShowFeedback(settings.GetQuality(thickness) == CutQuality.Good ? "Lát cắt hoàn hảo!" : "Tốt lắm!", goodColor);
 
             if (cutEnd - view.LeftEnd > settings.Leftover)
@@ -176,7 +176,7 @@ namespace BanhMi
 
         private void Reject(string reason)
         {
-            interaction.PlaySound(CookingSound.CutMissed);
+            interaction.PlaySound(GameSound.CutMissed);
             view.ShowFeedback(reason, badColor);
         }
 

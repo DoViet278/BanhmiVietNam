@@ -28,7 +28,7 @@ namespace BanhMi.EditorTools
             var judge = AddSystem<OrderEvaluator>(orders.transform.parent.gameObject);
             Wiring.Set(judge, ("orders", orders), ("progress", orders.transform.parent.GetComponentInChildren<GameProgress>()),
                 ("config", data.Quality), ("feedback", data.QualityTexts), ("rewards", data.Rewards),
-                ("business", data.Business), ("toastSettings", data.Toast), ("cuttingSettings", data.Cutting));
+                ("business", data.Business), ("events", orders.transform.parent.GetComponentInChildren<DailyEventEffects>()), ("regulars", orders.transform.parent.GetComponentInChildren<RegularCustomerManager>()), ("toastSettings", data.Toast), ("cuttingSettings", data.Cutting));
             Wiring.SetList(judge, "sources",
                 new Object[] { cooking, workspace.Toasting, spreading, bowl, workspace.Placement });
 
@@ -123,7 +123,7 @@ namespace BanhMi.EditorTools
             TMP_Text details = Label("RewardDetails", purse.transform, "Giá bán: 0đ", 34, Ink);
             Stretch(details.rectTransform, 30, 12, 450, 12);
             details.alignment = TextAlignmentOptions.Left;
-            AutoSize(details, 24, 34);
+            AutoSize(details, 20, 34);
             Image coin = Picture("Coin", purse.transform, "UI/icon_coin");
             Place(coin.rectTransform, new Vector2(1, 0.5f), new Vector2(-385, 0), new Vector2(96, 96));
             TMP_Text total = Label("RewardTotal", purse.transform, "+0đ", 64, Green);
@@ -136,6 +136,7 @@ namespace BanhMi.EditorTools
             var ui = host.gameObject.AddComponent<QualityResultUI>();
             Wiring.Set(ui, ("game", game), ("cooking", cooking), ("interaction", workspace.Interaction), ("config", data.Quality),
                 ("reputation", game.transform.root.GetComponentInChildren<ReputationManager>()),
+                ("regulars", game.transform.root.GetComponentInChildren<RegularCustomerManager>()),
                 ("sandwichView", workspace.SandwichView), ("root", backdrop.gameObject), ("window", window.rectTransform),
                 ("preview", preview), ("titleText", title), ("continueButton", next), ("portrait", portrait),
                 ("customerNameText", customerName), ("commentText", comment), ("scoreText", score), ("badge", badge),

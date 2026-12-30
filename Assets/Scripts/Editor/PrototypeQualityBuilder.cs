@@ -133,6 +133,30 @@ namespace BanhMi.EditorTools
                     Lines("average", "Tạm ổn, mà chưa có gì để kể nhiều.", "Mình sẽ ghi là quán còn cần cố gắng.");
                     Lines("poor", "Chắc mình phải viết thật là bánh chưa đạt.", "Tiếc quá, hôm nay không quay được gì rồi.");
                     break;
+                case "uncle":
+                    Lines("excellent", "Chà, vừa miệng chú rồi đó!", "Chú kén ăn lắm, mà ổ này chú chịu.");
+                    Lines("good", "Được, tay nghề khá đó con.", "Ngon. Chú sẽ ghé nữa.");
+                    Lines("average", "Tạm thôi con. Chú ăn kỹ lắm nghen.", "Ăn được, mà chưa đúng ý chú.");
+                    Lines("poor", "Vậy là chưa được rồi con ơi.", "Chú dặn kỹ mà con làm vầy hả?");
+                    break;
+                case "market":
+                    Lines("excellent", "Ngon hết sẩy! Đi chợ về mà có ổ này là khỏe.", "Trời, ngon dữ thần!");
+                    Lines("good", "Ngon đó nha, cảm ơn em!", "Được lắm, chị ăn ngon miệng ghê.");
+                    Lines("average", "Cũng được em ha.", "Ăn đỡ cũng được, chị đang vội.");
+                    Lines("poor", "Bánh này chưa ổn rồi em ơi.", "Uổng ghê, chị tưởng ngon hơn.");
+                    break;
+                case "rider":
+                    Lines("excellent", "Quá đã! Có sức chạy tới chiều luôn!", "Ngon số một, cảm ơn quán!");
+                    Lines("good", "Ngon, chắc bụng. Cảm ơn nha!", "Ổn áp đó, mình chạy tiếp đây!");
+                    Lines("average", "Cũng tạm, ăn lấy sức chạy đơn.", "Được, mà chưa đã lắm.");
+                    Lines("poor", "Thôi rồi, bánh vầy sao chạy nổi.", "Hơi thất vọng nha quán ơi.");
+                    break;
+                case "tourist":
+                    Lines("excellent", "Tuyệt vời! Bánh mì Việt Nam số một!", "Ngon quá! Tôi phải chụp hình lại!");
+                    Lines("good", "Rất ngon! Cảm ơn bạn!", "Ngon lắm, tôi thích món này!");
+                    Lines("average", "Cũng được. Cảm ơn bạn.", "Khá lạ miệng.");
+                    Lines("poor", "Ồ… không giống tôi tưởng.", "Chắc là tôi chưa quen vị này.");
+                    break;
                 default:
                     Lines("excellent", "Ngon quá! Mai cô lại ghé nha.", "Khéo tay ghê! Để cô kể cho cả xóm biết.");
                     Lines("good", "Ngon đó con, cô ưng bụng.", "Khá lắm! Chút xíu nữa là hết chê.");

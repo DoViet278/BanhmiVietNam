@@ -41,8 +41,12 @@ namespace BanhMi
         public int basePayment;
         public int qualityBonus;
         public int specialBonus;
+        /// <summary>From a customer who knows the shop well.</summary>
+        public int loyaltyBonus;
+        /// <summary>From the events of the day.</summary>
+        public int eventBonus;
 
-        public int Bonus => qualityBonus + specialBonus;
+        public int Bonus => qualityBonus + specialBonus + loyaltyBonus + eventBonus;
         public int Total => basePayment + Bonus;
     }
 

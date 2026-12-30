@@ -14,9 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: BanhMi.Runtime::BanhMi.CustomerData
   id: auntie
   displayName: "C\xF4 Ba"
+  profile: {fileID: 11400000, guid: 6435d079b3b55f2449274ac30618047b, type: 2}
   neutralSprite: {fileID: 21300000, guid: 99c1dca1af7393e428d3c3e24f2546ee, type: 3}
   happySprite: {fileID: 21300000, guid: c26a36d85d8b9b841aba603fb6ce451b, type: 3}
   unhappySprite: {fileID: 21300000, guid: 6fdf833dd9b557c4cb6b517c754a4d6e, type: 3}
   thankYouLine: "Ngon qu\xE1! Mai c\xF4 l\u1EA1i gh\xE9 nha."
   feedback: {fileID: 11400000, guid: 68b2afd8fb760e342932213b84fa2e29, type: 2}
   patience: 1.2
+  reputationInfluence: 1

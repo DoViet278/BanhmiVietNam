@@ -18,6 +18,7 @@ namespace BanhMi
         [SerializeField] private CookingManager cooking;
         [SerializeField] private BusinessProgressionManager progression;
         [SerializeField] private ShopUpgradeManager upgrades;
+        [SerializeField, Tooltip("Changes prices for a while.")] private DailyEventEffects events;
 
         public ShoppingCart Cart { get; } = new ShoppingCart();
         /// <summary>What is for sale now.</summary>
@@ -32,7 +33,18 @@ namespace BanhMi
         /// </summary>
         public int StorageCapacity => upgrades.GetWholeStat(ShopStat.StorageCapacity);
 
-        private void Awake() => Cart.SpaceFor = GetFreeSpace;
+        private void Awake()
+        {
+            Cart.SpaceFor = GetFreeSpace;
+            Cart.PriceOf = GetPrice;
+        }
+
+        private void OnEnable() => events.Changed += Cart.Refresh;
+
+        private void OnDisable() => events.Changed -= Cart.Refresh;
+
+        /// <summary>What one piece costs today. Everything that is shown, checked and paid uses this price.</summary>
+        public int GetPrice(IngredientData ingredient) => events.GetPrice(ingredient);
 
         public int GetFreeSpace(IngredientData ingredient) => Mathf.Max(0, StorageCapacity - inventory.GetQuantity(ingredient));
 
@@ -60,9 +72,9 @@ namespace BanhMi
         public ShoppingListResult AddShoppingList(int customers)
         {
             var plan = new StockPlan(this, true);
-            foreach (RecipeData recipe in orders.GetUpcoming(customers))
+            foreach (CustomerVisit visit in orders.GetUpcomingVisits(customers))
             {
-                int cost = Reserve(plan, recipe, out Dictionary<IngredientData, int> missing);
+                int cost = Reserve(plan, visit.Ingredients, out Dictionary<IngredientData, int> missing);
                 if (!money.CanAfford(Cart.Total + cost)) return ShoppingListResult.NotEnoughMoney;
                 foreach (KeyValuePair<IngredientData, int> item in missing)
                 {
@@ -74,21 +86,24 @@ namespace BanhMi
         }
 
         /// <summary>Whether one more sandwich of this kind can be made with the stock and the money for what is missing.</summary>
-        public bool CanSupply(RecipeData recipe)
+        public bool CanSupply(RecipeData recipe) => CanSupply(recipe.Ingredients);
+
+        /// <param name="content">Fillings only, like in a recipe.</param>
+        public bool CanSupply(IReadOnlyList<RecipeIngredient> content)
         {
             // What still lies on the board belongs to the customer who was just served.
-            return money.CanAfford(Reserve(new StockPlan(this, false), recipe, out _));
+            return money.CanAfford(Reserve(new StockPlan(this, false), content, out _));
         }
 
         /// <summary>Sets aside what one sandwich needs. Returns the price of what is missing.</summary>
-        private int Reserve(StockPlan plan, RecipeData recipe, out Dictionary<IngredientData, int> missing)
+        private int Reserve(StockPlan plan, IReadOnlyList<RecipeIngredient> content, out Dictionary<IngredientData, int> missing)
         {
             missing = new Dictionary<IngredientData, int>();
             plan.Reserve(catalog.DefaultBread, 1, missing);
-            foreach (RecipeIngredient item in recipe.Ingredients) plan.Reserve(item.ingredient, item.quantity, missing);
+            foreach (RecipeIngredient item in content) plan.Reserve(item.ingredient, item.quantity, missing);
 
             int cost = 0;
-            foreach (KeyValuePair<IngredientData, int> item in missing) cost += item.Key.PurchasePrice * item.Value;
+            foreach (KeyValuePair<IngredientData, int> item in missing) cost += GetPrice(item.Key) * item.Value;
             return cost;
         }
 
@@ -110,13 +125,13 @@ namespace BanhMi
         {
             if (CanMakeSandwich()) return true;
 
-            int cost = inventory.GetQuantity(catalog.DefaultBread) > 0 ? 0 : catalog.DefaultBread.PurchasePrice;
+            int cost = inventory.GetQuantity(catalog.DefaultBread) > 0 ? 0 : GetPrice(catalog.DefaultBread);
             int filling = int.MaxValue;
             foreach (IngredientData ingredient in Ingredients)
             {
                 if (ingredient.IsBread) continue;
                 if (inventory.GetQuantity(ingredient) > 0) filling = 0;
-                filling = Mathf.Min(filling, ingredient.PurchasePrice);
+                filling = Mathf.Min(filling, GetPrice(ingredient));
             }
             return filling != int.MaxValue && money.CanAfford(cost + filling);
         }

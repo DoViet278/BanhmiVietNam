@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nghe thử âm thanh – Bánh Mì Việt Nam</title>
+<style>
+:root{--ink:#4a2a1a;--cream:#fff6e2;--card:#fff;--green:#3e8e41;--orange:#c9571a;--line:#e3c995}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.45 "Segoe UI",system-ui,sans-serif}
+main{max-width:980px;margin:0 auto;padding:24px 16px 40px}h1{margin:0 0 4px;font-size:28px}h2{margin:32px 0 10px;font-size:20px;color:var(--green)}p{margin:4px 0;max-width:68ch}
+.bar{position:sticky;top:0;z-index:2;background:var(--cream);border-bottom:1px solid var(--line);padding:12px 0;display:flex;gap:20px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;grid-template-columns:48px 1fr;gap:4px 12px;align-items:start}
+.card.on{border-color:var(--green);box-shadow:0 0 0 2px var(--green)}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;background:var(--green);color:#fff;padding:9px 16px}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.play{width:48px;height:48px;padding:0;border-radius:50%;font-size:17px}.name{font-weight:600}.use{font-size:14px}.file{font:12px Consolas,monospace;opacity:.75;overflow-wrap:anywhere}
+.fix{grid-column:2;font-size:14px;display:flex;gap:6px;align-items:center}textarea{width:100%;min-height:110px;font:inherit;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.stop{background:var(--orange)}
+</style></head><body><main>
+<h1>Nghe thử âm thanh</h1>
+<p>Các âm thanh này chưa được gắn vào game. Bật một bản nhạc nền rồi bấm thêm hiệu ứng để nghe chúng đi cùng nhau.</p>
+<div class="bar"><label>Nhạc nền <input id="vm" type="range" min="0" max="100" value="45"></label><label>Hiệu ứng <input id="vs" type="range" min="0" max="100" value="85"></label><button class="stop" id="stop">Dừng tất cả</button></div>
+<div id="list"></div>
+<h2>Ghi chú cho lần chỉnh sau</h2>
+<p>Đánh dấu "Cần đổi" ở âm thanh chưa ưng. Danh sách hiện ở đây để bạn viết thêm và chép gửi lại.</p>
+<textarea id="notes" aria-label="Ghi chú"></textarea><p><button id="copy">Chép ghi chú</button> <span id="copied" role="status"></span></p>
+</main><script>
+const groups=[
+["Nhạc nền và không khí (lặp liên tục)","NhacNen",1,[["music_kitchen","Nhạc trong bếp","Khi đang bán: đàn gảy, sáo, tươi vui"],["music_shop","Nhạc đi chợ","Cửa hàng, buổi sáng: đàn t'rưng, chậm rãi"],["music_festival","Nhạc lễ hội","Ngày có sự kiện: sáo và trống, sôi động"],["street_ambience","Tiếng phố","Chạy nhỏ phía sau: xe máy, chim, chuông xe đạp"]]],
+["Nấu ăn","NauAn",0,[["pick_up","Cầm lên","Nhấc nguyên liệu, bánh"],["place","Đặt xuống","Đặt nhân lên bánh"],["remove","Bỏ ra","Lấy nguyên liệu ra"],["oven_start","Bật lò","Cho bánh vào lò"],["oven_loop","Lò đang nướng","Lặp lại trong lúc nướng",1],["toast_ready","Bánh chín","Lúc nên lấy bánh ra"],["toast_burnt","Bánh cháy","Để quá lâu trong lò"],["knife_load","Lấy bơ, pate","Dao quệt vào hũ"],["spread","Phết","Phết bơ, pate lên bánh"],["squeeze_sauce","Bóp sốt","Sốt mayonnaise"],["cut","Cắt","Dao cắt dưa leo"],["cut_missed","Cắt trượt","Cắt chưa đúng"]]],
+["Kết quả","KetQua",0,[["score_excellent","Xuất sắc","Bánh từ 90 điểm"],["score_good","Ngon","Bánh ngon"],["score_average","Tạm được","Bánh trung bình"],["score_poor","Kém","Bánh chưa đạt"],["star","Hiện sao","Mỗi ngôi sao"],["coins","Nhận tiền","Khách trả tiền"]]],
+["Khách và ngày bán","KhachVaNgay",0,[["customer_arrive","Khách tới","Khách bước vào quán"],["customer_happy","Khách vui","Khách hài lòng"],["customer_sad","Khách buồn","Khách không hài lòng"],["day_open","Mở quầy","Bắt đầu bán"],["day_end","Hết ngày","Báo cáo cuối ngày"]]],
+["Giao diện","GiaoDien",0,[["button_tap","Bấm nút","Mọi nút"],["window_open","Mở cửa sổ","Sổ công thức, nhiệm vụ…"],["window_close","Đóng cửa sổ","Quay lại"],["error","Không được","Thiếu tiền, kho đầy"],["purchase","Mua hàng","Mua nguyên liệu"],["notice","Thông báo","Thông báo ở mép trên"]]],
+["Thành tựu","ThanhTuu",0,[["recipe_unlocked","Mở công thức mới",""],["level_up","Lên cấp danh tiếng",""],["upgrade","Nâng cấp quán",""],["mission_done","Xong nhiệm vụ",""],["regular_friend","Khách thân hơn","Khách quen lên cấp"],["event_announce","Có sự kiện","Thông báo buổi sáng"]]]];
+const all=[],$=id=>document.getElementById(id),vol=x=>(x.loop?$("vm"):$("vs")).value/100;
+function show(x){const on=!x.audio.paused&&!x.audio.ended;x.card.classList.toggle("on",on);x.btn.textContent=on?"■":"▶";x.btn.setAttribute("aria-label",(on?"Dừng ":"Nghe ")+x.title)}
+for(const [title,dir,music,items] of groups){const h=document.createElement("h2");h.textContent=title;const g=document.createElement("div");g.className="grid";$("list").append(h,g);
+ for(const [file,name,use,loop] of items){const card=document.createElement("div");card.className="card";const path=dir+"/"+file+".wav",audio=new Audio(path);audio.preload="none";audio.loop=!!(music||loop);
+  const btn=document.createElement("button");btn.className="play";const text=document.createElement("div");for(const [c,t] of [["name",name],["use",use],["file",path]]) if(t){const d=document.createElement("div");d.className=c;d.textContent=t;text.append(d)}
+  const fix=document.createElement("label");fix.className="fix";const box=document.createElement("input");box.type="checkbox";fix.append(box,"Cần đổi");card.append(btn,text,fix);g.append(card);
+  const x={audio,btn,card,title:name,loop:audio.loop,tune:!!music&&file.startsWith("music")};all.push(x);show(x);
+  btn.onclick=()=>{if(x.loop&&!audio.paused){audio.pause();audio.currentTime=0;return}if(x.tune)all.forEach(o=>{if(o.tune&&o!==x){o.audio.pause();o.audio.currentTime=0}});audio.currentTime=0;audio.volume=vol(x);audio.play().catch(()=>{btn.textContent="!";btn.title="Không mở được "+path})};
+  for(const e of ["play","pause","ended"])audio.addEventListener(e,()=>show(x));
+  box.onchange=()=>{const line="- "+name+" ("+file+"): ",lines=$("notes").value.split("\n").filter(l=>l&&!l.startsWith(line.trim()));if(box.checked)lines.push(line);$("notes").value=lines.join("\n")};}}
+$("vm").oninput=$("vs").oninput=()=>all.forEach(x=>x.audio.volume=vol(x));$("stop").onclick=()=>all.forEach(x=>{x.audio.pause();x.audio.currentTime=0});
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("notes").value)}catch{$("notes").select();document.execCommand("copy")}$("copied").textContent="Đã chép"};
+</script></body></html>

@@ -41,6 +41,7 @@ namespace BanhMi
         {
             if (mission == null || !mission.IsActive || string.IsNullOrEmpty(mission.Id) || mission.Objectives.Count == 0) return false;
             if (now.Day < mission.MinimumDay || (!mission.IsRepeatable && finishedIds.Contains(mission.Id))) return false;
+            if (mission.RequiredEvent != null && !now.IsEventActive(mission.RequiredEvent)) return false;
             foreach (IngredientReward item in mission.Reward.ingredients)
             {
                 if (item.ingredient != null && !now.IsIngredientUnlocked(item.ingredient)) return false;

@@ -301,19 +301,23 @@ namespace BanhMi.Tests
         {
             HashSet<string> Visitors()
             {
+                // Plan the day again, as every morning does. Nobody who was here today comes twice.
+                Object.FindFirstObjectByType<CustomerVisitPlanner>().Clear();
                 var seen = new HashSet<string>();
                 for (int i = 0; i < 10; i++)
                 {
                     orders.StartNextOrder();
-                    seen.Add(orders.CurrentOrder.Customer.Id);
+                    if (orders.CurrentOrder.Customer.IsPersistent) seen.Add(orders.CurrentOrder.Customer.Id);
                 }
                 return seen;
             }
+            Object.FindFirstObjectByType<RegularCustomerManager>().ResetProgress();
+            orders.ResetSequence();
             CollectionAssert.AreEquivalent(new[] { "student", "worker", "auntie" }, Visitors());
             StartWith(50);
-            CollectionAssert.AreEquivalent(new[] { "student", "worker", "auntie", "office" }, Visitors());
+            CollectionAssert.AreEquivalent(new[] { "office" }, Visitors());
             StartWith(300);
-            CollectionAssert.AreEquivalent(new[] { "student", "worker", "auntie", "office", "reviewer" }, Visitors());
+            CollectionAssert.AreEquivalent(new[] { "reviewer" }, Visitors());
             yield return null;
         }
 

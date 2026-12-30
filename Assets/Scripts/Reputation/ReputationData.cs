@@ -18,6 +18,8 @@ namespace BanhMi
         public int orderId;
         public ReputationReason reason;
         public int change;
+        /// <summary>The part of the change that an event has added.</summary>
+        public int eventBonus;
         public int points;
     }
 

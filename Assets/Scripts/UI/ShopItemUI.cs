@@ -10,6 +10,7 @@ namespace BanhMi
     {
         private static readonly Color NormalColor = new Color32(0x3E, 0x8E, 0x41, 0xFF);
         private static readonly Color LowColor = new Color32(0xC6, 0x2F, 0x2A, 0xFF);
+        private static readonly Color PriceColor = new Color32(0xE8, 0x75, 0x2A, 0xFF);
 
         [SerializeField] private Image iconImage;
         [SerializeField] private TMP_Text nameText;
@@ -45,15 +46,18 @@ namespace BanhMi
             name = $"ShopItem_{ingredient.Id}";
             iconImage.sprite = ingredient.Icon;
             nameText.text = ingredient.DisplayName;
-            priceText.text = $"{MoneyFormat.Vnd(ingredient.PurchasePrice)}/phần";
         }
 
-        public void Show(int owned, int capacity, bool low, int quantity)
+        /// <param name="price">What one piece costs today. The normal price is shown next to a changed one.</param>
+        public void Show(int owned, int capacity, bool low, int quantity, int price)
         {
+            int normal = Ingredient.PurchasePrice;
+            priceText.text = price == normal ? $"{MoneyFormat.Vnd(price)}/phần" : $"<s>{MoneyFormat.Vnd(normal)}</s> {MoneyFormat.Vnd(price)}/phần";
+            priceText.color = price == normal ? PriceColor : price < normal ? NormalColor : LowColor;
             ownedText.text = $"Trong kho: {owned}/{capacity}";
             ownedText.color = low ? LowColor : NormalColor;
             quantityText.text = quantity.ToString();
-            costText.text = MoneyFormat.Vnd(Ingredient.PurchasePrice * quantity);
+            costText.text = MoneyFormat.Vnd(price * quantity);
             costText.alpha = quantity > 0 ? 1f : 0.4f;
             minusButton.interactable = quantity > 0;
         }

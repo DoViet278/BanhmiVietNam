@@ -29,6 +29,9 @@ namespace BanhMi
         private RecipeData shown;
         private Coroutine routine;
 
+        /// <summary>A message is open. Others should wait.</summary>
+        public bool IsBusy => shown != null;
+
         private void Awake() => root.SetActive(false);
 
         private void OnEnable()
@@ -92,7 +95,7 @@ namespace BanhMi
             noteText.text = BuildNote(recipe);
 
             interaction.SetPaused(this, true);
-            interaction.PlaySound(CookingSound.OrderScored);
+            interaction.PlaySound(GameSound.RecipeUnlocked);
             root.SetActive(true);
             routine = StartCoroutine(ShowRoutine());
         }

@@ -49,5 +49,11 @@ namespace BanhMi
         public List<ShopUpgradeRuntimeData> shopUpgrades = new List<ShopUpgradeRuntimeData>();
         /// <summary>Files from before the missions existed keep day 0, so missions are handed out after loading.</summary>
         public DailyMissionSaveData dailyMissions = new DailyMissionSaveData();
+        /// <summary>Files from before the regular customers existed start without any acquaintance.</summary>
+        public CustomerSaveData customers = new CustomerSaveData();
+        /// <summary>Who comes on the saved day. Day 0 in older files, so the rest of their day is planned again.</summary>
+        public VisitPlan visitPlan = new VisitPlan();
+        /// <summary>Files from before the events existed have none until the next morning.</summary>
+        public DailyEventSaveData dailyEvents = new DailyEventSaveData();
     }
 }

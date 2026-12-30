@@ -18,6 +18,7 @@ namespace BanhMi
         [SerializeField] private CookingInteractionManager interaction;
         [SerializeField] private QualityEvaluationConfig config;
         [SerializeField] private ReputationManager reputation;
+        [SerializeField] private RegularCustomerManager regulars;
         [SerializeField] private SandwichView sandwichView;
 
         [Header("Window")]
@@ -98,13 +99,24 @@ namespace BanhMi
             FillRows(result);
             positiveText.text = BuildList(result.positiveFeedback, "Lần sau cố gắng hơn nhé");
             negativeText.text = BuildList(result.negativeFeedback, "Không có gì để chê!");
-            rewardDetailText.text = BuildRewardDetails(result.reward) + BuildReputationLine(result.orderId);
+            rewardDetailText.text = BuildRewardDetails(result.reward) + BuildReputationLine(order);
 
             root.SetActive(true);
             preview.Show(sandwichView);
-            interaction.PlaySound(CookingSound.OrderScored);
+            interaction.PlaySound(GetSound(rating));
             if (routine != null) StopCoroutine(routine);
             routine = StartCoroutine(ShowRoutine(result, rating != null ? rating.stars : 0));
+        }
+
+        private static GameSound GetSound(QualityRatingConfig rating)
+        {
+            switch (rating != null ? rating.rating : QualityRating.Average)
+            {
+                case QualityRating.Excellent: return GameSound.ScoreExcellent;
+                case QualityRating.Good: return GameSound.ScoreGood;
+                case QualityRating.Poor: return GameSound.ScorePoor;
+                default: return GameSound.ScoreAverage;
+            }
         }
 
         private void FillRows(QualityEvaluationResult result)
@@ -145,6 +157,7 @@ namespace BanhMi
             for (int i = 0; i < earnedStars && i < stars.Length; i++)
             {
                 stars[i].color = earnedStarColor;
+                interaction.PlaySound(GameSound.Star);
                 yield return UITween.Pop(stars[i].transform, 0.3f, 0.16f);
             }
             yield return UITween.Run(0.2f, t => feedbackGroup.alpha = t);
@@ -169,10 +182,15 @@ namespace BanhMi
             return builder.ToString();
         }
 
-        private string BuildReputationLine(int orderId)
+        private string BuildReputationLine(OrderData order)
         {
-            int? change = reputation.GetChange(orderId);
-            return change.HasValue ? "\nDanh tiếng: " + ReputationFormat.Signed(change.Value) : string.Empty;
+            int? change = reputation.GetChange(order.Id);
+            string line = change.HasValue ? "\nDanh tiếng: " + ReputationFormat.Signed(change.Value) : string.Empty;
+            int eventBonus = reputation.GetEventBonus(order.Id);
+            if (eventBonus > 0) line += $" (sự kiện +{eventBonus})";
+            int? relationship = regulars.GetChange(order);
+            if (relationship.HasValue) line += (line.Length > 0 ? " · " : "\n") + "Tình thân: " + CustomerFormat.Signed(relationship.Value);
+            return line;
         }
 
         private static string BuildRewardDetails(OrderReward reward)
@@ -183,6 +201,8 @@ namespace BanhMi
                 builder.Append("\nTrừ vì sai món: ").Append(MoneyFormat.Signed(reward.basePayment - reward.price));
             }
             if (reward.qualityBonus > 0) builder.Append("\nThưởng chất lượng: ").Append(MoneyFormat.Signed(reward.qualityBonus));
+            if (reward.loyaltyBonus > 0) builder.Append("\nKhách quen gửi thêm: ").Append(MoneyFormat.Signed(reward.loyaltyBonus));
+            if (reward.eventBonus > 0) builder.Append("\nThưởng sự kiện: ").Append(MoneyFormat.Signed(reward.eventBonus));
             if (reward.specialBonus > 0) builder.Append("\nThưởng hoàn hảo: ").Append(MoneyFormat.Signed(reward.specialBonus));
             return builder.ToString();
         }

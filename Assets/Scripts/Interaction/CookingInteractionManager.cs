@@ -13,7 +13,7 @@ namespace BanhMi
     {
         [SerializeField] private CookingManager cooking;
         [SerializeField] private DragCoordinator drags;
-        [SerializeField] private CookingSoundPlayer sounds;
+        [SerializeField] private GameSoundPlayer sounds;
         [SerializeField] private IngredientDragReceiver[] receivers = Array.Empty<IngredientDragReceiver>();
 
         private IngredientDragReceiver current;
@@ -57,7 +57,9 @@ namespace BanhMi
             if (paused) drags.CancelActive();
         }
 
-        public void PlaySound(CookingSound sound) => sounds.Play(sound);
+        public void PlaySound(GameSound sound) => sounds.Play(sound);
+
+        public void SetOvenSound(bool running) => sounds.SetOvenRunning(running);
 
         public void ShowHint(string message) => HintRequested?.Invoke(message);
 

@@ -28,6 +28,10 @@ namespace BanhMi
         [SerializeField] private IngredientShopManager shop;
         [SerializeField] private ReputationEffects reputation;
         [SerializeField] private ShopUpgradeManager upgrades;
+        [SerializeField] private RegularCustomerManager regulars;
+        [SerializeField] private CustomerVisitPlanner visits;
+        [SerializeField] private DailyEventManager events;
+        [SerializeField] private DailyEventEffects eventEffects;
 
         [Header("Presentation")]
         [SerializeField] private CustomerManager customers;
@@ -39,8 +43,8 @@ namespace BanhMi
         private Coroutine serveRoutine;
 
         public GamePhase Phase { get; private set; }
-        public int CustomersPerDay => RegularCustomers + reputation.ExtraCustomersToday;
-        private int RegularCustomers => upgrades.GetWholeStat(ShopStat.CustomersPerDay);
+        public int CustomersPerDay => Mathf.Max(1, RegularCustomers + reputation.ExtraCustomersToday + eventEffects.ExtraCustomersToday);
+        public int RegularCustomers => upgrades.GetWholeStat(ShopStat.CustomersPerDay);
         /// <summary>Customers still to be served today, including the one at the counter.</summary>
         public int RemainingCustomers => Mathf.Max(0, CustomersPerDay - progress.CustomersServed);
         /// <summary>What the last customer paid, including any bonus.</summary>
@@ -78,15 +82,19 @@ namespace BanhMi
             ClearCounter();
             progression.ResetProgress();
             upgrades.ResetProgress();
+            regulars.ResetProgress();
+            visits.Clear();
+            events.ResetProgress();
             inventory.ResetToStartingStock(catalog);
             money.Restore(settings.StartingMoney);
             reputation.RestorePlan(0);
             progress.Restore(1, 0);
             accounts.BeginDay(1);
             orders.ResetSequence();
+            BeginEvents();
             SetPhase(GamePhase.Preparing);
             NewGameStarted?.Invoke();
-            DayStarted?.Invoke(progress.CurrentDay);
+            AnnounceDay();
         }
 
         /// <summary>Continues a saved game after <see cref="SaveManager"/> restored every system.</summary>
@@ -130,8 +138,23 @@ namespace BanhMi
             reputation.PlanDay(progress.CurrentDay + 1, RegularCustomers);
             progress.AdvanceDay();
             accounts.BeginDay(progress.CurrentDay);
+            BeginEvents();
             SetPhase(GamePhase.Preparing);
+            AnnounceDay();
+        }
+
+        // After the day has changed, because the menu depends on it, and before the shop opens with today's prices.
+        private void BeginEvents()
+        {
+            events.BeginDay(progress.CurrentDay);
+            events.PlanCustomers(RegularCustomers + reputation.ExtraCustomersToday);
+        }
+
+        // New recipes of the day are added by listeners, so the customers are only certain after them.
+        private void AnnounceDay()
+        {
             DayStarted?.Invoke(progress.CurrentDay);
+            events.PrepareObjectives(RemainingCustomers);
         }
 
         private void EndDay()

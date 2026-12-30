@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da69b83b63e5cde4c88c09c538f69b77, type: 3}
+  m_Name: Event_neighborhood_festival
+  m_EditorClassIdentifier: BanhMi.Runtime::BanhMi.DailyEventData
+  id: neighborhood_festival
+  displayName: "L\u1EC5 h\u1ED9i x\xF3m"
+  description: "C\u1EA3 x\xF3m treo \u0111\xE8n, m\u1EDF nh\u1EA1c. Kh\xE1ch k\xE9o
+    t\u1EDBi \u0111\xF4ng vui su\u1ED1t hai ng\xE0y!"
+  icon: {fileID: 21300000, guid: 894e25bc22293fa4a8f8aa166471b61f, type: 3}
+  illustration: {fileID: 0}
+  category: 3
+  durationDays: 2
+  effects:
+  - type: 0
+    operation: 0
+    value: 1.2
+    target:
+      ingredients: []
+      ingredientTypes: 
+      recipes: []
+      recipeCategories: 
+      customers: []
+    minimumScore: 0
+  hasObjective: 1
+  objective:
+    type: 0
+    target: 8
+    recipe: {fileID: 0}
+    customer: {fileID: 0}
+    minimumScore: 0
+    minimumRating: 0
+    upgrade: {fileID: 0}
+    unit: 
+  reward:
+    money: 20000
+    reputation: 2
+    ingredients: []
+  isActive: 1
+  rarity: 1
+  selectionWeight: 1
+  priority: 0
+  canRepeat: 1
+  cooldownDays: 4
+  everyDays: 0
+  minimumDay: 4
+  maximumDay: 0
+  minimumReputationLevel: 1
+  minimumShopLevel: 1
+  minimumCompletedOrders: 0
+  requiredRecipes: []

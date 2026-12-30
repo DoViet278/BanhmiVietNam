@@ -170,13 +170,15 @@ namespace BanhMi.EditorTools
             BuildDailyReport(canvas, game, accounts, money, inventory, shop, upgrades);
             BuildRecipeBook(canvas, systems, workspace.Interaction, data);
             BuildMissions(canvas, systems, workspace.Interaction);
+            BuildCustomerBook(canvas, systems, workspace.Interaction);
             BuildReputationLevelUp(canvas, game, systems, workspace.Interaction);
             BuildRecipeUnlocked(canvas, game, systems, workspace.Interaction);
+            BuildEvents(canvas, systems, game, workspace.Interaction);
             upgrades.transform.SetAsLastSibling();
             BuildSettings(canvas, settingsButton, game, workspace.Interaction, confirm);
             confirm.transform.SetAsLastSibling();
 
-            BuildMissionNotice(canvas, systems.GetComponentInChildren<DailyMissionManager>());
+            BuildNotices(canvas, systems);
 
             IntroScreenUI intro = BuildIntro(canvas);
             TutorialHighlightUI highlight = BuildHighlightOverlay(canvas);
@@ -197,6 +199,8 @@ namespace BanhMi.EditorTools
                 ("orders", systems.GetComponentInChildren<OrderManager>()),
                 ("evaluator", systems.GetComponentInChildren<CookingProgressEvaluator>()));
 
+            Wiring.Set(canvas.GetComponentInChildren<EventAnnouncementUI>(true), "tutorial", tutorial);
+
             var save = AddSystem<SaveManager>(systems);
             Wiring.Set(save, ("catalog", data.Catalog), ("game", game), ("money", money), ("inventory", inventory),
                 ("progress", systems.GetComponentInChildren<GameProgress>()), ("accounts", accounts),
@@ -207,6 +211,9 @@ namespace BanhMi.EditorTools
                 ("evaluator", systems.GetComponentInChildren<OrderEvaluator>()),
                 ("upgrades", systems.GetComponentInChildren<ShopUpgradeManager>()),
                 ("missions", systems.GetComponentInChildren<DailyMissionManager>()),
+                ("regulars", systems.GetComponentInChildren<RegularCustomerManager>()),
+                ("visits", systems.GetComponentInChildren<CustomerVisitPlanner>()),
+                ("events", systems.GetComponentInChildren<DailyEventManager>()),
                 ("reputation", systems.GetComponentInChildren<ReputationManager>()),
                 ("reputationEffects", systems.GetComponentInChildren<ReputationEffects>()),
                 ("recipes", systems.GetComponentInChildren<RecipeUnlockManager>()));

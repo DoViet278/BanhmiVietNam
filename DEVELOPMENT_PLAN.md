@@ -48,7 +48,35 @@ Mô tả kỹ thuật từng hệ thống: xem `GAME_SYSTEMS.md`.
 - Màn hình nhiệm vụ mở từ bếp, cửa hàng và bảng kết quả ngày; dấu đếm thưởng chờ nhận; thông báo khi xong.
 - Lưu cùng file cũ; file chưa có nhiệm vụ được phát ngay cho ngày đang chơi.
 
+### Giai đoạn 6 – Khách quen
+- 6 khách có hồ sơ riêng (tính cách, món ruột, sở thích, lịch ghé, lời nói) và 3 khách vãng lai.
+- Game nhớ từng người qua các ngày: lượt ghé, đơn, tiền đã chi, tình thân; sở thích lộ dần khi thân hơn.
+- 5 cấp thân thiết với lợi ích và quà một lần; phục vụ kém thì tình thân giảm.
+- Khách quay lại theo ngày bán hàng, không ai tới hai lần một ngày, luôn có khách vãng lai.
+- Đơn riêng ("thêm ớt", "khỏi bỏ ngò rí") được kho, đi chợ, gợi ý và chấm điểm hiểu đúng.
+- Sổ khách quen với bộ lọc và trang riêng từng người; thông báo gặp mới, ghé lại, thân hơn, sở thích mới, quà.
+
+### Giai đoạn 7 – Sự kiện hằng ngày
+- 13 sự kiện thuộc 5 nhóm, chỉnh được trong Inspector; 8 loại tác dụng dùng chung một cách tính.
+- Mỗi sáng chọn một lần theo ngày, danh tiếng, cấp quán, món đã mở, độ hiếm và thời gian nghỉ; không hợp thì bán bình thường.
+- Giá chợ, số khách, kiên nhẫn, món được gọi, thưởng đơn và danh tiếng đổi trong ngày sự kiện, hết là về như cũ.
+- Thông báo buổi sáng, dòng sự kiện trong bếp, trang chi tiết có tiến độ và lịch sử.
+- Mục tiêu tùy chọn trả thưởng một lần; một nhiệm vụ đi kèm Lễ hội xóm.
+
+### Âm thanh
+- 35 hiệu ứng, 3 bản nhạc nền, tiếng phố; nhạc đổi theo phần của ngày và ngày có sự kiện.
+- Hai nút Nhạc nền và Âm thanh trong Cài đặt, nhớ lựa chọn khi mở lại game.
+- Chi tiết: `GAME_SYSTEMS.md` mục 14.
+
 ## Giới hạn hiện tại
+- Mỗi khách mua một ổ mỗi lần, nên chưa có đơn nhiều ổ cho gia đình.
+- Mức tác dụng, tần suất và độ hiếm của sự kiện là ước lượng, chưa cân chỉnh bằng người chơi thật.
+- Sự kiện chưa có loại tăng số chỗ hàng chờ, vì game chưa có hàng chờ nhìn thấy được.
+- Blogger ẩm thực chỉ xuất hiện từ danh tiếng cấp 4, khi anh Khoa đã có thể tới.
+- Bơ, pate, mayonnaise được chấm theo độ phủ, nên "thêm pate" chỉ có ở món vốn không có pate.
+- Phần thêm theo lời dặn không tính thêm tiền.
+- Trên màn hình khách hiện một người mỗi lúc; chưa có hàng chờ nhìn thấy được.
+- Điểm, mốc và lịch ghé của khách quen là ước lượng, chưa cân chỉnh bằng người chơi thật.
 - Đơn đặc biệt mở khóa theo danh tiếng mới chỉ là điểm nối, hiện "sắp ra mắt".
 - Mỗi lúc chỉ phục vụ một khách, nên chưa có nâng cấp phục vụ nhiều đơn cùng lúc.
 - Mức thưởng và mục tiêu của nhiệm vụ là ước lượng, chưa cân chỉnh bằng người chơi thật.
@@ -62,17 +90,15 @@ Mô tả kỹ thuật từng hệ thống: xem `GAME_SYSTEMS.md`.
 - Hết kiên nhẫn chỉ mất điểm thời gian; khách chưa bỏ đi vì game chưa có luật đó.
 - Bơ, pate phết ra ngoài bánh không được ghi lại nên không bị trừ.
 - Chỉ dưa leo có thao tác cắt.
-- Chưa có tệp âm thanh, các điểm phát âm thanh đã sẵn.
+- Âm thanh được tổng hợp bằng mã, chưa phải bản thu nhạc cụ thật.
 
 ## Tiếp theo (chưa làm)
 
 | Giai đoạn | Nội dung | Điểm nối đã sẵn |
 |---|---|---|
-| 6 | Khách quen | `result.customerId`, `CustomerData.Patience`, `OrderEvaluator.History`, unlock kiểu `Customer` |
 | – | Đơn đặc biệt | `ReputationRewardManager.IsUnlocked` / `ContentUnlocked` |
-| 7 | Sự kiện trong ngày | `GameManager.DayStarted` |
 
-Trước Giai đoạn 6 nên chơi thử trên điện thoại để cân chỉnh trọng số, mốc thời gian, mức thưởng và mốc danh tiếng.
+Trước giai đoạn tiếp theo nên chơi thử trên điện thoại để cân chỉnh trọng số, mốc thời gian, mức thưởng và mốc danh tiếng.
 
 ## Cách kiểm tra
 
@@ -106,3 +132,15 @@ Tự động: `Window > General > Test Runner`, chạy cả EditMode và PlayMod
 | Thử nhanh | Trong Play Mode, chọn `ScriptableObjects/Missions/DailyMissionConfig`, chỉ để lại nhiệm vụ muốn thử trong `Missions`, rồi sang ngày mới. Nhớ trả lại, vì asset giữ thay đổi |
 | Thưởng qua ngày | Xong một nhiệm vụ, đừng nhận, sang ngày mới: nó nằm đầu danh sách, ghi "Xong từ ngày N" |
 | Lưu nhiệm vụ | Đóng game giữa ngày, mở lại: vẫn đúng 3 nhiệm vụ đó, tiến độ giữ nguyên, không báo lại |
+| Khách quen | Bấm nút màu hồng có trái tim cạnh bảng nhiệm vụ: Linh đã có tên, người chưa gặp là bóng tối và "???" |
+| Ghé lại | Giao bánh ngon cho Linh, chơi tiếp vài ngày: Linh quay lại, bong bóng đổi lời chào, sổ tăng lượt ghé |
+| Lên thân nhanh | Trong Play Mode, giảm `Required Points` cấp 2 ở `Customers/RegularCustomerConfig` xuống 5, giao một bánh Xuất sắc: có báo lên cấp và một sở thích. Nhớ trả lại 20 |
+| Lời dặn | Đặt `Request Chance` và `Return Chance` của `Customers/Profile_student` thành 1 sau khi biết sở thích: hôm sau Linh dặn riêng. Nhớ trả lại số cũ |
+| Lưu khách quen | Đóng game khi khách đang chờ, mở lại: đúng khách, đúng lời dặn, lượt ghé không tăng |
+| Sự kiện | Chơi tới ngày 5: buổi sáng luôn có thông báo sự kiện. Nhấn Tiếp tục, dòng sự kiện hiện dưới thanh trên cùng; bấm vào để xem chi tiết |
+| Thử một sự kiện | Làm theo mục "Thử bằng tay" trong `UNITY_SETUP_GUIDE.md` |
+| Giá sự kiện | Ngày Chợ rau tươi: giá rau có giá cũ gạch ngang, tổng giỏ hàng và tiền bị trừ khớp nhau; hôm sau về giá cũ |
+| Lưu sự kiện | Đóng game giữa ngày sự kiện, mở lại: sự kiện và tiến độ giữ nguyên, không có thông báo lần nữa |
+| Âm thanh | Bấm Play (tab Game không bật Mute Audio): nghe nhạc đi chợ, mở quầy thì đổi sang nhạc bếp và tiếng phố |
+| Tiếng lò | Cho bánh vào lò: tiếng tích tắc; mở Cài đặt thì ngừng, đóng lại thì tiếp tục, lấy bánh ra thì hết |
+| Tắt tiếng | Cài đặt > Nhạc nền, Âm thanh: tắt, đóng game, mở lại vẫn tắt |

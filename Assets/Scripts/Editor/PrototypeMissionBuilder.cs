@@ -20,7 +20,7 @@ namespace BanhMi.EditorTools
         }
 
         public static DailyMissionConfig Build(List<RecipeData> recipes, IEnumerable<CustomerData> customers,
-            Dictionary<string, IngredientData> ingredients)
+            Dictionary<string, IngredientData> ingredients, DailyEventConfig events)
         {
             var missions = new List<Object>();
             Dictionary<string, CustomerData> guests = customers.ToDictionary(item => item.Id);
@@ -92,6 +92,10 @@ namespace BanhMi.EditorTools
                 "Characters/customer_worker", Guest("worker", 1));
             Mission(easy, MissionCategory.Customers, "serve_auntie", "Cô Ba ghé quán", "Làm bánh cho cô Ba nha.",
                 "Characters/customer_auntie", Guest("auntie", 1));
+
+            Wiring.Set(Mission(easy, MissionCategory.Service, "festival_orders", "Góp vui lễ hội",
+                "Phục vụ 4 khách trong ngày lễ hội xóm.", "Events/event_neighborhood_festival", Orders(4)),
+                "requiredEvent", events.Find("neighborhood_festival"));
 
             // ---- medium
             Mission(medium, MissionCategory.Quality, "quality_matters", "Ngon là trên hết", "Làm 3 ổ từ 80 điểm trở lên.",

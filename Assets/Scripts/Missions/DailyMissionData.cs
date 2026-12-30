@@ -44,6 +44,7 @@ namespace BanhMi
         [SerializeField, Tooltip("Off: never picked. Missions that are already running stay.")] private bool isActive = true;
         [SerializeField, Tooltip("Off: not picked again once it was completed.")] private bool isRepeatable = true;
         [SerializeField, Min(1), Tooltip("First business day it can be picked.")] private int minimumDay = 1;
+        [SerializeField, Tooltip("Only picked on a day with this event. Empty = any day.")] private DailyEventData requiredEvent;
 
         public string Id => id;
         public string DisplayName => displayName;
@@ -56,5 +57,6 @@ namespace BanhMi
         public bool IsActive => isActive;
         public bool IsRepeatable => isRepeatable;
         public int MinimumDay => minimumDay;
+        public DailyEventData RequiredEvent => requiredEvent;
     }
 }

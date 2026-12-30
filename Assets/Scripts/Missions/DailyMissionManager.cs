@@ -20,6 +20,7 @@ namespace BanhMi
         [SerializeField] private BusinessProgressionManager progression;
         [SerializeField] private ShopUpgradeManager upgrades;
         [SerializeField] private MissionRewardManager rewards;
+        [SerializeField, Tooltip("Knows which events are active, for missions that belong to one.")] private DailyEventEffects events;
 
         private readonly System.Random random = new System.Random();
 
@@ -123,7 +124,8 @@ namespace BanhMi
                 Upgrades = upgrades.Upgrades.Where(item => upgrades.GetStatus(item) == UpgradeStatus.Available).ToList(),
                 GetPrice = item => upgrades.GetNextLevel(item).price,
                 Money = money.Balance,
-                IsIngredientUnlocked = progression.IsUnlocked
+                IsIngredientUnlocked = progression.IsUnlocked,
+                IsEventActive = events.IsActive
             };
         }
 

@@ -26,6 +26,7 @@ Mã nguồn nằm trong `Assets/Scripts`, namespace `BanhMi`. Kế hoạch theo 
               │            │              │               │
          SaveManager  OrderEvaluator  OrderBubbleUI   TutorialManager   ReputationManager (mục 8)
          (lưu)        (lịch sử)       + UIManager                       DailyMissionManager (mục 11)
+                                                                        RegularCustomerManager (mục 12)
                             ▼
       CustomerManager (biểu cảm, sự kiện CustomerSatisfied)
                             ▼
@@ -37,7 +38,7 @@ Mã nguồn nằm trong `Assets/Scripts`, namespace `BanhMi`. Kế hoạch theo 
 | Hệ thống | Trách nhiệm | Không làm |
 |---|---|---|
 | `GameManager` | Pha trong ngày, trình tự giao bánh, khách kế tiếp | Chấm điểm, tính giá |
-| `OrderManager` | Đơn hiện tại, mã đơn, đóng đơn đúng một lần | Trả tiền |
+| `OrderManager` | Đơn hiện tại, mã đơn, đóng đơn đúng một lần; hỏi `CustomerVisitPlanner` xem ai tới | Trả tiền, chọn khách |
 | `OrderTimer` | Đo thời gian làm bánh, dừng khi mở cửa sổ hoặc hội thoại | Chấm thời gian |
 | `CookingManager` | Nội dung ổ bánh, luật thêm/bớt, khóa khi giao | Chấm điểm |
 | `Interaction/*` | Nướng, phết, cắt, đặt nhân bằng tay; cung cấp số đo | Biết trọng số hay tiền |
@@ -56,7 +57,12 @@ Mã nguồn nằm trong `Assets/Scripts`, namespace `BanhMi`. Kế hoạch theo 
 | `ReputationRewardManager` | Trao thưởng từng cấp đúng một lần, trả lời "đã mở khóa chưa" | Tính điểm |
 | `ReputationEffects` | Số khách thêm trong ngày, lời khách nhắc tới quán | Tạo hàng khách |
 | `DailyMissionManager` | Phát nhiệm vụ mỗi sáng, theo dõi tiến độ qua event, cho nhận thưởng đúng một lần (mục 11) | Chấm điểm, giữ tiền, biết tới UI |
-| `MissionRewardManager` | Trao tiền, danh tiếng, nguyên liệu qua các hệ thống giữ chúng | Quyết định có được nhận hay không |
+| `MissionRewardManager` | Trao tiền, danh tiếng, nguyên liệu qua các hệ thống giữ chúng (nhiệm vụ và khách quen dùng chung) | Quyết định có được nhận hay không |
+| `RegularCustomerManager` | Nhớ từng khách: lượt ghé, tình thân, sở thích đã biết, thưởng đã nhận (mục 12) | Chấm điểm, chọn khách, biết tới UI |
+| `CustomerVisitPlanner` | Lên danh sách khách và món của cả ngày, giữ nguyên tới hết ngày | Mở, đóng đơn |
+| `DailyEventManager` | Chọn, bắt đầu, kết thúc sự kiện; theo dõi mục tiêu, giữ lịch sử (mục 13) | Tính tác dụng, biết tới UI |
+| `DailyEventEffects` | Trả lời giá, số khách, thưởng... khi có sự kiện | Chọn sự kiện, sửa giá trị gốc |
+| `CustomerManager` | Khách bước vào, biểu cảm, rời đi (không đổi) | Nhớ khách |
 
 ## 3. Sự kiện
 
@@ -93,6 +99,22 @@ Dùng event C# thường, đăng ký trong `OnEnable`, hủy trong `OnDisable`.
 | OnMissionCompleted | `DailyMissionManager.MissionCompleted` (một lần, không phát khi tải game) | `DailyMissionRuntimeData` |
 | OnMissionRewardClaimed | `DailyMissionManager.MissionRewardClaimed` (thưởng đã trao đủ) | `DailyMissionRuntimeData` |
 | OnDailyMissionSetChanged | `DailyMissionManager.MissionSetChanged` (ngày mới, game mới, tải game) | – |
+| OnCustomerDiscovered | `RegularCustomerManager.CustomerDiscovered` (một lần mỗi người) | `CustomerData` |
+| OnCustomerVisitStarted | `RegularCustomerManager.VisitStarted` | `OrderData` |
+| OnRegularCustomerReturned | `RegularCustomerManager.CustomerReturned` (mọi khách đã gặp ghé lại) | `CustomerData` |
+| OnCustomerVisitCompleted | `RegularCustomerManager.VisitCompleted` (cả khi khách về tay không) | `OrderData`, `CustomerVisitRecord` |
+| OnCustomerRelationshipChanged | `RegularCustomerManager.RelationshipChanged` | `RelationshipChange` (điểm và cấp cũ/mới) |
+| OnCustomerRelationshipLevelChanged | `RegularCustomerManager.LevelChanged` (cả lên và xuống) | `RelationshipChange` |
+| OnCustomerPreferenceDiscovered | `RegularCustomerManager.FavoriteDiscovered`, `PreferenceDiscovered` | `CustomerData`, món hoặc sở thích |
+| OnCustomerRewardClaimed | `RegularCustomerManager.RewardClaimed` (quà đã trao xong) | `CustomerData`, số cấp |
+
+| OnEventScheduled | `DailyEventManager.EventScheduled` | `DailyEventData`, `DailyEventRuntimeData` (sáu event này đều vậy) |
+| OnEventActivated, OnEventExpired | `EventActivated`, `EventExpired` | như trên |
+| OnEventProgressUpdated | `EventProgressChanged` | như trên |
+| OnEventCompleted, OnEventRewardGranted | `EventCompleted`, `EventRewardGranted` (một lần mỗi sự kiện) | như trên |
+| Vẽ lại giao diện, lưu | `DailyEventManager.Changed` (cả sau khi tải game) | – |
+
+Các event khách quen và sự kiện hằng ngày không phát khi tải game, trừ `Changed` để giao diện vẽ lại.
 
 Hai event thêm/bớt nguyên liệu có sẵn từ trước nên giữ tên cũ, không tạo event trùng. Cấp nâng cấp chỉ đổi khi mua, và cấp quán chỉ đổi khi lên đời, nên hai cặp tên của quán dùng chung một event.
 
@@ -100,11 +122,11 @@ Hai event thêm/bớt nguyên liệu có sẵn từ trước nên giữ tên cũ
 
 | Loại | Ở đâu |
 |---|---|
-| Cấu hình tĩnh (ScriptableObject) | `IngredientData`, `RecipeData`, `RecipeUnlockData`, `CustomerData`, `CustomerFeedbackData`, `ToastSettings`, `CuttingSettings`, `BusinessSettings`, `ProgressionData`, `UpgradeData`, `ShopStageData`, `QualityEvaluationConfig`, `QualityFeedbackData`, `RewardConfig`, `ReputationConfig`, `DailyMissionData`, `DailyMissionConfig` |
-| Trạng thái khi chơi (class C#) | `OrderData`, `Sandwich`, `CookingQualityData`, `QualityEvaluationResult`, `DailyReport`, `OrderReward`, `RecipeRuntimeData`, `ShopUpgradeRuntimeData`, `DailyMissionRuntimeData` (ba loại cuối cũng được lưu) |
+| Cấu hình tĩnh (ScriptableObject) | `IngredientData`, `RecipeData`, `RecipeUnlockData`, `CustomerData`, `CustomerProfileData`, `RegularCustomerConfig`, `CustomerFeedbackData`, `ToastSettings`, `CuttingSettings`, `BusinessSettings`, `ProgressionData`, `UpgradeData`, `ShopStageData`, `QualityEvaluationConfig`, `QualityFeedbackData`, `RewardConfig`, `ReputationConfig`, `DailyMissionData`, `DailyMissionConfig`, `DailyEventData`, `DailyEventConfig` |
+| Trạng thái khi chơi (class C#) | `OrderData`, `Sandwich`, `CookingQualityData`, `QualityEvaluationResult`, `DailyReport`, `OrderReward`, `RecipeRuntimeData`, `ShopUpgradeRuntimeData`, `DailyMissionRuntimeData`, `CustomerRuntimeData`, `CustomerVisitRecord`, `VisitPlan`, `DailyEventRuntimeData` (từ `RecipeRuntimeData` trở đi cũng được lưu) |
 | Dữ liệu lưu | `SaveData` (JSON, có bản `.bak`) |
 
-Lưu hiện có: tiền, kho, ngày, số khách, pha, đơn kế tiếp, mở khóa, nâng cấp, hướng dẫn, sổ trong ngày (có điểm và tiền thưởng), 20 kết quả chấm gần nhất, danh tiếng và số khách thêm trong ngày, nhiệm vụ. File lưu cũ vẫn mở được. Hệ thống mới (khách quen) chỉ cần thêm trường vào `SaveData`, rồi chép ra/vào trong `SaveManager.Capture` và `Apply`.
+Lưu hiện có: tiền, kho, ngày, số khách, pha, đơn kế tiếp, mở khóa, nâng cấp, hướng dẫn, sổ trong ngày (có điểm và tiền thưởng), 20 kết quả chấm gần nhất, danh tiếng và số khách thêm trong ngày, nhiệm vụ, khách quen và danh sách khách của ngày, sự kiện hằng ngày. File lưu cũ vẫn mở được. Hệ thống mới chỉ cần thêm trường vào `SaveData`, rồi chép ra/vào trong `SaveManager.Capture` và `Apply`.
 
 ## 5. Chấm điểm
 
@@ -472,3 +494,203 @@ Menu `Banh Mi/Rebuild Prototype Scene and Data` ghi lại các nhiệm vụ mặ
 | `MissionsButton`, `ShopMissionsButton`, `ReportMissionsButton` (`MissionButtonUI`) | `Missions`, `Screen` = `DailyMissionsUI`, `Button`, `Badge`, `Count Text` |
 | `Canvas/MissionNotice` (`MissionNoticeUI`) | `Missions`, `Group`, `Panel`, `Icon Image`, `Name Text`, `Visible Duration` |
 | `Prefabs/UI/MissionCard` (`MissionCardUI`, `MissionRewardUI`) | Ảnh, chữ, thanh tiến độ, nút Nhận; `Difficulty Colors` theo thứ tự Dễ, Vừa, Khó; `Slots` = 3 ô thưởng |
+
+## 12. Khách quen
+
+```
+RegularCustomerConfig ─ danh sách khách + luật chung      CustomerData ── CustomerProfileData (tính cách, sở thích, lịch, lời nói)
+        │                                                        │
+CustomerVisitPlanner ─ CustomerVisitScheduler (ai tới)           │
+        │              CustomerPreferenceRules (món + lời dặn) ◄─┘
+        ▼
+OrderManager.StartNextOrder ─ OrderStarted ─► RegularCustomerManager  (đếm lượt ghé, gặp lần đầu)
+OrderManager.CompleteOrder  ─ OrderCompleted ─►      │ RelationshipRules (điểm)
+OrderManager.CancelOrder    ─ OrderCancelled ─►      ├─ MissionRewardManager.Grant (quà của cấp, một lần)
+                                                     └─ event ─► CustomerBookUI, CustomerNoticeUI, SaveManager
+```
+
+### Danh tính
+Mỗi khách là một `CustomerData` với `Id` cố định. Có gắn `Profile` là khách được nhớ; để trống là khách vãng lai. Lưu và tra cứu luôn theo `Id`, không theo tên. `CustomerRuntimeData` (một bản cho mỗi `Id`) chỉ tạo ở lần gặp đầu tiên. Cấp thân thiết không lưu, luôn tính lại từ điểm.
+
+| Khách | Món ruột (món thay khi còn khóa) | Sở thích, theo thứ tự biết được | Nghỉ giữa hai lần |
+|---|---|---|---|
+| Linh, học sinh | trứng (truyền thống) | thêm dưa leo, thêm mayonnaise, không ớt | 1–3 ngày |
+| Anh Tuấn, thợ sửa xe | thịt nướng (xíu mại) | thêm đồ chua, thêm ớt, bớt ngò rí | 1–2 ngày |
+| Cô Ba, hàng xóm | cay (thịt nguội) | thêm ớt, thêm pate, không mayonnaise | 1–3 ngày |
+| Chú Tư, kén ăn (từ ngày 2) | xíu mại (truyền thống) | không ngò rí, bớt ớt, thêm pate | 2–4 ngày |
+| Chị Mai, văn phòng (danh tiếng cấp 2) | gà (thịt nướng) | thêm dưa leo, không ớt, bớt đồ chua | 1–4 ngày |
+| Anh Khoa, sành ăn (danh tiếng cấp 4) | đặc biệt (thịt nguội) | thêm đồ chua, thêm ngò rí, thêm bơ | 2–5 ngày |
+
+Khách vãng lai: Cô Đi Chợ, Anh Giao Hàng, Khách Du Lịch.
+
+### Điểm tình thân
+
+| Kết quả | Điểm |
+|---|---|
+| Xuất sắc / Ngon / Tạm được / Kém | +10 / +6 / +2 / −5 |
+| Món ưa thích, làm từ Ngon trở lên | +3 |
+| Làm đúng / bỏ qua lời dặn riêng | +2 / −3 |
+| Thiếu hoặc dư nguyên liệu | −2 |
+| Khách hết kiên nhẫn | −2 |
+| Từ đơn ngon thứ 3 liên tiếp | +2 |
+| Cho khách về tay không | −4 |
+
+Xếp hạng và lỗi lấy từ `QualityEvaluationResult`, không chấm lại. Điểm nằm trong 0–250. `Data.lastVisitOrderId` và `lastResultOrderId` chặn việc tính một đơn hai lần, kể cả sau khi mở lại game.
+
+### Cấp
+
+| Cấp | Điểm | Lợi ích khi đang ở cấp | Một lần khi lên |
+|---|---|---|---|
+| 1 Khách Lạ | 0 | – | – |
+| 2 Quen Mặt | 20 | – | Biết một sở thích |
+| 3 Quen Tên | 50 | Gửi thêm 4% giá món ưa thích | Biết sở thích thứ hai |
+| 4 Khách Quen | 100 | Gửi thêm 6%, ghé thường hơn (+15%) | Sở thích thứ ba, 15.000đ |
+| 5 Khách Ruột | 200 | Gửi thêm 10%, ghé thường hơn (+25%) | 30.000đ, 5 danh tiếng |
+
+Tiền gửi thêm nhân với `Generosity`, chỉ có khi bánh từ Ngon trở lên và được trả đủ giá; nằm trong `OrderReward.loyaltyBonus` nên vào tiền bằng đúng đường của đơn hàng. Quà một lần ghi là tiền tặng, không tính lãi. Tắt `Levels Can Drop` nếu không muốn khách tụt cấp; tụt rồi lên lại cũng không nhận quà lần hai (`claimedLevels`).
+
+### Ai tới trong ngày
+1. Bỏ người chưa đủ cấp danh tiếng, chưa tới `Earliest Day`, đã ghé hôm nay hoặc nghỉ chưa đủ `Minimum Days Between Visits`.
+2. Chọn theo thứ tự: người vắng đủ `Maximum Days Between Visits` (chắc chắn được xét), người mới (tối đa 3), rồi người trúng `Return Chance`.
+3. Khách có hồ sơ chiếm tối đa 75% số chỗ và luôn chừa một chỗ cho khách vãng lai. Không ai tới hai lần trong ngày.
+
+Danh sách được lên một lần khi có hệ thống đầu tiên hỏi (`GetUpcomingVisits`), nên danh sách đi chợ, nhiệm vụ và đơn thật luôn khớp. Nó nằm trong file lưu, mở lại game vẫn đúng người đó.
+
+### Đơn riêng
+- Lần đầu khách gọi theo thực đơn. Từ lần sau, theo `Preferred Recipe Chance` họ gọi món ưa thích đầu tiên **đang có trên thực đơn**; món còn khóa không bao giờ được gọi.
+- Món có thứ khách không ăn mà người chơi chưa biết thì khách chọn món khác; biết rồi thì khách luôn dặn "khỏi bỏ".
+- Lời dặn chỉ gồm sở thích người chơi **đã biết**, tối đa 2 mỗi đơn. `CustomerPreferenceRules` bỏ lời dặn vô nghĩa: bớt thứ không có, vượt số phần tối đa, nguyên liệu chưa mở, hai ý trái nhau.
+- `OrderData.Ingredients` là công thức sau khi áp lời dặn. Kho, đi chợ, gợi ý và chấm điểm đều đọc từ đó; `RecipeData` không bị sửa.
+- Quán không đủ hàng: bỏ lời dặn trước, sau đó mới đổi món như luật cũ.
+- Lời chào (`CustomerDialogue`) dựa trên lịch sử thật: khen hoặc nhắc theo lần trước, "như mọi khi" chỉ khi đã từng ăn món đó ở quán.
+
+### Tạo một khách mới
+1. `Create > Banh Mi > Customer Profile`: điền mô tả, `Preferred Recipes` (đầu tiên là món ruột), `Ingredient Preferences` (theo thứ tự muốn lộ ra), nhóm `Visits`, nhóm `Words` (`Usual Order` phải có `{0}`).
+2. `Create > Banh Mi > Customer`: `Id` mới, không đổi về sau; tên, ba hình, `Patience`, `Feedback`; kéo hồ sơ vào `Profile`.
+3. Kéo `CustomerData` vào `Regulars` của `ScriptableObjects/Customers/RegularCustomerConfig` (hoặc `Passersby` nếu không có hồ sơ). Sổ khách tự có thêm thẻ.
+4. Muốn khách chỉ tới khi đủ danh tiếng: thêm unlock kiểu `Customer` vào cấp đó trong `ReputationConfig`.
+
+Menu `Rebuild` ghi đè các asset có sẵn; muốn giữ thay đổi qua Rebuild thì sửa trong `PrototypeCustomerBuilder.cs`.
+
+Chỉnh tần suất: `Return Chance` 0–1 cho những ngày giữa mức tối thiểu và tối đa; `Maximum Days` = 0 là không bao giờ chắc chắn tới; `Maximum Regular Share` là phần khách quen tối đa trong ngày.
+
+### Nối trong Inspector (menu Rebuild đã làm sẵn)
+
+| Object | Trường |
+|---|---|
+| `Systems/RegularCustomerManager` | Config, Orders, Progress, Rewards (`MissionRewardManager`) |
+| `Systems/CustomerVisitPlanner` | Config, Game, Progress, Regulars, Progression, Reputation Rewards |
+| `Systems/OrderManager` | Recipe Book, Visits |
+| `Systems/GameManager`, `SaveManager` | Regulars, Visits |
+| `Systems/OrderEvaluator`, `CustomerArea` (`OrderBubbleUI`), `QualityResult` | Regulars |
+| `Canvas/CustomerBook` (`CustomerBookUI`) | Regulars, Progression, Interaction, Root, Window, List View, Count Text, Tabs (4, đúng thứ tự), Scroll, Card Prefab (`UI/CustomerCard`), Empty Text, Page, Back Button, Back Label |
+| Nút mở sổ (`CustomerBookButtonUI`) | Book, Button |
+| `Canvas/MissionNotice` | `NoticeBannerUI`; `MissionNoticeUI` và `CustomerNoticeUI` cùng trỏ Banner vào đó |
+
+### Lưu
+`SaveData.customers` (hồ sơ đã gặp, hai mã đơn chống trùng) và `SaveData.visitPlan` (khách của ngày). File cũ không có hai trường này: chưa quen ai, phần còn lại của ngày được lên danh sách mới. Mỗi khách giữ 5 lượt ghé gần nhất. Bản ghi hỏng, trùng hoặc của khách không còn trong game bị bỏ khi tải.
+
+## 13. Sự kiện hằng ngày
+
+```
+DailyEventConfig ─ danh sách DailyEventData, tần suất, độ hiếm, giới hạn
+        │
+GameManager.BeginEvents ─► DailyEventManager.BeginDay ─ DailyEventSelector (chọn, luật thuần)
+        │                         │ đưa các sự kiện đang chạy
+        │                         ▼
+        └─ PlanCustomers ─► DailyEventEffects ─ EventModifiers (tính, luật thuần)
+                                  ▲ hỏi giá trị mỗi khi cần
+   IngredientShopManager · OrderEvaluator · ReputationManager · CustomerVisitPlanner · GameManager · DailyMissionManager
+
+DailyEventManager ─ event ─► EventAnnouncementUI, EventIndicatorUI, DailyEventsUI, EventNoticeUI, SaveManager
+```
+
+`DailyEventEffects` không biết hệ thống nào khác nên không có phụ thuộc vòng. `DailyEventManager` không điều khiển UI.
+
+### Dữ liệu
+- `DailyEventData` (asset): nội dung, tác dụng, điều kiện, mục tiêu tùy chọn. Không đổi khi chơi.
+- `DailyEventRuntimeData`: mã, ngày bắt đầu, ngày cuối, trạng thái, đã báo, đã xong, đã trả thưởng, tiến độ.
+- `DailyEventConfig` (asset): danh sách sự kiện và luật chung.
+
+### Vòng đời
+`Inactive → Scheduled → Active → Expired`; sự kiện đã lên lịch mà tới ngày không đủ điều kiện thì thành `Cancelled`. "Đã xong" là cờ riêng (`isCompleted`), vì sự kiện vẫn còn tác dụng tới hết ngày.
+
+`BeginDay(day)` chạy đúng một lần cho mỗi ngày: kết thúc sự kiện cũ, bắt đầu sự kiện đã lên lịch, chọn thêm, lên lịch cho ngày mai. Gọi lại cùng ngày không làm gì. Sự kiện hai ngày bắt đầu ngày 7 có tác dụng ngày 7 và 8, hết vào sáng ngày 9.
+
+### Chọn sự kiện
+1. Số sự kiện theo `Frequency`: ngày 1 không có; từ ngày 2 là 0–1; từ ngày 5 là 1; từ ngày 12 là 1–2. Sự kiện nhiều ngày được tính vào mỗi ngày.
+2. Bỏ sự kiện đang tắt, chưa đủ điều kiện (ngày, danh tiếng, cấp quán, số đơn, món), còn trong `Cooldown Days`, hoặc chỉ có một lần mà đã diễn ra.
+3. Bỏ sự kiện không thể có tác dụng: món chưa có trên thực đơn, nguyên liệu chưa mở, chưa quen khách nào, khách đặc biệt chưa thể tới.
+4. Bỏ sự kiện trùng nhóm hoặc trái chiều với sự kiện cùng ngày (ví dụ rau rẻ và rau đắt).
+5. Lấy `Priority` cao nhất, rồi bốc theo `Selection Weight` × trọng số độ hiếm.
+
+Không còn sự kiện nào thì ngày đó bán bình thường. Sự kiện có `Every Days` không bốc ngẫu nhiên và không tính vào số lượng ở bước 1: nó tới đúng ngày chia hết và được báo trước một ngày, theo ngày trong game chứ không theo lịch thật.
+
+### Tính tác dụng
+`(giá trị thường trực + tổng các Add) × tích các Multiply`, rồi kẹp theo `Limits`. Giá trị thường trực đã gồm nâng cấp, danh tiếng và tình thân. Kết quả không phụ thuộc thứ tự và không ghi ngược lại đâu cả, nên sự kiện hết là mọi thứ tự về như cũ.
+
+| Loại | Áp vào | Nơi dùng |
+|---|---|---|
+| CustomerSpawnRate | Số khách trong ngày, chốt vào buổi sáng, thêm/bớt ít nhất 1, luôn còn ít nhất 1 khách | `GameManager.CustomersPerDay` |
+| CustomerPatience | Kiên nhẫn sau nâng cấp | `OrderEvaluator.GetPatience` |
+| CustomerReturnChance | Khả năng khách quen ghé lại | `CustomerVisitPlanner` |
+| IngredientPrice | Giá mua, làm tròn 10đ | `IngredientShopManager.GetPrice` (hiển thị, kiểm tra và trả tiền cùng dùng) |
+| OrderReward | Giá bán; chỉ phần dư được trả, thành `OrderReward.eventBonus` | `OrderEvaluator` |
+| ReputationReward | Điểm danh tiếng được cộng; điểm bị trừ giữ nguyên | `ReputationManager`, `ReputationRecord.eventBonus` |
+| RecipeRequestWeight | Khả năng khách gọi món; chỉ bốc trong thực đơn đã mở | `CustomerVisitPlanner` |
+| SpecialCustomerChance | Khả năng khách được nêu tên ghé; dùng `Add` | `CustomerVisitPlanner` |
+
+Thưởng sự kiện của đơn chỉ có khi bánh được trả đủ giá. Khách đặc biệt vẫn phải đủ danh tiếng, đủ ngày nghỉ và không tới hai lần một ngày. Không có loại "tăng số chỗ hàng chờ" vì game phục vụ từng khách và chưa có hàng chờ.
+
+### Mục tiêu
+Tùy chọn. Dùng lại `MissionObjective`, `MissionObjectiveRules` và `MissionRewardManager` của nhiệm vụ. Mục tiêu tự giảm nếu số khách không đủ. `lastOrderId` chặn đếm một đơn hai lần; `isRewardGranted` được đánh dấu trước khi trả thưởng.
+
+### Các sự kiện
+
+| Sự kiện | Nhóm | Từ ngày | Tác dụng |
+|---|---|---|---|
+| Phố đông người | Business | 3 | Khách +50% |
+| Chợ rau tươi | Ingredient | 2 | Rau củ, rau thơm −20% |
+| Khách thong thả | Customer | 2 | Chờ lâu hơn 30% |
+| Ngày hội thịt nướng | Recipe | 3 | Món thịt nướng, cay: thưởng +25%, được gọi nhiều hơn; mục tiêu 2 ổ |
+| Lễ hội xóm (2 ngày) | Business | 4 | Khách +20%; mục tiêu 8 đơn |
+| Ngày tri ân khách | Business | 3 | Danh tiếng +25% |
+| Blogger ẩm thực ghé phố | Customer | 5 | Anh Khoa dễ ghé (80%, cần danh tiếng cấp 4), danh tiếng từ đơn của anh +50% |
+| Ngày bánh mì trứng | Recipe | 3 | Món trứng được gọi nhiều hơn, thưởng +20%; mục tiêu 2 ổ |
+| Hội khách quen | Customer | 4 | Khách quen dễ ghé lại hơn 60% |
+| Hương vị xưa | Recipe | 4 | Món truyền thống: thưởng +15%, danh tiếng +25% |
+| Khan hàng rau | Ingredient | 5 | Rau củ, rau thơm +20% |
+| Ngày vắng khách | Business | 5 | Khách −25%, chờ lâu hơn 20%, nguyên liệu −10% |
+| Chợ phiên cuối tuần | Special | 7, 14, 21… | Khách +25%, thưởng +10% |
+
+### Nhiệm vụ đi kèm sự kiện
+`DailyMissionData.Required Event`: nhiệm vụ chỉ được chọn vào ngày có sự kiện đó. Mẫu có sẵn: "Góp vui lễ hội".
+
+### Lưu
+`SaveData.dailyEvents`: ngày đã chọn sự kiện, sự kiện đang chạy và sắp tới, lịch sử 30 mục, sự kiện chỉ có một lần, mã đơn cuối, số khách thêm bớt. Tải game không chọn lại, không báo lại, không trả thưởng lại. File cũ không có trường này: hôm đó bán bình thường, sự kiện bắt đầu từ sáng hôm sau. Bản ghi trùng, hỏng hoặc của sự kiện không còn trong game bị bỏ.
+
+Cách tạo sự kiện và nối trong Inspector: xem `UNITY_SETUP_GUIDE.md`.
+
+## 14. Âm thanh
+
+| Script | Việc |
+| --- | --- |
+| `GameSound` | Danh sách thời điểm có tiếng. Giá trị mới luôn thêm ở cuối |
+| `SoundLibrary` | Asset `ScriptableObjects/Audio/SoundLibrary`: file nào cho thời điểm nào, độ lớn, độ lệch cao độ, khoảng cách tối thiểu, bốn bản nhạc nền |
+| `GameSoundPlayer` | Phát hiệu ứng bằng 8 `AudioSource` thay phiên, và tiếng lò lặp lại |
+| `MusicPlayer` | Chọn nhạc theo phần của ngày, chuyển bản bằng cách nhỏ dần |
+| `GameSoundTriggers` | Nghe sự kiện của ngày bán, đơn hàng và cửa hàng rồi phát tiếng |
+| `ButtonSound` | Tiếng bấm trên từng nút, kể cả thẻ được tạo lúc chơi |
+| `SoundSettings`, `SoundSettingsUI` | Hai nút bật/tắt trong Cài đặt. Lưu bằng `PlayerPrefs`, nên Chơi lại từ đầu không làm mất lựa chọn |
+
+### Nhạc nền
+- Buổi sáng, cửa hàng, báo cáo cuối ngày: `music_shop`.
+- Đang bán: `music_kitchen`, hoặc `music_festival` nếu hôm đó có sự kiện. Kèm `street_ambience` ở phía sau.
+
+### Đổi một âm thanh
+1. Chép file vào `Assets/Audio/<nhóm>`. File mới tự nhận thiết lập cho điện thoại: hiệu ứng là mono ADPCM, nhạc trong `Music` là Vorbis phát dần từ bộ nhớ.
+2. Mở `SoundLibrary`, kéo file vào `Clip` của thời điểm đó và chỉnh `Volume`.
+3. Menu Rebuild ghi lại giá trị gốc trong `PrototypeSoundBuilder`. Muốn giữ lâu dài thì sửa cả ở đó, hoặc thay file bằng file mới cùng tên.
+
+### Thêm một âm thanh
+Thêm giá trị vào cuối `GameSound`, thêm một dòng trong `SoundLibrary`, rồi gọi `sounds.Play(...)` hoặc `interaction.PlaySound(...)`. Thời điểm chưa có file thì im lặng, không báo lỗi.

@@ -211,10 +211,13 @@ namespace BanhMi.EditorTools
             return SavePrefab(card.gameObject, "UI/MissionCard").GetComponent<MissionCardUI>();
         }
 
-        private static void BuildMissionNotice(RectTransform canvas, DailyMissionManager missions)
+        /// <summary>One sign for the news of the missions and of the regular customers.</summary>
+        private static void BuildNotices(RectTransform canvas, GameObject systems)
         {
             RectTransform host = Rect("MissionNotice", canvas);
             Stretch(host);
+            // Above the result of an order, but below the windows the player opens to read something.
+            host.SetSiblingIndex(canvas.Find("QualityResult").GetSiblingIndex() + 1);
             host.gameObject.AddComponent<SafeAreaFitter>();
             var group = host.gameObject.AddComponent<CanvasGroup>();
             group.blocksRaycasts = false;
@@ -225,7 +228,7 @@ namespace BanhMi.EditorTools
             Image icon = Picture("Icon", panel.transform, "Missions/mission_orders");
             icon.preserveAspect = true;
             Place(icon.rectTransform, new Vector2(0, 0.5f), new Vector2(84, 0), new Vector2(104, 104));
-            TMP_Text caption = Label("NoticeCaption", panel.transform, "Xong nhiệm vụ, nhận thưởng thôi!", 32, Green);
+            TMP_Text caption = Label("NoticeCaption", panel.transform, "…", 32, Green);
             Stretch(caption.rectTransform, 154, 70, 24, 14);
             caption.alignment = TextAlignmentOptions.Left;
             AutoSize(caption, 22, 32);
@@ -233,8 +236,14 @@ namespace BanhMi.EditorTools
             Stretch(title.rectTransform, 154, 14, 24, 64);
             title.alignment = TextAlignmentOptions.Left;
             AutoSize(title, 26, 42);
-            var ui = host.gameObject.AddComponent<MissionNoticeUI>();
-            Wiring.Set(ui, ("missions", missions), ("group", group), ("panel", panel.rectTransform), ("iconImage", icon), ("nameText", title));
+            var banner = host.gameObject.AddComponent<NoticeBannerUI>();
+            Wiring.Set(banner, ("group", group), ("panel", panel.rectTransform), ("iconImage", icon), ("captionText", caption), ("nameText", title));
+            Wiring.Set(host.gameObject.AddComponent<MissionNoticeUI>(),
+                ("missions", systems.GetComponentInChildren<DailyMissionManager>()), ("banner", banner));
+            Wiring.Set(host.gameObject.AddComponent<CustomerNoticeUI>(),
+                ("regulars", systems.GetComponentInChildren<RegularCustomerManager>()), ("banner", banner));
+            Wiring.Set(host.gameObject.AddComponent<EventNoticeUI>(),
+                ("events", systems.GetComponentInChildren<DailyEventManager>()), ("banner", banner));
         }
     }
 }

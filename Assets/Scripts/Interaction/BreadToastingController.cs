@@ -182,7 +182,7 @@ namespace BanhMi
             oven.SetEmpty();
             location = Location.Board;
             ShowOnBoard();
-            interaction.PlaySound(CookingSound.Place);
+            interaction.PlaySound(GameSound.Place);
             RefreshState(true);
             interaction.ReportAction(CookingAction.Toast, null);
         }
@@ -210,7 +210,7 @@ namespace BanhMi
                 settings.GetCrustColor(HeatedSeconds), pointer);
             if (location != Location.Oven) ovenHighlight.Show();
             if (location != Location.Board) boardHighlight.Show();
-            interaction.PlaySound(CookingSound.PickUp);
+            interaction.PlaySound(GameSound.PickUp);
         }
 
         private void MoveBread(PointerEventData pointer)
@@ -231,7 +231,7 @@ namespace BanhMi
             location = Location.Oven;
             view.HideBread(false);
             StartHeating();
-            interaction.PlaySound(CookingSound.OvenStart);
+            interaction.PlaySound(GameSound.OvenStart);
             RefreshState(true);
         }
 
@@ -246,6 +246,7 @@ namespace BanhMi
             if (heatingRoutine != null) StopCoroutine(heatingRoutine);
             heatingRoutine = null;
             oven.StopSmoke();
+            interaction.SetOvenSound(false);
         }
 
         private IEnumerator HeatRoutine()
@@ -254,6 +255,7 @@ namespace BanhMi
             while (true)
             {
                 oven.SetHeating(HeatedSeconds / settings.Maximum, settings.GetCrustColor(HeatedSeconds));
+                interaction.SetOvenSound(!interaction.IsPaused);
                 yield return null;
                 if (interaction.IsPaused) continue;
                 // A better oven browns faster and then burns later. How the bread is judged does not change.
@@ -273,13 +275,13 @@ namespace BanhMi
 
             if (State != previous && State == BreadState.Toasted)
             {
-                interaction.PlaySound(CookingSound.ToastReady);
+                interaction.PlaySound(GameSound.ToastReady);
                 interaction.ShowHint("Vàng giòn rồi! Lấy bánh ra thôi");
             }
             else if (State != previous && State == BreadState.Burnt)
             {
                 oven.StartSmoke();
-                interaction.PlaySound(CookingSound.ToastBurnt);
+                interaction.PlaySound(GameSound.ToastBurnt);
                 interaction.ShowHint("Ôi không, bánh mì đang cháy!");
             }
             StateChanged?.Invoke();

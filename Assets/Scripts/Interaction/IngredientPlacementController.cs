@@ -104,7 +104,7 @@ namespace BanhMi
             {
                 ghost.Hide();
                 SpawnPiece(carried, position);
-                interaction.PlaySound(CookingSound.Place);
+                interaction.PlaySound(GameSound.Place);
                 interaction.ReportAction(CookingAction.Place, carried);
             }
             else
@@ -148,7 +148,7 @@ namespace BanhMi
                 pieces.Remove(piece);
                 pieces.Add(piece);
                 piece.PlaceAt(position, RandomTilt());
-                interaction.PlaySound(CookingSound.Place);
+                interaction.PlaySound(GameSound.Place);
                 interaction.ReportAction(CookingAction.Place, carried);
                 return;
             }
@@ -158,7 +158,7 @@ namespace BanhMi
             IngredientData ingredient = piece.Ingredient;
             DestroyPiece(piece);
             cooking.RemoveIngredient(ingredient);
-            interaction.PlaySound(CookingSound.Remove);
+            interaction.PlaySound(GameSound.Remove);
         }
 
         private void CancelPieceDrag()
@@ -180,7 +180,7 @@ namespace BanhMi
             Sprite sprite = carried.LayerSprite;
             ghost.Show(sprite, sprite.rect.size * carried.LayerScale, pieceContainer, Color.white, pointer);
             breadHighlight.Show();
-            interaction.PlaySound(CookingSound.PickUp);
+            interaction.PlaySound(GameSound.PickUp);
         }
 
         private bool IsOverBread(PointerEventData pointer, out Vector2 containerPosition)

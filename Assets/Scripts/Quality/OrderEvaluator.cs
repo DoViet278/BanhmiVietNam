@@ -16,6 +16,9 @@ namespace BanhMi
         [SerializeField] private OrderManager orders;
         [SerializeField] private GameProgress progress;
         [SerializeField] private ShopUpgradeManager upgrades;
+        [SerializeField, Tooltip("Knows how much a regular customer tips.")] private RegularCustomerManager regulars;
+
+        [SerializeField] private DailyEventEffects events;
 
         [Header("Data")]
         [SerializeField] private QualityEvaluationConfig config;
@@ -63,7 +66,7 @@ namespace BanhMi
                 customerId = order.Customer.Id,
                 recipeId = order.Recipe.Id,
                 completionSeconds = order.PreparationSeconds,
-                criteria = rater.Rate(order.Recipe, data, order.PreparationSeconds, order.Customer.Patience * upgrades.GetStat(ShopStat.CustomerPatience),
+                criteria = rater.Rate(order.Ingredients, data, order.PreparationSeconds, GetPatience(order.Customer),
                     findings)
             };
             result.score = QualityScoreCalculator.Calculate(result.criteria);
@@ -77,13 +80,19 @@ namespace BanhMi
             result.customerComment = order.Customer.GetComment(result.rating, order.Id);
 
             int price = order.Recipe.SellPrice;
-            float correctShare = data.Contents != null ? QualityRules.RateOrder(order.Recipe.Ingredients, data.Contents) : 1f;
+            float correctShare = data.Contents != null ? QualityRules.RateOrder(order.Ingredients, data.Contents) : 1f;
             result.reward = rewards.Calculate(price, business.GetPayment(price, correctShare), result.score);
+            result.reward.loyaltyBonus = regulars.GetTip(order, result);
+            result.reward.eventBonus = events.GetOrderBonus(order, result.score, result.reward);
 
             order.SetEvaluation(result);
             OrderEvaluated?.Invoke(order, result);
             return result;
         }
+
+        /// <summary>How patient this customer is, 1 = normal: habit, then upgrades, then events.</summary>
+        public float GetPatience(CustomerData customer) =>
+            events.GetPatience(customer.Patience * upgrades.GetStat(ShopStat.CustomerPatience), customer);
 
         private CookingQualityData CollectData()
         {

@@ -113,6 +113,7 @@ namespace BanhMi.EditorTools
             element.minHeight = 196;
             element.preferredHeight = 196;
             var button = card.gameObject.AddComponent<Button>();
+            AddButtonSound(button);
             button.navigation = new Navigation { mode = Navigation.Mode.None };
 
             Image icon = Picture("Icon", card.transform, "Recipes/recipe_classic");

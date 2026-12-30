@@ -8,6 +8,7 @@ namespace BanhMi
     {
         [SerializeField] private OrderManager orders;
         [SerializeField] private ReputationEffects reputation;
+        [SerializeField] private RegularCustomerManager regulars;
         [SerializeField] private RectTransform bubble;
         [SerializeField] private TMP_Text customerNameText;
         [SerializeField] private TMP_Text orderLineText;
@@ -29,9 +30,16 @@ namespace BanhMi
 
         private void HandleOrderStarted(OrderData order)
         {
-            string remark = reputation.GetRemark(order);
-            string line = string.IsNullOrEmpty(remark) ? order.Recipe.OrderLine : remark + " " + order.Recipe.OrderLine;
-            Show(order.Customer.DisplayName, line, order.BuildIngredientSummary());
+            // Acquaintances talk about their own experience, the others about what they have heard.
+            string line = regulars.GetOrderLine(order);
+            if (line == null)
+            {
+                string remark = reputation.GetRemark(order);
+                line = string.IsNullOrEmpty(remark) ? order.Recipe.OrderLine : remark + " " + order.Recipe.OrderLine;
+            }
+            int level = regulars.GetLevel(order.Customer);
+            string customer = level > 1 ? $"{order.Customer.DisplayName} · {regulars.GetLevelData(order.Customer).displayName}" : order.Customer.DisplayName;
+            Show(customer, line, order.BuildIngredientSummary());
         }
 
         private void HandleOrderCompleted(OrderData order, QualityEvaluationResult result)

@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9d734bf3fecb4a43b6cebdb0c015d88, type: 3}
+  m_Name: DailyEventConfig
+  m_EditorClassIdentifier: BanhMi.Runtime::BanhMi.DailyEventConfig
+  events:
+  - {fileID: 11400000, guid: 84b972a79bd7036448f67b2b8e633eb5, type: 2}
+  - {fileID: 11400000, guid: a7fa82c4bc5592542b8893aa54df44f0, type: 2}
+  - {fileID: 11400000, guid: 2b427eae135b9654f8d2f39393d13152, type: 2}
+  - {fileID: 11400000, guid: cbfb41a20dd83a04c90ac8f0ce208ad1, type: 2}
+  - {fileID: 11400000, guid: f1e5aa287ec2c7d4a903aa1ee7eb15d1, type: 2}
+  - {fileID: 11400000, guid: 09b82e592caa67541a31cd508afe9b76, type: 2}
+  - {fileID: 11400000, guid: f11e66d9f788ea94a99b7a31772a6785, type: 2}
+  - {fileID: 11400000, guid: 374fb8ff2fa5ae545aa933e45a272e2c, type: 2}
+  - {fileID: 11400000, guid: 6d71193c27e13c94681e1433c1a32edc, type: 2}
+  - {fileID: 11400000, guid: 07954d186cb0e394ab3668364c606e54, type: 2}
+  - {fileID: 11400000, guid: 5ccd4d47666f44d4387bac11895c9920, type: 2}
+  - {fileID: 11400000, guid: 2f62cd590d1e6474a934f1275c6fa344, type: 2}
+  - {fileID: 11400000, guid: 898f3c1eee116b3409a354d4b227c3fe, type: 2}
+  frequency:
+  - fromDay: 2
+    minimum: 0
+    maximum: 1
+  - fromDay: 5
+    minimum: 1
+    maximum: 1
+  - fromDay: 12
+    minimum: 1
+    maximum: 2
+  rarityWeights:
+  - rarity: 0
+    weight: 10
+  - rarity: 1
+    weight: 6
+  - rarity: 2
+    weight: 3
+  differentCategories: 1
+  limits:
+  - type: 0
+    minimum: 0.5
+    maximum: 2
+  - type: 1
+    minimum: 0.5
+    maximum: 2
+  - type: 2
+    minimum: 0.25
+    maximum: 3
+  - type: 3
+    minimum: 0.5
+    maximum: 1.5
+  - type: 4
+    minimum: 1
+    maximum: 1.5
+  - type: 5
+    minimum: 1
+    maximum: 2
+  - type: 6
+    minimum: 0.1
+    maximum: 6
+  priceRounding: 10
+  rewardRounding: 100
+  historyLength: 30

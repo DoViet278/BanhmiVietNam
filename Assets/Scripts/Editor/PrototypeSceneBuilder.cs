@@ -70,7 +70,6 @@ namespace BanhMi.EditorTools
             var shop = AddSystem<IngredientShopManager>(systems);
 
             Wiring.Set(progression, ("catalog", data.Catalog), ("data", data.Progression));
-            Wiring.SetList(orders, "customers", data.Customers);
             Wiring.Set(cooking, ("catalog", data.Catalog), ("inventory", inventory));
             Wiring.Set(accounts, "money", money);
             Wiring.Set(shop, ("catalog", data.Catalog), ("accounts", accounts), ("money", money), ("inventory", inventory), ("orders", orders),
@@ -80,6 +79,10 @@ namespace BanhMi.EditorTools
             AddRecipeSystem(systems, progression, orders, game, progress, money);
             ShopUpgradeManager upgrades = AddUpgradeSystem(systems, game, data);
             AddMissionSystems(systems, game, data);
+            AddCustomerSystems(systems, orders, game, data);
+            AddEventSystems(systems, orders, game, data);
+
+            GameSoundPlayer sounds = AddSoundSystems(systems);
 
             // ---- Canvas
             RectTransform canvas = BuildCanvas();
@@ -92,10 +95,12 @@ namespace BanhMi.EditorTools
             RectTransform layout = Rect("Layout", safeArea);
             Stretch(layout);
             var column = layout.gameObject.AddComponent<VerticalLayoutGroup>();
-            Configure(column, 10, new RectOffset(24, 24, 14, 14));
+            // Tight, so that the line about events still fits on a 1080x1920 screen.
+            Configure(column, 6, new RectOffset(24, 24, 10, 8));
 
             // Fixed-height rows; the customer and cooking areas absorb extra height on tall phones.
             RectTransform topBar = Row("TopBar", layout, 116);
+            RectTransform eventRow = Row("EventRow", layout, 56);
             RectTransform reputationRow = Row("ReputationBar", layout, 64);
             RectTransform customerArea = Row("CustomerArea", layout, 376, 1);
             RectTransform cookingArea = Row("CookingArea", layout, 530, 1);
@@ -105,7 +110,7 @@ namespace BanhMi.EditorTools
 
             Button settingsButton = BuildTopBar(topBar, money, progress, game, out Button shopButton);
             CustomerController customer = BuildCustomerArea(customerArea, customerPrefab, orders, game);
-            Workspace workspace = BuildCookingArea(cookingArea, canvas, sandwichPrefab, piecePrefab, cooking, data);
+            Workspace workspace = BuildCookingArea(cookingArea, canvas, sandwichPrefab, piecePrefab, cooking, sounds, data);
             SandwichView sandwichView = workspace.SandwichView;
             BuildContents(contents, cooking, itemPrefab);
             IngredientPanelUI panel = BuildIngredientPanel(ingredientArea, data.Catalog, cooking, inventory, buttonPrefab, workspace);
@@ -128,6 +133,8 @@ namespace BanhMi.EditorTools
             BuildBookButtons(reputationRow, canvas, systems, canvas.GetComponentInChildren<RecipeBookUI>(true));
             BuildMissionButtons(reputationRow, canvas, systems.GetComponentInChildren<DailyMissionManager>(),
                 canvas.GetComponentInChildren<DailyMissionsUI>(true));
+            BuildCustomerBookButtons(reputationRow, canvas, canvas.GetComponentInChildren<CustomerBookUI>(true));
+            BuildEventIndicator(layout, eventRow, systems, canvas.GetComponentInChildren<DailyEventsUI>(true));
 
             var ui = canvas.gameObject.AddComponent<UIManager>();
             Wiring.Set(ui, ("orders", orders), ("cooking", cooking), ("interaction", workspace.Interaction),
@@ -137,6 +144,8 @@ namespace BanhMi.EditorTools
                 ("progress", progress), ("orders", orders), ("cooking", cooking), ("shop", shop), ("accounts", accounts),
                 ("progression", progression),
                 ("evaluator", systems.GetComponentInChildren<OrderEvaluator>()), ("customers", customers), ("sandwichView", sandwichView));
+
+            ConnectSounds(canvas, systems, sounds);
 
             EditorSceneManager.SaveScene(EditorSceneManager.GetActiveScene(), ScenePath);
             AssetDatabase.SaveAssets();
@@ -291,7 +300,8 @@ namespace BanhMi.EditorTools
             AutoSize(list, 24, 32);
 
             var bubbleUI = root.gameObject.AddComponent<OrderBubbleUI>();
-            Wiring.Set(bubbleUI, ("orders", orders), ("reputation", orders.transform.root.GetComponentInChildren<ReputationEffects>()), ("bubble", bubble),
+            Wiring.Set(bubbleUI, ("orders", orders), ("reputation", orders.transform.root.GetComponentInChildren<ReputationEffects>()),
+                ("regulars", orders.transform.root.GetComponentInChildren<RegularCustomerManager>()), ("bubble", bubble),
                 ("customerNameText", nameText), ("orderLineText", line), ("ingredientsText", list));
             return customer.GetComponent<CustomerController>();
         }
@@ -457,7 +467,7 @@ namespace BanhMi.EditorTools
             Stretch(scrim.rectTransform);
 
             Image window = Panel("Window", scrim.transform, Cream);
-            Place(window.rectTransform, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(840, 720));
+            Place(window.rectTransform, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(840, 866));
             window.raycastTarget = true;
             Outline(window.transform);
 
@@ -467,11 +477,11 @@ namespace BanhMi.EditorTools
             Place(subtitle.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -160), new Vector2(760, 60));
 
             Button closeStall = LabelledButton("CloseStallButton", window.transform, Green, "Đóng quầy hôm nay", null);
-            Place((RectTransform)closeStall.transform, new Vector2(0.5f, 1), new Vector2(0, -290), new Vector2(680, 130));
+            Place((RectTransform)closeStall.transform, new Vector2(0.5f, 1), new Vector2(0, -436), new Vector2(680, 130));
             Button restart = LabelledButton("RestartButton", window.transform, Red, "Chơi lại từ đầu", null);
-            Place((RectTransform)restart.transform, new Vector2(0.5f, 1), new Vector2(0, -442), new Vector2(680, 130));
+            Place((RectTransform)restart.transform, new Vector2(0.5f, 1), new Vector2(0, -588), new Vector2(680, 130));
             Button close = LabelledButton("CloseButton", window.transform, Orange, "Tiếp tục làm bánh", null);
-            Place((RectTransform)close.transform, new Vector2(0.5f, 1), new Vector2(0, -594), new Vector2(680, 130));
+            Place((RectTransform)close.transform, new Vector2(0.5f, 1), new Vector2(0, -740), new Vector2(680, 130));
 
             var panel = root.gameObject.AddComponent<SettingsPanelUI>();
             Wiring.Set(panel, ("game", game), ("orders", game.transform.root.GetComponentInChildren<OrderManager>()),
@@ -535,6 +545,7 @@ namespace BanhMi.EditorTools
             colors.disabledColor = new Color(0.75f, 0.75f, 0.75f, 0.6f);
             button.colors = colors;
             button.navigation = new Navigation { mode = Navigation.Mode.None };
+            AddButtonSound(button);
             return button;
         }
 

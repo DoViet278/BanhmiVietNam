@@ -17,7 +17,7 @@ namespace BanhMi.EditorTools
             Wiring.Set(rewards, ("reputation", reputation), ("accounts", accounts));
             var effects = AddSystem<ReputationEffects>(systems);
             Wiring.Set(effects, "reputation", reputation);
-            Wiring.Set(orders, "reputationRewards", rewards);
+
             Wiring.Set(game, "reputation", effects);
         }
 

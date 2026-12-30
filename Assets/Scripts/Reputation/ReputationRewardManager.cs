@@ -37,17 +37,17 @@ namespace BanhMi
             return false;
         }
 
-        /// <summary>Adds the customers that come because of the reputation.</summary>
-        public void CollectCustomers(List<CustomerData> target)
+        /// <summary>Whether this customer only comes with a level that was never reached. False for everybody else.</summary>
+        public bool IsStillAway(CustomerData customer)
         {
-            for (int level = 1; level <= reputation.HighestLevel; level++)
+            for (int level = reputation.HighestLevel + 1; reputation.Config.GetLevel(level) != null; level++)
             {
                 foreach (ReputationUnlock unlock in reputation.Config.GetLevel(level).unlocks)
                 {
-                    bool joins = unlock.type == ReputationUnlockType.Customer && unlock.available && unlock.customer != null;
-                    if (joins && !target.Contains(unlock.customer)) target.Add(unlock.customer);
+                    if (unlock.type == ReputationUnlockType.Customer && unlock.customer == customer) return true;
                 }
             }
+            return false;
         }
 
         private void HandleMilestoneReached(int reached, ReputationLevelData data)

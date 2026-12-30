@@ -21,6 +21,7 @@ namespace BanhMi
             money.BalanceChanged += HandleBalanceChanged;
             progress.ProgressChanged += HandleProgressChanged;
             upgrades.Changed += HandleProgressChanged;
+            game.PhaseChanged += HandlePhaseChanged;
             HandleBalanceChanged(money.Balance);
             HandleProgressChanged();
         }
@@ -30,7 +31,11 @@ namespace BanhMi
             money.BalanceChanged -= HandleBalanceChanged;
             progress.ProgressChanged -= HandleProgressChanged;
             upgrades.Changed -= HandleProgressChanged;
+            game.PhaseChanged -= HandlePhaseChanged;
         }
+
+        // By then it is certain how many customers the events of the day bring.
+        private void HandlePhaseChanged(GamePhase phase) => HandleProgressChanged();
 
         private void HandleBalanceChanged(int balance)
         {

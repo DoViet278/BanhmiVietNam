@@ -45,6 +45,10 @@ namespace BanhMi
 
         public bool IsUnlocked(IngredientData ingredient) => ingredients.Contains(ingredient);
 
+        /// <summary>Like <see cref="IsUnlocked(IngredientData)"/>, but also true for what the kitchen makes itself, such as slices.</summary>
+        public bool IsSupplied(IngredientData ingredient) =>
+            ingredient != null && ingredients.Exists(item => item == ingredient || item.PreparedForm == ingredient);
+
         public bool IsUnlocked(RecipeData recipe) => recipe != null && recipes.Contains(recipe);
 
         /// <summary>The recipe with this ID, or null.</summary>

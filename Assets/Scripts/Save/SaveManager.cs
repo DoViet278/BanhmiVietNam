@@ -32,6 +32,9 @@ namespace BanhMi
         [SerializeField] private RecipeUnlockManager recipes;
         [SerializeField] private ShopUpgradeManager upgrades;
         [SerializeField] private DailyMissionManager missions;
+        [SerializeField] private RegularCustomerManager regulars;
+        [SerializeField] private CustomerVisitPlanner visits;
+        [SerializeField] private DailyEventManager events;
 
         private Coroutine pending;
         private bool started;
@@ -47,6 +50,8 @@ namespace BanhMi
             recipes.BookUpdated += RequestSave;
             upgrades.Changed += RequestSave;
             missions.Changed += RequestSave;
+            regulars.Changed += RequestSave;
+            events.Changed += RequestSave;
             tutorial.StageChanged += HandleStageChanged;
         }
 
@@ -61,6 +66,8 @@ namespace BanhMi
             recipes.BookUpdated -= RequestSave;
             upgrades.Changed -= RequestSave;
             missions.Changed -= RequestSave;
+            regulars.Changed -= RequestSave;
+            events.Changed -= RequestSave;
             tutorial.StageChanged -= HandleStageChanged;
             pending = null;
         }
@@ -117,6 +124,9 @@ namespace BanhMi
                 upgrades = upgrades.States.Where(item => item.level > 0).Select(item => item.upgradeId).ToList(),
                 shopUpgrades = upgrades.States.ToList(),
                 dailyMissions = missions.Data,
+                customers = regulars.Data,
+                visitPlan = visits.Plan,
+                dailyEvents = events.Data,
                 evaluations = evaluator.History.ToList(),
                 reputation = reputation.Data,
                 extraCustomers = reputationEffects.ExtraCustomersToday,
@@ -155,8 +165,11 @@ namespace BanhMi
             // Before the day: the number of customers depends on it.
             reputation.Restore(data.reputation);
             reputationEffects.RestorePlan(data.extraCustomers);
+            events.Restore(data.dailyEvents, data.day);
             progress.Restore(data.day, data.customersServed);
             accounts.Restore(data.report);
+            regulars.Restore(data.customers);
+            visits.Restore(data.visitPlan);
             orders.ResetSequence(data.orderIndex, data.currentRecipe);
             bankruptcy.Restore(data.rescuesUsed);
             evaluator.RestoreHistory(data.evaluations);

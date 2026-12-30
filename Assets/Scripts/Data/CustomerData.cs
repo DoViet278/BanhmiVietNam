@@ -2,11 +2,14 @@ using UnityEngine;
 
 namespace BanhMi
 {
+    /// <summary>Someone who can stand at the counter: identity, looks and temper.</summary>
     [CreateAssetMenu(fileName = "Customer", menuName = "Banh Mi/Customer")]
     public class CustomerData : ScriptableObject
     {
-        [SerializeField] private string id;
+        [SerializeField, Tooltip("Stable unique ID, stored in save files.")] private string id;
         [SerializeField] private string displayName;
+        [SerializeField, Tooltip("Makes this a person who comes back and is remembered. Empty = an ordinary passer-by.")]
+        private CustomerProfileData profile;
         [SerializeField] private Sprite neutralSprite;
         [SerializeField] private Sprite happySprite;
         [SerializeField, Tooltip("Shown after a poor sandwich. Falls back to the neutral picture.")]
@@ -23,6 +26,10 @@ namespace BanhMi
         public float ReputationInfluence => reputationInfluence;
         public string Id => id;
         public string DisplayName => displayName;
+        /// <summary>Null for ordinary passers-by.</summary>
+        public CustomerProfileData Profile => profile;
+        /// <summary>Whether the game remembers this customer.</summary>
+        public bool IsPersistent => profile != null;
         public Sprite NeutralSprite => neutralSprite;
         public Sprite HappySprite => happySprite != null ? happySprite : neutralSprite;
         public float Patience => patience;

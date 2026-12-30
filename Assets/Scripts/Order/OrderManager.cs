@@ -1,21 +1,18 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace BanhMi
 {
     /// <summary>
-    /// Supplies the current order. Orders cycle through the recipes on the menu and a list of customers; a random
-    /// OrderGenerator can replace <see cref="CreateNextOrder"/> without touching any listener.
+    /// Supplies the current order. Who comes and what they want is planned by <see cref="CustomerVisitPlanner"/>;
+    /// this class keeps the sequence and opens and closes orders.
     /// </summary>
     public class OrderManager : MonoBehaviour
     {
         [SerializeField] private RecipeUnlockManager recipeBook;
-        [SerializeField, Tooltip("Customers from the first day on. The reputation adds more.")]
-        private List<CustomerData> customers = new List<CustomerData>();
-        [SerializeField] private ReputationRewardManager reputationRewards;
-
-        private readonly List<CustomerData> visitors = new List<CustomerData>();
+        [SerializeField] private CustomerVisitPlanner visits;
 
         private readonly List<RecipeData> menu = new List<RecipeData>();
 
@@ -45,8 +42,8 @@ namespace BanhMi
             CurrentOrder = null;
         }
 
-        /// <param name="canSupply">Whether the stall could make a recipe. Others are only asked for when nothing else is left.</param>
-        public void StartNextOrder(Predicate<RecipeData> canSupply = null)
+        /// <param name="canSupply">Whether the stall could make a sandwich with this content. Others are only asked for when nothing else is left.</param>
+        public void StartNextOrder(Predicate<IReadOnlyList<RecipeIngredient>> canSupply = null)
         {
             CurrentOrder = CreateNextOrder(canSupply);
             if (CurrentOrder != null) OrderStarted?.Invoke(CurrentOrder);
@@ -70,69 +67,65 @@ namespace BanhMi
         }
 
         /// <summary>The next recipes that will be ordered, starting with the open order.</summary>
-        public List<RecipeData> GetUpcoming(int count)
+        public List<RecipeData> GetUpcoming(int count) => GetUpcomingVisits(count).Select(item => item.Recipe).ToList();
+
+        /// <summary>The next customers, in the same order as <see cref="GetUpcoming"/>.</summary>
+        public List<CustomerData> GetUpcomingCustomers(int count) => GetUpcomingVisits(count).Select(item => item.Customer).ToList();
+
+        /// <summary>Who will come next and what they will ask for, starting with the open order.</summary>
+        public List<CustomerVisit> GetUpcomingVisits(int count)
         {
-            var upcoming = new List<RecipeData>();
+            var upcoming = new List<CustomerVisit>();
             recipeBook.CollectMenu(menu);
             if (menu.Count == 0) return upcoming;
             int first = ResumeIndex;
             for (int i = 0; i < count; i++)
             {
-                upcoming.Add(i == 0 && CurrentOrder != null ? CurrentOrder.Recipe : menu[(first + i) % menu.Count]);
+                upcoming.Add(i == 0 && CurrentOrder != null
+                    ? new CustomerVisit
+                    {
+                        Customer = CurrentOrder.Customer, Recipe = CurrentOrder.Recipe,
+                        Ingredients = CurrentOrder.Ingredients, Requests = CurrentOrder.Requests
+                    }
+                    : visits.GetVisit(first + i, menu));
             }
             return upcoming;
         }
 
-        /// <summary>The next customers, in the same order as <see cref="GetUpcoming"/>.</summary>
-        public List<CustomerData> GetUpcomingCustomers(int count)
-        {
-            var upcoming = new List<CustomerData>();
-            CollectVisitors();
-            if (visitors.Count == 0) return upcoming;
-            int first = ResumeIndex;
-            for (int i = 0; i < count; i++)
-            {
-                upcoming.Add(i == 0 && CurrentOrder != null ? CurrentOrder.Customer : visitors[(first + i) % visitors.Count]);
-            }
-            return upcoming;
-        }
-
-        private void CollectVisitors()
-        {
-            visitors.Clear();
-            visitors.AddRange(customers);
-            if (reputationRewards != null) reputationRewards.CollectCustomers(visitors);
-        }
-
-        private OrderData CreateNextOrder(Predicate<RecipeData> canSupply)
+        private OrderData CreateNextOrder(Predicate<IReadOnlyList<RecipeIngredient>> canSupply)
         {
             recipeBook.CollectMenu(menu);
-            if (menu.Count == 0 || customers.Count == 0)
+            if (menu.Count == 0)
             {
-                Debug.LogError("OrderManager needs at least one recipe and one customer.", this);
+                Debug.LogError("OrderManager needs at least one recipe.", this);
                 return null;
             }
 
-            CollectVisitors();
-            CustomerData customer = visitors[nextIndex % visitors.Count];
-            RecipeData recipe = PickRecipe(canSupply);
+            CustomerVisit visit = PickOrder(canSupply);
             nextIndex++;
-            return new OrderData(nextIndex, customer, recipe);
+            return new OrderData(nextIndex, visit);
         }
 
-        /// <summary>The next recipe of the menu that the stall can make. Locked recipes are never on the menu.</summary>
-        private RecipeData PickRecipe(Predicate<RecipeData> canSupply)
+        /// <summary>
+        /// The planned order when the stall can make it, otherwise the next recipe of the menu that it can
+        /// make. Locked recipes are never on the menu.
+        /// </summary>
+        private CustomerVisit PickOrder(Predicate<IReadOnlyList<RecipeIngredient>> canSupply)
         {
+            CustomerVisit visit = visits.GetVisit(nextIndex, menu);
             RecipeData waiting = menu.Find(item => item.Id == waitingRecipeId);
             waitingRecipeId = null;
-            if (waiting != null) return waiting;
+            // The customer who is already waiting keeps the order, whatever happened to the stock.
+            if (waiting != null) return waiting == visit.Recipe ? visit : visits.ChangeOrder(nextIndex, waiting, menu);
+            if (canSupply == null || canSupply(visit.Ingredients)) return visit;
+            if (canSupply(visit.Recipe.Ingredients)) return visits.ChangeOrder(nextIndex, visit.Recipe, menu);
 
             for (int i = 0; i < menu.Count; i++)
             {
                 RecipeData recipe = menu[(nextIndex + i) % menu.Count];
-                if (canSupply == null || canSupply(recipe)) return recipe;
+                if (canSupply(recipe.Ingredients)) return visits.ChangeOrder(nextIndex, recipe, menu);
             }
-            return menu[nextIndex % menu.Count];
+            return visits.ChangeOrder(nextIndex, visit.Recipe, menu);
         }
     }
 }

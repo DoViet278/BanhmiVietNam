@@ -51,6 +51,7 @@ namespace BanhMi
         public Func<UpgradeData, int> GetPrice = _ => 0;
         public int Money;
         public Func<IngredientData, bool> IsIngredientUnlocked = _ => true;
+        public Func<DailyEventData, bool> IsEventActive = _ => false;
 
         public int CountOrders(MissionObjective objective)
         {

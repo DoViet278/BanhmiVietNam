@@ -14,9 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: BanhMi.Runtime::BanhMi.CustomerData
   id: student
   displayName: Linh
+  profile: {fileID: 11400000, guid: b3cc1aca4c7ddda4ea71f66313a15676, type: 2}
   neutralSprite: {fileID: 21300000, guid: 96daf4320442b2f4993c54c2b82eb253, type: 3}
   happySprite: {fileID: 21300000, guid: 99f56a840e3920e46ba6dc5e7cc31edd, type: 3}
   unhappySprite: {fileID: 21300000, guid: adf3a9217e433af4086bbc728588b194, type: 3}
   thankYouLine: "Ngon qu\xE1! Em c\u1EA3m \u01A1n \u1EA1!"
   feedback: {fileID: 11400000, guid: 262cdc4370c67b745a39bb348b4de22e, type: 2}
   patience: 1
+  reputationInfluence: 1

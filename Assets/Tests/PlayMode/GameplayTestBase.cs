@@ -44,6 +44,9 @@ namespace BanhMi.Tests
             // One folder per process, because several test runs may work at the same time.
             SaveFile.FolderOverride = System.IO.Path.Combine(Application.temporaryCachePath,
                 "BanhMiTests" + System.Diagnostics.Process.GetCurrentProcess().Id);
+            // The same for the sound switches, which are kept outside the save.
+            SoundSettings.KeyPrefix = "test" + System.Diagnostics.Process.GetCurrentProcess().Id + ".sound.";
+            ForgetSoundSettings();
             // The previous test's game may still have an automatic save waiting.
             var previous = Object.FindFirstObjectByType<SaveManager>();
             if (previous != null) Object.DestroyImmediate(previous);
@@ -66,6 +69,8 @@ namespace BanhMi.Tests
             Placement = Object.FindFirstObjectByType<IngredientPlacementController>();
             Toasting = Object.FindFirstObjectByType<BreadToastingController>();
             Bread = Object.FindFirstObjectByType<BreadSurface>(FindObjectsInactive.Include);
+            // Days with chance events would make every test about several days different each time.
+            Object.FindFirstObjectByType<DailyEventManager>().PickEvents = false;
             // SaveManager.Start loads or begins the game during the first frame.
             yield return null;
         }
@@ -85,10 +90,17 @@ namespace BanhMi.Tests
         [TearDown]
         public void TearDownPointer()
         {
+            ForgetSoundSettings();
             Pointer?.RemoveDevice();
             Pointer = null;
             InputSystem.settings.backgroundBehavior = savedBackground;
             InputSystem.settings.editorInputBehaviorInPlayMode = savedEditorInput;
+        }
+
+        private static void ForgetSoundSettings()
+        {
+            PlayerPrefs.DeleteKey(SoundSettings.KeyPrefix + "music");
+            PlayerPrefs.DeleteKey(SoundSettings.KeyPrefix + "effects");
         }
 
         protected void UsePointer(PointerKind kind)
@@ -156,10 +168,10 @@ namespace BanhMi.Tests
         /// <summary>Fills and serves the current order without gestures, for tests about the business.</summary>
         protected IEnumerator ServeOrder(bool correct = true)
         {
-            RecipeData recipe = Object.FindFirstObjectByType<OrderManager>().CurrentOrder.Recipe;
+            OrderData order = Object.FindFirstObjectByType<OrderManager>().CurrentOrder;
             if (correct)
             {
-                foreach (RecipeIngredient item in recipe.Ingredients)
+                foreach (RecipeIngredient item in order.Ingredients)
                 {
                     for (int i = 0; i < item.quantity; i++)
                     {

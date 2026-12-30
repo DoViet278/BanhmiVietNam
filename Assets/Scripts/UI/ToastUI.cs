@@ -16,6 +16,7 @@ namespace BanhMi
         [SerializeField] private Color warningColor = new Color32(0xC6, 0x2F, 0x2A, 0xFF);
 
         [SerializeField] private Color infoColor = new Color32(0xE8, 0x75, 0x2A, 0xFF);
+        [SerializeField, Tooltip("Optional: lets a warning be heard.")] private GameSoundPlayer sounds;
 
         private Coroutine routine;
 
@@ -30,7 +31,11 @@ namespace BanhMi
 
         public void ShowSuccess(string message) => Show(message, successColor);
 
-        public void ShowWarning(string message) => Show(message, warningColor);
+        public void ShowWarning(string message)
+        {
+            if (sounds != null) sounds.Play(GameSound.Error);
+            Show(message, warningColor);
+        }
 
         public void ShowInfo(string message) => Show(message, infoColor);
 

@@ -13,6 +13,8 @@ namespace BanhMi
         public IReadOnlyDictionary<IngredientData, int> Items => items;
         /// <summary>How much of an ingredient still fits into the storage. Null = no limit.</summary>
         public Func<IngredientData, int> SpaceFor { get; set; }
+        /// <summary>What one piece costs today. Null = the normal price.</summary>
+        public Func<IngredientData, int> PriceOf { get; set; }
         public int Total { get; private set; }
         public int ItemCount { get; private set; }
         public bool IsEmpty => items.Count == 0;
@@ -46,13 +48,19 @@ namespace BanhMi
             Recalculate();
         }
 
+        /// <summary>Call it when prices have changed.</summary>
+        public void Refresh()
+        {
+            if (!IsEmpty) Recalculate();
+        }
+
         private void Recalculate()
         {
             Total = 0;
             ItemCount = 0;
             foreach (KeyValuePair<IngredientData, int> item in items)
             {
-                Total += item.Key.PurchasePrice * item.Value;
+                Total += (PriceOf != null ? PriceOf(item.Key) : item.Key.PurchasePrice) * item.Value;
                 ItemCount += item.Value;
             }
             Changed?.Invoke();

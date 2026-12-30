@@ -300,6 +300,7 @@ GameObject:
   - component: {fileID: 2482550884394905294}
   - component: {fileID: 6593093391362017366}
   - component: {fileID: 5153025206416157183}
+  - component: {fileID: 4140081222356636966}
   - component: {fileID: 3653386093187782707}
   m_Layer: 0
   m_Name: RecipeCard
@@ -440,6 +441,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &4140081222356636966
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2372671420292103405}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe4a1e10eddbddb4ca973f336096eaaa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: BanhMi.Runtime::BanhMi.ButtonSound
+  sound: 23
 --- !u!114 &3653386093187782707
 MonoBehaviour:
   m_ObjectHideFlags: 0

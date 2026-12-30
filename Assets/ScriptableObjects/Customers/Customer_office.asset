@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: BanhMi.Runtime::BanhMi.CustomerData
   id: office
   displayName: "Ch\u1ECB Mai"
+  profile: {fileID: 11400000, guid: 544432d6c7e7c4a45ae7756cbb2ed7e5, type: 2}
   neutralSprite: {fileID: 21300000, guid: e89237de72bc8b34091c55bb636b211f, type: 3}
   happySprite: {fileID: 21300000, guid: 57a5e5135cbd3ec4da792700ab942ee8, type: 3}
   unhappySprite: {fileID: 21300000, guid: 6acbdb0458273904cbfbfb851df67d26, type: 3}

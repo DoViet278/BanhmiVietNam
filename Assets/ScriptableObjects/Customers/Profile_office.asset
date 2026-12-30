@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e4502085d92a58d439d9e1f6d1d6493f, type: 3}
+  m_Name: Profile_office
+  m_EditorClassIdentifier: BanhMi.Runtime::BanhMi.CustomerProfileData
+  description: "L\xE0m vi\u1EC7c \u1EDF t\xF2a nh\xE0 b\xEAn kia \u0111\u01B0\u1EDDng.
+    Gi\u1EDD ngh\u1EC9 ng\u1EAFn n\xEAn qu\xFD ai l\xE0m nhanh g\u1ECDn."
+  category: 3
+  personality: 2
+  preferredRecipes:
+  - {fileID: 11400000, guid: 4ee4f4e9531c77c489b1ae4ee2aa9233, type: 2}
+  - {fileID: 11400000, guid: b7dc578d71629394bab2728b20e2917f, type: 2}
+  preferredRecipeChance: 0.65
+  ingredientPreferences:
+  - ingredient: {fileID: 11400000, guid: 94b96bcb9630d7c43bbdb896367c7fc5, type: 2}
+    kind: 0
+    amount: 1
+  - ingredient: {fileID: 11400000, guid: e1057fedebd49674a890744eb76ffea5, type: 2}
+    kind: 2
+    amount: 1
+  - ingredient: {fileID: 11400000, guid: c9ccfe5b170254e4889165e073bd1a4d, type: 2}
+    kind: 1
+    amount: 1
+  requestChance: 0.7
+  generosity: 1.3
+  earliestDay: 1
+  minimumDaysBetweenVisits: 1
+  maximumDaysBetweenVisits: 4
+  returnChance: 0.5
+  introduction: "Ch\u1ECB nghe \u0111\u1ED3ng nghi\u1EC7p ch\u1EC9 t\u1EDBi \u0111\xE2y."
+  greetings:
+  - "Ch\u1ECB l\u1EA1i t\u1EDBi n\xE8 em!"
+  - "Ch\xE0o em, ch\u1ECB tranh th\u1EE7 gi\u1EDD ngh\u1EC9."
+  praises:
+  - "B\u1EEFa tr\u01B0\u1EDBc ngon, ch\u1ECB nh\u1EDB ho\xE0i!"
+  - "C\u1EA3 ph\xF2ng ch\u1ECB khen qu\xE1n \u0111\xF3!"
+  complaints:
+  - "L\u1EA7n n\xE0y l\xE0m k\u1EF9 gi\xFAp ch\u1ECB nha."
+  usualOrder: "Cho ch\u1ECB {0} nh\u01B0 m\u1ECDi khi nha em!"

@@ -24,12 +24,17 @@ namespace BanhMi
                 int target = i < mission.objectives.Count ? mission.objectives[i].target : objective.target;
                 int current = mission.isCompleted ? target : mission.objectives[i].current;
                 if (text.Length > 0) text.Append(" · ");
-                bool isMoney = objective.type == MissionObjectiveType.EarnMoney;
-                text.Append(isMoney ? $"{MoneyFormat.Vnd(current)}/{MoneyFormat.Vnd(target)}" : $"{current}/{target}");
-                string unit = string.IsNullOrEmpty(objective.unit) ? Unit(objective.type) : objective.unit;
-                if (unit.Length > 0) text.Append(' ').Append(unit);
+                text.Append(Progress(objective, current, target));
             }
             return text.ToString();
+        }
+
+        public static string Progress(MissionObjective objective, int current, int target)
+        {
+            bool isMoney = objective.type == MissionObjectiveType.EarnMoney;
+            string numbers = isMoney ? $"{MoneyFormat.Vnd(current)}/{MoneyFormat.Vnd(target)}" : $"{current}/{target}";
+            string unit = string.IsNullOrEmpty(objective.unit) ? Unit(objective.type) : objective.unit;
+            return unit.Length > 0 ? $"{numbers} {unit}" : numbers;
         }
 
         /// <summary>For a sentence, e.g. "10.000đ, 1 danh tiếng và 3 bánh mì".</summary>

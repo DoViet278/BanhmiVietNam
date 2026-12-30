@@ -22,6 +22,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: a38d5c5c2198b6642b08e8a22fe0e002, type: 2}
   - {fileID: 11400000, guid: 6461ad38a35fee84397c04eda24f7f23, type: 2}
   - {fileID: 11400000, guid: 875e6524f968d614183cc62d4241113c, type: 2}
+  - {fileID: 11400000, guid: 96e4b56abc5c4564bba876dc3a2c4cae, type: 2}
   - {fileID: 11400000, guid: e6911a8ff4867fd48a7578b14d21da9b, type: 2}
   - {fileID: 11400000, guid: 6de14cd56391d7343a84edbcbe8326a4, type: 2}
   - {fileID: 11400000, guid: c397a4c7174c80347b3e192737422664, type: 2}

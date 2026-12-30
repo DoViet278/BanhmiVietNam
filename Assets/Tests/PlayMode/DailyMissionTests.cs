@@ -412,7 +412,7 @@ namespace BanhMi.Tests
             Assert.IsTrue(Get("recipe_variety").CanClaim);
             yield return null;
             CollectionAssert.IsEmpty(completed, "Loading does not announce it again");
-            Assert.AreEqual(0f, Object.FindFirstObjectByType<MissionNoticeUI>().GetComponent<CanvasGroup>().alpha);
+            StringAssert.DoesNotContain("nhiệm vụ", TextOf("NoticeCaption"), "The sign may only announce the next customer");
         }
 
         [UnityTest]
@@ -513,6 +513,9 @@ namespace BanhMi.Tests
             Assert.IsFalse(notice.blocksRaycasts);
             Assert.IsNotNull(GameObject.Find("MissionRewardsBadge"));
             yield return ContinueToNext();
+            // The next customer is news too, and waits for the first sign to leave.
+            yield return WaitUntil(() => TextOf("NoticeName") == "Anh Tuấn");
+            yield return new WaitForSeconds(0.5f);
             yield return WaitUntil(() => notice.alpha == 0f);
             yield return new WaitForSeconds(0.5f);
             Assert.AreEqual(0f, notice.alpha);

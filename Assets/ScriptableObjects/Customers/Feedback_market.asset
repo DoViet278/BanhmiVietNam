@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 69560bc87633c49488824b7c3ea5f57a, type: 3}
+  m_Name: Feedback_market
+  m_EditorClassIdentifier: BanhMi.Runtime::BanhMi.CustomerFeedbackData
+  excellent:
+  - "Ngon h\u1EBFt s\u1EA9y! \u0110i ch\u1EE3 v\u1EC1 m\xE0 c\xF3 \u1ED5 n\xE0y l\xE0
+    kh\u1ECFe."
+  - "Tr\u1EDDi, ngon d\u1EEF th\u1EA7n!"
+  good:
+  - "Ngon \u0111\xF3 nha, c\u1EA3m \u01A1n em!"
+  - "\u0110\u01B0\u1EE3c l\u1EAFm, ch\u1ECB \u0103n ngon mi\u1EC7ng gh\xEA."
+  average:
+  - "C\u0169ng \u0111\u01B0\u1EE3c em ha."
+  - "\u0102n \u0111\u1EE1 c\u0169ng \u0111\u01B0\u1EE3c, ch\u1ECB \u0111ang v\u1ED9i."
+  poor:
+  - "B\xE1nh n\xE0y ch\u01B0a \u1ED5n r\u1ED3i em \u01A1i."
+  - "U\u1ED5ng gh\xEA, ch\u1ECB t\u01B0\u1EDFng ngon h\u01A1n."

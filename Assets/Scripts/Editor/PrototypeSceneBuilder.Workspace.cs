@@ -78,7 +78,7 @@ namespace BanhMi.EditorTools
         }
 
         private static Workspace BuildCookingArea(RectTransform root, RectTransform canvas, GameObject sandwichPrefab,
-            SandwichPiece piecePrefab, CookingManager cooking, PrototypeDataBuilder.PrototypeData data)
+            SandwichPiece piecePrefab, CookingManager cooking, GameSoundPlayer sounds, PrototypeDataBuilder.PrototypeData data)
         {
             var workspace = new Workspace();
             BuildDragLayer(canvas, workspace);
@@ -91,11 +91,8 @@ namespace BanhMi.EditorTools
             var systems = new GameObject("CookingInteraction");
             systems.transform.SetParent(cooking.transform.parent, false);
             workspace.Drags = AddSystem<DragCoordinator>(systems);
-            var source = AddSystem<CookingSoundPlayer>(systems);
-            source.GetComponent<AudioSource>().playOnAwake = false;
-            Wiring.Set(source, "source", source.GetComponent<AudioSource>());
             workspace.Interaction = AddSystem<CookingInteractionManager>(systems);
-            Wiring.Set(workspace.Interaction, ("cooking", cooking), ("drags", workspace.Drags), ("sounds", source));
+            Wiring.Set(workspace.Interaction, ("cooking", cooking), ("drags", workspace.Drags), ("sounds", sounds));
 
             // ---- left: bread board
             RectTransform station = Rect("SandwichStation", root);

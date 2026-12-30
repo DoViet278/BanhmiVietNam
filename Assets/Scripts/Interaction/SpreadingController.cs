@@ -143,7 +143,7 @@ namespace BanhMi
         private void BeginGesture()
         {
             interaction.ShowStation(CookingStation.Sandwich);
-            interaction.PlaySound(CookingSound.PickUp);
+            interaction.PlaySound(GameSound.PickUp);
             lastPoint = null;
             paintedIngredient = null;
             hintShown = false;
@@ -199,7 +199,7 @@ namespace BanhMi
             portionTaken = false;
             knife.SetLoad(ingredient.Spread.color, 1f);
             ingredientPanel.PlayAccepted(ingredient);
-            interaction.PlaySound(CookingSound.KnifeLoad);
+            interaction.PlaySound(GameSound.KnifeLoad);
             return true;
         }
 
@@ -281,7 +281,7 @@ namespace BanhMi
             distanceSinceSound += distance;
             if (distanceSinceSound < SoundInterval) return;
             distanceSinceSound = 0f;
-            interaction.PlaySound(CookingSound.Spread);
+            interaction.PlaySound(usingBottle ? GameSound.SqueezeSauce : GameSound.Spread);
         }
 
         // ---- sandwich changes

@@ -17,6 +17,7 @@ namespace BanhMi
         [SerializeField] private OrderManager orders;
         [SerializeField] private GameManager game;
         [SerializeField] private ReputationConfig config;
+        [SerializeField] private DailyEventEffects events;
 
         public ReputationConfig Config => config;
         /// <summary>Live progress for saving. Change it only through this class.</summary>
@@ -90,7 +91,9 @@ namespace BanhMi
         public bool RegisterOrder(OrderData order, QualityEvaluationResult result)
         {
             if (order == null || result == null) return false;
-            return Apply(order, ReputationReason.OrderServed, config.GetChange(result, order.Customer.ReputationInfluence));
+            int change = config.GetChange(result, order.Customer.ReputationInfluence);
+            int bonus = events.GetReputationBonus(order, result.score, change);
+            return Apply(order, ReputationReason.OrderServed, change + bonus, bonus);
         }
 
         /// <summary>Adds points that were not earned by an order. The caller makes sure it happens once.</summary>
@@ -106,6 +109,9 @@ namespace BanhMi
             return record?.change;
         }
 
+        /// <summary>The part of <see cref="GetChange"/> that came from an event.</summary>
+        public int GetEventBonus(int orderId) => Data.history.FindLast(item => item.orderId == orderId)?.eventBonus ?? 0;
+
         /// <summary>Marks a reward as handed out. Returns true only the first time and only for a reached level.</summary>
         public bool TryClaim(int level)
         {
@@ -114,22 +120,25 @@ namespace BanhMi
             return true;
         }
 
-        private bool Apply(OrderData order, ReputationReason reason, int amount)
+        private bool Apply(OrderData order, ReputationReason reason, int amount, int eventBonus = 0)
         {
             if (order.Id <= Data.lastOrderId) return false;
             Data.lastOrderId = order.Id;
-            Change(order, reason, amount);
+            Change(order, reason, amount, eventBonus);
             return true;
         }
 
-        private void Change(OrderData order, ReputationReason reason, int amount)
+        private void Change(OrderData order, ReputationReason reason, int amount, int eventBonus = 0)
         {
             int oldPoints = Points;
             int oldLevel = Level;
             Data.points = Mathf.Max(0, oldPoints + amount);
             var change = new ReputationChange(order, reason, oldPoints, Points, oldLevel, Level);
             Data.lifetimeEarned += Mathf.Max(0, change.Amount);
-            Data.history.Add(new ReputationRecord { orderId = order?.Id ?? 0, reason = reason, change = change.Amount, points = Points });
+            Data.history.Add(new ReputationRecord
+            {
+                orderId = order?.Id ?? 0, reason = reason, change = change.Amount, eventBonus = eventBonus, points = Points
+            });
             if (Data.history.Count > HistoryLimit) Data.history.RemoveAt(0);
             int oldHighest = Data.highestLevel;
             Data.highestLevel = Mathf.Max(oldHighest, change.NewLevel);

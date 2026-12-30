@@ -97,10 +97,10 @@ namespace BanhMi
 
         private CookingStep? FindMissingFilling()
         {
-            RecipeData recipe = orders.CurrentOrder?.Recipe;
-            if (recipe == null) return null;
+            OrderData order = orders.CurrentOrder;
+            if (order == null) return null;
 
-            foreach (RecipeIngredient item in recipe.Ingredients)
+            foreach (RecipeIngredient item in order.Ingredients)
             {
                 if (item.ingredient == null) continue;
 

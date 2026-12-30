@@ -34,7 +34,7 @@ namespace BanhMi
             levelText.text = level;
             benefitsText.text = benefits;
             interaction.SetPaused(this, true);
-            interaction.PlaySound(CookingSound.OrderScored);
+            interaction.PlaySound(GameSound.Upgrade);
             root.SetActive(true);
             StartCoroutine(ShowRoutine());
         }

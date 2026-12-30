@@ -27,6 +27,10 @@ namespace BanhMi
             }
         }
 
+        /// <summary>The name for use inside a sentence, where Vietnamese writes it in lower case.</summary>
+        public static string Inline(RecipeData recipe) =>
+            string.IsNullOrEmpty(recipe.DisplayName) ? string.Empty : char.ToLowerInvariant(recipe.DisplayName[0]) + recipe.DisplayName.Substring(1);
+
         public static string Requirement(RecipeRequirement item)
         {
             switch (item.Condition)
